@@ -45,8 +45,27 @@ export const domains = [
 
 export const navLinks = [
   { label: "Overview", href: "#overview" },
-  { label: "Reviewers", href: "#reviewers" },
-  { label: "Quiz", href: "#quiz" },
+  {
+    label: "Reviewers",
+    href: "#reviewers",
+    children: [
+      { label: "Domain 1: Cloud Concepts", href: "domains/domain-1.html" },
+      { label: "Domain 2: Security & Compliance", href: "domains/domain-2.html" },
+      { label: "Domain 3: Cloud Technology & Services", href: "domains/domain-3.html" },
+      { label: "Domain 4: Billing, Pricing & Support", href: "domains/domain-4.html" },
+    ],
+  },
+  {
+    label: "Quiz",
+    href: "#quiz",
+    children: [
+      { label: "Domain 1 Practice Quiz", href: "quiz/domain-1.html" },
+      { label: "Domain 2 Practice Quiz", href: "quiz/domain-2.html" },
+      { label: "Domain 3 Practice Quiz", href: "quiz/domain-3.html" },
+      { label: "Domain 4 Practice Quiz", href: "quiz/domain-4.html" },
+      { label: "Full Mock Exam (65 Qs)", href: "quiz/mock-exam.html" },
+    ],
+  },
   { label: "About", href: "#about" },
   { label: "Flashcards", href: "extras/flashcards.html" },
   { label: "Learning Plan", href: "learning-plan.html" },
@@ -62,7 +81,7 @@ export const mockExam = {
 };
 
 export const aboutUs = {
-  name: "Andre",
-  // Placeholder - swap this out with the real story whenever ready.
-  blurb: "Placeholder: a short note about why this site exists and who it's for goes here.",
+  name: "Andre Almazora",
+  title: "Aspiring Cloud Practitioner",
+  blurb: "I made this site for all aspiring Cloud Practitioners like myself preparing for the CLF-C02 exam, hoping to be able to help my community one little step at a time.",
 };

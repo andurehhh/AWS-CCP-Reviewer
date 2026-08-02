@@ -1,0 +1,202 @@
+[
+  {
+    "id": "d4-q1",
+    "question": "Which AWS cost tool is best suited for estimating planned architecture costs BEFORE building or deploying workloads on AWS?",
+    "options": ["AWS Cost Explorer", "AWS Pricing Calculator", "AWS Budgets", "AWS Cost & Usage Report (CUR)"],
+    "answer": 1,
+    "explanation": "AWS Pricing Calculator is a web-based planning tool used to model and estimate architecture costs BEFORE resources are created (pre-deployment).",
+    "topic": "Cost Management"
+  },
+  {
+    "id": "d4-q2",
+    "question": "Which AWS Support Plan includes a designated Technical Account Manager (TAM) and guarantees a response time of less than 15 minutes for business-critical system outages?",
+    "options": ["Basic Support", "Developer Support", "Business Support", "Enterprise Support"],
+    "answer": 3,
+    "explanation": "Enterprise Support is the only plan that includes a designated Technical Account Manager (TAM) and a 15-minute response SLA for business-critical outages.",
+    "topic": "Support Plans"
+  },
+  {
+    "id": "d4-q3",
+    "question": "An organization wants to combine billing across 20 linked AWS accounts to receive a single monthly bill and aggregate usage for volume pricing discounts. Which service achieves this?",
+    "options": ["AWS Organizations with Consolidated Billing", "AWS Cost Explorer", "AWS Budgets", "AWS Control Tower"],
+    "answer": 0,
+    "explanation": "AWS Organizations enables Consolidated Billing, which aggregates usage across multiple member accounts into a single bill and applies volume pricing tiers.",
+    "topic": "AWS Organizations"
+  },
+  {
+    "id": "d4-q4",
+    "question": "Which tool allows a user to set custom cost or usage limits and receive automated email or SNS notifications when spend is forecasted to breach thresholds?",
+    "options": ["AWS Cost Explorer", "AWS Budgets", "AWS Pricing Calculator", "AWS Cost Categories"],
+    "answer": 1,
+    "explanation": "AWS Budgets allows you to set custom spending/usage limits and triggers email or SNS alerts when cost thresholds are breached or forecasted to breach.",
+    "topic": "Cost Management"
+  },
+  {
+    "id": "d4-q5",
+    "question": "What happens if a user exceeds the monthly resource limits allocated under the AWS 12-Month Free Tier?",
+    "options": ["The AWS account is automatically suspended", "The user is charged standard pay-as-you-go rates for usage beyond the free allocation", "AWS automatically deletes the excess resources", "The user is upgraded to Business Support automatically"],
+    "answer": 1,
+    "explanation": "If your usage exceeds the monthly Free Tier limits, you are charged standard pay-as-you-go service rates for the additional usage.",
+    "topic": "AWS Free Tier"
+  },
+  {
+    "id": "d4-q6",
+    "question": "Which feature of AWS Organizations is used to specify the maximum permission boundaries available to accounts within an Organizational Unit (OU)?",
+    "options": ["Service Control Policies (SCPs)", "IAM Roles", "Consolidated Billing Rules", "Resource Tags"],
+    "answer": 0,
+    "explanation": "Service Control Policies (SCPs) are JSON policies in AWS Organizations that establish permission boundaries across linked accounts or OUs.",
+    "topic": "AWS Organizations"
+  },
+  {
+    "id": "d4-q7",
+    "question": "Which tool provides interactive data visualization to analyze historical spend (up to 12 months back) and forecast future costs (up to 12 months ahead)?",
+    "options": ["AWS Pricing Calculator", "AWS Cost Explorer", "AWS Artifact", "AWS Systems Manager"],
+    "answer": 1,
+    "explanation": "AWS Cost Explorer is an interactive reporting tool that lets you analyze historical spend and forecast future costs up to 12 months ahead.",
+    "topic": "Cost Management"
+  },
+  {
+    "id": "d4-q8",
+    "question": "Which support plan tier is the minimum required to receive 24/7 technical support via phone, web chat, and email with cloud engineers?",
+    "options": ["Basic Support", "Developer Support", "Business Support", "Enterprise Support"],
+    "answer": 2,
+    "explanation": "Business Support is the minimum support tier that provides 24/7 technical phone, web chat, and email support with cloud support engineers.",
+    "topic": "Support Plans"
+  },
+  {
+    "id": "d4-q9",
+    "question": "Which AWS Trusted Advisor pillar checks for unattached EBS volumes, idle RDS database instances, and unassociated Elastic IP addresses?",
+    "options": ["Security", "Cost Optimization", "Performance", "Service Limits"],
+    "answer": 1,
+    "explanation": "The Cost Optimization pillar in Trusted Advisor inspects your environment for idle, unattached, or underutilized resources to reduce waste.",
+    "topic": "Trusted Advisor"
+  },
+  {
+    "id": "d4-q10",
+    "question": "How many core AWS Trusted Advisor checks are available to customers on the Basic and Developer support plans?",
+    "options": ["0", "7 core checks", "All 100+ checks", "50 checks"],
+    "answer": 1,
+    "explanation": "Basic and Developer support plans receive access to 7 core Trusted Advisor checks (security and service limit checks). Business and Enterprise get ALL checks.",
+    "topic": "Trusted Advisor"
+  },
+  {
+    "id": "d4-q11",
+    "question": "Which dataset delivers the most comprehensive, granular line-item cost and usage records into an Amazon S3 bucket in CSV/Parquet format?",
+    "options": ["AWS Cost Explorer Reports", "AWS Cost & Usage Report (CUR)", "AWS Budgets Summary", "AWS Pricing Calculator Export"],
+    "answer": 1,
+    "explanation": "The AWS Cost & Usage Report (CUR) contains the most comprehensive set of AWS cost and usage data available, delivered directly to S3.",
+    "topic": "Cost Management"
+  },
+  {
+    "id": "d4-q12",
+    "question": "Which AWS Free Tier category includes offers that do NOT expire and remain available to all AWS customers indefinitely (such as 1 Million free Lambda requests per month)?",
+    "options": ["12 Months Free", "Always Free", "Trials", "Reserved Tier"],
+    "answer": 1,
+    "explanation": "Always Free offers remain available to all AWS customers indefinitely and do not expire after 12 months.",
+    "topic": "AWS Free Tier"
+  },
+  {
+    "id": "d4-q13",
+    "question": "Which AWS service helps organizations set up a automated, multi-account AWS environment ('landing zone') governed by AWS Organizations and SCP guardrails?",
+    "options": ["AWS Control Tower", "AWS Systems Manager", "AWS CloudTrail", "AWS Security Hub"],
+    "answer": 0,
+    "explanation": "AWS Control Tower automates the setup of a well-architected multi-account landing zone using AWS Organizations.",
+    "topic": "AWS Governance"
+  },
+  {
+    "id": "d4-q14",
+    "question": "What is an operational benefit of applying Resource Tags (key-value pairs) to AWS resources?",
+    "options": ["Automatically encrypting all S3 buckets", "Categorizing resources for granular cost allocation and tracking in billing reports", "Bypassing IAM authentication policies", "Doubling EC2 CPU clock speed"],
+    "answer": 1,
+    "explanation": "Resource Tags allow you to categorize and organize resources by environment, team, or project to track cost allocation accurately in billing reports.",
+    "topic": "Cost Management"
+  },
+  {
+    "id": "d4-q15",
+    "question": "Which support service offers architectural guidance and real-time support during major business launches (like Black Friday sales) for Enterprise customers?",
+    "options": ["AWS Infrastructure Event Management (IEM)", "AWS Cost Explorer", "AWS Artifact Concierge", "AWS Shield Response Team"],
+    "answer": 0,
+    "explanation": "AWS Infrastructure Event Management (IEM) provides architectural guidance and real-time operational support during critical business launches.",
+    "topic": "Support Plans"
+  },
+  {
+    "id": "d4-q16",
+    "question": "What is the guaranteed response time SLA for a Production System Down case under the AWS Business Support Plan?",
+    "options": ["< 1 hour", "< 15 minutes", "< 12 hours", "< 24 hours"],
+    "answer": 0,
+    "explanation": "The AWS Business Support Plan guarantees a response time of less than 1 hour for Production System Down cases.",
+    "topic": "Support Plans"
+  },
+  {
+    "id": "d4-q17",
+    "question": "Which AWS cost management feature allows grouping cost and usage information into custom categories aligned with business structures (e.g. Team, Cost Center)?",
+    "options": ["AWS Cost Categories", "AWS Pricing Calculator", "AWS Budgets", "AWS Systems Manager"],
+    "answer": 0,
+    "explanation": "AWS Cost Categories lets you map cost and usage data into custom business categories using rules based on tags, accounts, or services.",
+    "topic": "Cost Management"
+  },
+  {
+    "id": "d4-q18",
+    "question": "Which pricing model component is typically charged for data moving across AWS boundaries?",
+    "options": ["Data Transfer OUT of AWS to the internet", "Inbound data transfer into AWS", "Data transfer between services in the same Region", "Tag creation"],
+    "answer": 0,
+    "explanation": "Data Transfer OUT of AWS to the internet is a primary billable driver in the AWS pricing model. Inbound data transfer is free.",
+    "topic": "Pricing Models"
+  },
+  {
+    "id": "d4-q19",
+    "question": "What is the primary role of a Technical Account Manager (TAM) in AWS Enterprise Support?",
+    "options": ["Serving as your primary technical advocate and providing proactive architectural and operational guidance", "Writing custom application code for your developers", "Configuring IAM user passwords", "Building data centers"],
+    "answer": 0,
+    "explanation": "A TAM is a dedicated technical advocate included in Enterprise Support who provides proactive guidance, operational reviews, and architectural advice.",
+    "topic": "Support Plans"
+  },
+  {
+    "id": "d4-q20",
+    "question": "Which core Trusted Advisor pillar monitors resource usage against AWS regional quota limits to prevent accidental service disruption?",
+    "options": ["Service Limits", "Cost Optimization", "Security", "Fault Tolerance"],
+    "answer": 0,
+    "explanation": "The Service Limits pillar tracks resource usage against regional AWS quotas to alert when limits are approached.",
+    "topic": "Trusted Advisor"
+  },
+  {
+    "id": "d4-q21",
+    "question": "Which AWS Free Tier category includes a 30-day trial of Amazon GuardDuty upon service activation?",
+    "options": ["Trials", "Always Free", "12 Months Free", "Enterprise Tier"],
+    "answer": 0,
+    "explanation": "Trials offer short-term free access starting from the date a service is activated (e.g. GuardDuty 30-day trial).",
+    "topic": "AWS Free Tier"
+  },
+  {
+    "id": "d4-q22",
+    "question": "What is the response time SLA for general guidance questions submitted under the AWS Developer Support Plan?",
+    "options": ["< 24 hours", "< 1 hour", "< 15 minutes", "< 12 hours"],
+    "answer": 0,
+    "explanation": "Developer Support guarantees a response time of less than 24 hours for general technical guidance.",
+    "topic": "Support Plans"
+  },
+  {
+    "id": "d4-q23",
+    "question": "Which feature in AWS Organizations aggregates usage across all linked accounts to reach volume discount tiers faster?",
+    "options": ["Consolidated Billing", "Service Control Policies", "Root MFA", "AWS Control Tower"],
+    "answer": 0,
+    "explanation": "Consolidated Billing combines usage across linked accounts to qualify for bulk volume pricing discounts.",
+    "topic": "AWS Organizations"
+  },
+  {
+    "id": "d4-q24",
+    "question": "Which AWS support plan tier includes access to Concierge Support specialists for billing and account management assistance?",
+    "options": ["Enterprise Support", "Basic Support", "Developer Support", "Standard Support"],
+    "answer": 0,
+    "explanation": "Enterprise Support includes access to the Concierge Support Team for billing and account management assistance.",
+    "topic": "Support Plans"
+  },
+  {
+    "id": "d4-q25",
+    "question": "Which Trusted Advisor pillar inspects open S3 bucket permissions, unrestricted Security Group ports, and missing root MFA?",
+    "options": ["Security", "Performance", "Cost Optimization", "Reliability"],
+    "answer": 0,
+    "explanation": "The Security pillar in Trusted Advisor inspects your account for common security vulnerabilities.",
+    "topic": "Trusted Advisor"
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "d1-q1",
+    "question": "Which cloud computing model allows a company to trade fixed capital expenses (CapEx) for variable operational expenses (OpEx)?",
+    "options": ["On-premises deployment", "Pay-as-you-go cloud deployment", "Private cloud data center", "Colocation facility leasing"],
+    "answer": 1,
+    "explanation": "Cloud computing allows organizations to pay only for the IT resources they consume, converting large upfront Capital Expenditures (CapEx) into variable Operational Expenditures (OpEx).",
+    "topic": "Cloud Economics"
+  },
+  {
+    "id": "d1-q2",
+    "question": "An enterprise is planning to deploy a web application on AWS to reach global users with minimal network latency. Which AWS infrastructure component achieves this?",
+    "options": ["AWS Outposts", "AWS Edge Locations", "Amazon EBS Volumes", "AWS Security Groups"],
+    "answer": 1,
+    "explanation": "AWS Edge Locations run CloudFront (CDN) and Route 53 (DNS) to cache static and dynamic content closer to end users worldwide, reducing network latency.",
+    "topic": "Global Infrastructure"
+  },
+  {
+    "id": "d1-q3",
+    "question": "According to the AWS Well-Architected Framework, which pillar focuses on recovering automatically from system failures and managing demand spikes?",
+    "options": ["Operational Excellence", "Reliability", "Performance Efficiency", "Cost Optimization"],
+    "answer": 1,
+    "explanation": "The Reliability pillar ensures a workload performs its intended function consistently and recovers automatically from operational failures.",
+    "topic": "Well-Architected Framework"
+  },
+  {
+    "id": "d1-q4",
+    "question": "What is a key benefit of AWS's massive economies of scale for its customers?",
+    "options": ["Higher upfront hardware purchase prices", "Continuous price reductions as aggregate usage grows", "Manual capacity provisioning requirements", "Increased maintenance of physical server racks"],
+    "answer": 1,
+    "explanation": "Because AWS aggregates usage from hundreds of thousands of customers, it achieves higher economies of scale that translate into lower pay-as-you-go prices for customers.",
+    "topic": "Cloud Economics"
+  },
+  {
+    "id": "d1-q5",
+    "question": "Which AWS global infrastructure element consists of one or more discrete physical data centers with independent power, cooling, and networking?",
+    "options": ["AWS Local Zone", "AWS Region", "Availability Zone (AZ)", "Edge Location"],
+    "answer": 2,
+    "explanation": "An Availability Zone (AZ) is one or more discrete physical data centers with independent power, cooling, and physical security inside an AWS Region.",
+    "topic": "Global Infrastructure"
+  },
+  {
+    "id": "d1-q6",
+    "question": "A company wants to migrate its existing VM workloads directly to AWS without making any changes to application code or architecture. Which migration strategy is this?",
+    "options": ["Refactor / Re-architect", "Rehost ('Lift and Shift')", "Repurchase", "Retire"],
+    "answer": 1,
+    "explanation": "Rehost (also known as 'Lift and Shift') involves moving applications to AWS without making any modifications to the core architecture or application code.",
+    "topic": "Cloud Migration"
+  },
+  {
+    "id": "d1-q7",
+    "question": "What is the minimum number of Availability Zones contained in any standard AWS Region?",
+    "options": ["1", "2", "5", "10"],
+    "answer": 1,
+    "explanation": "Every standard AWS Region always consists of a minimum of 2 or more (typically 3+) Availability Zones.",
+    "topic": "Global Infrastructure"
+  },
+  {
+    "id": "d1-q8",
+    "question": "Which of the following is considered an 'undifferentiated heavy lifting' task that AWS eliminates for its cloud customers?",
+    "options": ["Writing custom application business logic", "Racking, powering, and maintaining physical server hardware", "Designing custom database schema tables", "Configuring IAM user access permissions"],
+    "answer": 1,
+    "explanation": "Racking servers, powering data centers, and physical hardware maintenance are 'undifferentiated heavy lifting' activities managed by AWS.",
+    "topic": "Cloud Concepts"
+  },
+  {
+    "id": "d1-q9",
+    "question": "Which Well-Architected Framework pillar emphasizes minimizing environmental impact and maximizing resource energy efficiency?",
+    "options": ["Cost Optimization", "Sustainability", "Operational Excellence", "Performance Efficiency"],
+    "answer": 1,
+    "explanation": "The Sustainability pillar focuses on minimizing environmental impacts, reducing energy consumption, and maximizing resource utilization.",
+    "topic": "Well-Architected Framework"
+  },
+  {
+    "id": "d1-q10",
+    "question": "Which cloud deployment model combines on-premises private infrastructure with public cloud resources?",
+    "options": ["Hybrid Cloud", "Private Cloud", "Multi-Tenant SaaS", "Serverless Cloud"],
+    "answer": 0,
+    "explanation": "A Hybrid Cloud model connects existing on-premises data center resources with public cloud infrastructure.",
+    "topic": "Cloud Deployment Models"
+  },
+  {
+    "id": "d1-q11",
+    "question": "What is a core operational advantage of 'Rapid Elasticity' in cloud computing?",
+    "options": ["Buying physical server hardware 6 months in advance", "Automatically scaling capacity up or down to meet fluctuating demand", "Signing 3-year fixed hardware lease contracts", "Manually replacing failed hard drives"],
+    "answer": 1,
+    "explanation": "Rapid Elasticity allows cloud workloads to automatically scale capacity up during traffic bursts and down when demand subsides.",
+    "topic": "Cloud Concepts"
+  },
+  {
+    "id": "d1-q12",
+    "question": "Which service brings native AWS infrastructure racks directly into a customer's on-premises physical data center?",
+    "options": ["AWS Direct Connect", "AWS Outposts", "AWS Snowball Edge", "AWS Local Zones"],
+    "answer": 1,
+    "explanation": "AWS Outposts delivers native AWS hardware racks directly to on-premises data centers to run AWS services locally.",
+    "topic": "Hybrid Cloud"
+  },
+  {
+    "id": "d1-q13",
+    "question": "Which migration strategy involves replacing an existing custom-built application with a commercial SaaS product?",
+    "options": ["Replatform", "Repurchase", "Rehost", "Relocate"],
+    "answer": 1,
+    "explanation": "Repurchase (or 'Drop and Shop') involves dropping an existing custom application and purchasing a third-party SaaS product.",
+    "topic": "Cloud Migration"
+  },
+  {
+    "id": "d1-q14",
+    "question": "Which Well-Architected Framework pillar focuses on performing operations as code and continually refining operational procedures?",
+    "options": ["Operational Excellence", "Security", "Reliability", "Cost Optimization"],
+    "answer": 0,
+    "explanation": "Operational Excellence focuses on running and monitoring systems to deliver business value and continually improving supporting procedures.",
+    "topic": "Well-Architected Framework"
+  },
+  {
+    "id": "d1-q15",
+    "question": "What does 'Going Global in Minutes' enable an organization to do on AWS?",
+    "options": ["Deploy applications in multiple global AWS Regions quickly with low latency", "Eliminate all application software bugs automatically", "Avoid paying for internet data egress", "Transfer physical data centers overseas"],
+    "answer": 0,
+    "explanation": "'Go global in minutes' allows organizations to easily deploy applications across multiple AWS Regions around the world to serve global users with minimal latency.",
+    "topic": "Cloud Advantages"
+  },
+  {
+    "id": "d1-q16",
+    "question": "Which cloud computing characteristic enables multi-tenant resource sharing while isolating customer workloads?",
+    "options": ["Resource Pooling", "Capital Spending", "Dedicated Server Locking", "Fixed Capacity Leasing"],
+    "answer": 0,
+    "explanation": "Resource Pooling allows AWS to serve multiple customers using shared physical infrastructure while maintaining multi-tenant isolation.",
+    "topic": "Cloud Concepts"
+  },
+  {
+    "id": "d1-q17",
+    "question": "Which migration strategy involves modifying an application to use managed services like Amazon RDS without altering core application code?",
+    "options": ["Replatform", "Refactor", "Rehost", "Retain"],
+    "answer": 0,
+    "explanation": "Replatforming ('Lift, Tinker, and Shift') involves making minor optimizations, such as switching to managed services like RDS, without changing core application code.",
+    "topic": "Cloud Migration"
+  },
+  {
+    "id": "d1-q18",
+    "question": "Which Well-Architected Framework pillar emphasizes protecting data in transit and at rest using strong encryption and identity boundaries?",
+    "options": ["Security", "Reliability", "Cost Optimization", "Performance Efficiency"],
+    "answer": 0,
+    "explanation": "The Security pillar focuses on protecting information, systems, and assets through risk assessment, identity access, and encryption.",
+    "topic": "Well-Architected Framework"
+  },
+  {
+    "id": "d1-q19",
+    "question": "What is the primary advantage of deploying workloads across multiple Availability Zones within the same AWS Region?",
+    "options": ["Achieving high availability and fault tolerance against data center outages", "Eliminating network bandwidth charges", "Bypassing IAM access controls", "Guaranteeing zero operational expenses"],
+    "answer": 0,
+    "explanation": "Multi-AZ deployments ensure that if one physical data center experiences an outage, traffic automatically routes to healthy AZs in the same Region.",
+    "topic": "Global Infrastructure"
+  },
+  {
+    "id": "d1-q20",
+    "question": "Which AWS infrastructure offering places AWS compute and storage services inside telecommunication 5G networks for ultra-low latency mobile apps?",
+    "options": ["AWS Wavelength", "AWS Local Zones", "AWS Outposts", "AWS Direct Connect"],
+    "answer": 0,
+    "explanation": "AWS Wavelength embeds AWS compute and storage services inside 5G telecom provider networks for sub-10 millisecond mobile latencies.",
+    "topic": "Global Infrastructure"
+  },
+  {
+    "id": "d1-q21",
+    "question": "Which Well-Architected Framework pillar focuses on democratizing advanced technologies, using serverless, and experimenting more often?",
+    "options": ["Performance Efficiency", "Operational Excellence", "Security", "Sustainability"],
+    "answer": 0,
+    "explanation": "Performance Efficiency focuses on using computing resources efficiently to meet system requirements and adopting new technologies like serverless.",
+    "topic": "Well-Architected Framework"
+  },
+  {
+    "id": "d1-q22",
+    "question": "Which of the 7 Rs migration strategies involves redesigning a monolithic application into microservices using AWS Lambda and SQS?",
+    "options": ["Refactor / Re-architect", "Rehost", "Replatform", "Relocate"],
+    "answer": 0,
+    "explanation": "Refactoring (Re-architecting) involves redesigning application architecture to be cloud-native (microservices, serverless).",
+    "topic": "Cloud Migration"
+  },
+  {
+    "id": "d1-q23",
+    "question": "What is a main characteristic of On-Demand Self-Service in cloud computing?",
+    "options": ["Users can provision compute and storage resources instantly via automated API/console requests", "Provisioning requires submitting a physical ticket to AWS customer support", "Hardware must be leased 3 years in advance", "Physical servers are delivered to your office"],
+    "answer": 0,
+    "explanation": "On-demand self-service allows users to provision resources automatically without requiring human interaction with the service provider.",
+    "topic": "Cloud Concepts"
+  },
+  {
+    "id": "d1-q24",
+    "question": "Which AWS service enables dedicated private fiber connection between an on-premises data center and AWS, bypassing the public internet?",
+    "options": ["AWS Direct Connect", "AWS Site-to-Site VPN", "AWS Outposts", "Amazon CloudFront"],
+    "answer": 0,
+    "explanation": "AWS Direct Connect provides a dedicated physical network connection between on-prem facilities and AWS, bypassing the public internet.",
+    "topic": "Hybrid Cloud"
+  },
+  {
+    "id": "d1-q25",
+    "question": "Which Well-Architected Framework pillar focuses on adopting a consumption model, measuring overall efficiency, and stopping spending on heavy lifting?",
+    "options": ["Cost Optimization", "Performance Efficiency", "Operational Excellence", "Reliability"],
+    "answer": 0,
+    "explanation": "Cost Optimization focuses on avoiding unnecessary spending and selecting the most cost-effective resources.",
+    "topic": "Well-Architected Framework"
+  }
+]

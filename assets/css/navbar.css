@@ -1,6 +1,6 @@
 /* ==========================================================================
    NAVBAR
-   Sticky top navigation. Reusable across every page of the site.
+   Sticky top navigation with dropdown support. Reusable across every page.
    ========================================================================== */
 
 .navbar {
@@ -44,17 +44,13 @@
   font-size: 1.1rem;
 }
 
-/* Groups the tab links + hamburger button together so the whole cluster
-   right-aligns as one unit against the brand on the left. */
 .navbar-right {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
 }
 
-/* ---- Desktop tabs ----
-   Always-visible bordered boxes, not just underline-on-hover links, so
-   the sections read clearly as tabs at a glance in full screen. */
+/* ---- Desktop tabs ---- */
 .navbar-links {
   list-style: none;
   display: flex;
@@ -65,8 +61,13 @@
   padding: 0;
 }
 
+.navbar-links .nav-item {
+  position: relative;
+}
+
 .navbar-links a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   padding: 0.5rem 0.9rem;
   border: 2px solid var(--color-ink);
   background-color: var(--color-cloud-white);
@@ -78,6 +79,7 @@
   text-transform: uppercase;
   letter-spacing: 0.02em;
   transition: background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
 }
 
 .navbar-links a:hover,
@@ -90,8 +92,72 @@
   color: var(--color-cloud-white);
 }
 
-/* ---- Hamburger toggle (mobile only) ---- */
+.dropdown-arrow {
+  font-size: 0.7rem;
+  margin-left: 0.35rem;
+  transition: transform 0.15s ease;
+}
 
+/* ---- Dropdown Menu (Desktop) ---- */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 240px;
+  background-color: var(--color-cloud-white);
+  border: var(--border-width) solid var(--color-ink);
+  box-shadow: var(--shadow-hard-sm);
+  border-radius: var(--radius-card);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.nav-item--dropdown:hover .dropdown-menu,
+.nav-item--dropdown.is-dropdown-open .dropdown-menu {
+  display: block;
+}
+
+.nav-item--dropdown:hover .dropdown-arrow,
+.nav-item--dropdown.is-dropdown-open .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu li {
+  margin: 0;
+  padding: 0;
+}
+
+.dropdown-menu a.dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: none;
+  border-bottom: 1px solid var(--color-grid-line);
+  background-color: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: none;
+  letter-spacing: normal;
+  transition: background-color 0.15s ease;
+}
+
+.dropdown-menu li:last-child a.dropdown-item {
+  border-bottom: none;
+}
+
+.dropdown-menu a.dropdown-item:hover,
+.dropdown-menu a.dropdown-item:focus-visible {
+  background-color: var(--color-mustard);
+  color: var(--color-ink);
+}
+
+/* ---- Hamburger toggle (mobile only) ---- */
 .navbar-toggle {
   display: none;
   flex-direction: column;
@@ -113,14 +179,11 @@
   margin: 0 6px;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
   .navbar-toggle {
     display: flex;
   }
 
-  /* The tab list becomes a dropdown panel anchored to the sticky navbar,
-     not a flex sibling - so it never disturbs the toggle button's position
-     on the right edge. */
   .navbar-links {
     display: none;
     position: absolute;
@@ -146,7 +209,23 @@
     padding: 0.9rem var(--space-md);
   }
 
-  .navbar-links li:last-child a {
-    border-bottom: none;
+  .dropdown-menu {
+    position: static;
+    display: none;
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+    background-color: #EFE9D9;
+    padding-left: var(--space-md);
+  }
+
+  .nav-item--dropdown.is-dropdown-open .dropdown-menu {
+    display: block;
+  }
+
+  .dropdown-menu a.dropdown-item {
+    padding: 0.75rem var(--space-md);
+    border-bottom: 1px solid var(--color-grid-line);
+    font-size: 0.9rem;
   }
 }

@@ -1,0 +1,437 @@
+/* ==========================================================================
+   REVIEWER PAGE STYLES
+   Styles for domain reviewer notes, sticky sidebar Table of Contents,
+   callout panels, key takeaway boxes, and visual diagram components.
+   ========================================================================== */
+
+.reviewer-section {
+  padding: var(--space-lg) 0 var(--space-2xl) 0;
+}
+
+/* Domain Header Banner */
+.reviewer-banner {
+  background: var(--color-cloud-white);
+  border: var(--border-width) solid var(--color-ink);
+  box-shadow: var(--shadow-hard);
+  border-radius: var(--radius-card);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.reviewer-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 100%;
+  background-color: var(--domain-accent-color, var(--color-mustard));
+}
+
+.reviewer-banner-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.reviewer-domain-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--domain-accent-color, var(--color-mustard));
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.2rem 0.6rem;
+  border: 2px solid var(--color-ink);
+  box-shadow: 2px 2px 0 var(--color-ink);
+  border-radius: 4px;
+}
+
+.reviewer-weight-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.reviewer-banner h1 {
+  margin: var(--space-xs) 0 0.5rem 0;
+  font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
+}
+
+.reviewer-banner p {
+  color: var(--color-slate-soft);
+  margin: 0;
+}
+
+/* Two-column layout */
+.reviewer-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Sticky Sidebar TOC */
+.toc-sidebar {
+  position: sticky;
+  top: 90px;
+  background: var(--color-cloud-white);
+  border: var(--border-width) solid var(--color-ink);
+  box-shadow: var(--shadow-hard-sm);
+  border-radius: var(--radius-card);
+  padding: var(--space-md);
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+}
+
+.toc-title {
+  font-size: 1rem;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: 2px solid var(--color-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.toc-item {
+  margin-bottom: 0.4rem;
+}
+
+.toc-link {
+  display: block;
+  font-size: 0.925rem;
+  line-height: 1.35;
+  color: var(--color-slate-soft);
+  text-decoration: none;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  border-left: 3px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.toc-link:hover {
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+}
+
+.toc-link.is-active {
+  color: var(--color-ink);
+  font-weight: 700;
+  border-left-color: var(--domain-accent-color, var(--color-mustard));
+  background-color: var(--color-paper);
+  padding-left: 0.65rem;
+}
+
+/* Main Reviewer Article */
+.reviewer-content {
+  background: var(--color-cloud-white);
+  border: var(--border-width) solid var(--color-ink);
+  box-shadow: var(--shadow-hard);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  min-width: 0;
+}
+
+.reviewer-content h2 {
+  font-size: 1.6rem;
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--color-ink);
+  scroll-margin-top: 100px;
+}
+
+.reviewer-content h2:first-child {
+  margin-top: 0;
+}
+
+.reviewer-content h3 {
+  font-size: 1.25rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-navy);
+  scroll-margin-top: 100px;
+}
+
+.reviewer-content p {
+  font-size: 1.1rem;
+  margin-bottom: 1.2rem;
+  line-height: 1.75;
+}
+
+.reviewer-content ul,
+.reviewer-content ol {
+  margin-bottom: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.reviewer-content li {
+  margin-bottom: 0.5rem;
+  line-height: 1.65;
+}
+
+.reviewer-content li strong {
+  color: var(--color-ink);
+}
+
+.reviewer-content code {
+  font-family: monospace;
+  background: var(--color-paper);
+  border: 1px solid var(--color-grid-line);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+
+/* Callout & Key Takeaways Boxes */
+.key-takeaways,
+.exam-tip,
+.note-box {
+  border: var(--border-width) solid var(--color-ink);
+  box-shadow: var(--shadow-hard-sm);
+  border-radius: var(--radius-card);
+  padding: var(--space-md);
+  margin: 1.75rem 0;
+  position: relative;
+}
+
+.key-takeaways {
+  background-color: #FFFDF5;
+  border-left: 8px solid var(--domain-accent-color, var(--color-mustard));
+}
+
+.key-takeaways-header,
+.exam-tip-header,
+.note-box-header {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.exam-tip {
+  background-color: #FFF5F5;
+  border-left: 8px solid var(--color-red);
+}
+
+.note-box {
+  background-color: #F0F6FE;
+  border-left: 8px solid var(--color-cobalt);
+}
+
+.key-takeaways p:last-child,
+.exam-tip p:last-child,
+.note-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   VISUAL DIAGRAM COMPONENTS (Memphis Neo-Brutalist)
+   ========================================================================== */
+.visual-diagram {
+  margin: 2rem 0;
+  border: var(--border-width) solid var(--color-ink);
+  box-shadow: var(--shadow-hard);
+  border-radius: var(--radius-card);
+  background: var(--color-cloud-white);
+  padding: var(--space-md);
+}
+
+.diagram-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--color-ink);
+  padding-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.diagram-box {
+  border: 2px solid var(--color-ink);
+  border-radius: 6px;
+  padding: 1rem;
+  position: relative;
+}
+
+.diagram-label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+  color: var(--color-ink);
+}
+
+.diagram-box--global {
+  background-color: var(--color-paper);
+}
+
+.diagram-box--region {
+  background-color: #E8EFFE;
+  border-color: var(--color-cobalt);
+  margin-bottom: 1rem;
+}
+
+.diagram-box--edge {
+  background-color: #FFFDF0;
+  border: 2px solid var(--color-mustard);
+  padding: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 6px;
+}
+
+.diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+}
+
+.diagram-card {
+  background: var(--color-cloud-white);
+  border: 2px solid var(--color-ink);
+  box-shadow: 3px 3px 0 var(--color-ink);
+  padding: 0.85rem;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+}
+
+.diagram-card strong {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+}
+
+.diagram-card small {
+  color: var(--color-slate-soft);
+  font-size: 0.8rem;
+}
+
+.card-icon {
+  font-size: 1.4rem;
+}
+
+/* Shared Responsibility Diagram */
+.diagram-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.diagram-panel {
+  border: 2px solid var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+}
+
+.diagram-panel--customer {
+  background-color: #FFFDF0;
+  border-left: 8px solid var(--color-mustard);
+}
+
+.diagram-panel--aws {
+  background-color: #F0F4FE;
+  border-left: 8px solid var(--color-navy);
+}
+
+.panel-header {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.diagram-panel ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.diagram-panel li {
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+}
+
+/* VPC Subnets Diagram */
+.diagram-box--vpc {
+  background-color: #F4F6FB;
+}
+
+.diagram-subnet {
+  border: 2px solid var(--color-ink);
+  border-radius: 6px;
+  padding: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.diagram-subnet--public {
+  background-color: #EBF8FF;
+  border-left: 6px solid var(--color-sky);
+}
+
+.diagram-subnet--private {
+  background-color: #FFF5F5;
+  border-left: 6px solid var(--color-red);
+}
+
+.subnet-header {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+}
+
+.diagram-subnet p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .reviewer-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .toc-sidebar {
+    position: static;
+    max-height: none;
+    margin-bottom: var(--space-md);
+  }
+}

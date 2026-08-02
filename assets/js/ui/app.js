@@ -13,6 +13,7 @@ import {
   renderMockExamCard,
   renderAboutCard,
 } from "../business/site-logic.js";
+import { initNavToggle } from "./shared-nav.js";
 
 function mount(selector, html) {
   const el = document.querySelector(selector);
@@ -54,28 +55,6 @@ function initScrollSpy() {
   );
 
   sections.forEach((section) => observer.observe(section));
-}
-
-// Mobile hamburger menu: toggles the nav open/closed, and closes it again
-// once a link is tapped so it doesn't stay open after navigating.
-function initNavToggle() {
-  const toggle = document.getElementById("navbar-toggle");
-  const links = document.getElementById("navbar-links");
-  if (!toggle || !links) return;
-
-  const closeMenu = () => {
-    links.classList.remove("is-open");
-    toggle.setAttribute("aria-expanded", "false");
-  };
-
-  toggle.addEventListener("click", () => {
-    const isOpen = links.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  links.addEventListener("click", (event) => {
-    if (event.target.closest("a")) closeMenu();
-  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "d2-q1",
+    "question": "Under the AWS Shared Responsibility Model, which security task is the SOLE responsibility of the customer?",
+    "options": ["Securing the physical data center facilities", "Patching the underlying host OS on Amazon EC2 physical hosts", "Configuring IAM user permissions and Multi-Factor Authentication (MFA)", "Maintaining host server virtualization hypervisors"],
+    "answer": 2,
+    "explanation": "Customers are responsible for security IN the cloud, which includes managing IAM user credentials, MFA, data encryption, and guest OS settings.",
+    "topic": "Shared Responsibility Model"
+  },
+  {
+    "id": "d2-q2",
+    "question": "Which AWS security service uses Machine Learning to automatically discover, classify, and protect sensitive data (such as PII) stored in Amazon S3?",
+    "options": ["Amazon GuardDuty", "Amazon Macie", "AWS Inspector", "AWS WAF"],
+    "answer": 1,
+    "explanation": "Amazon Macie is a fully managed data privacy service that uses Machine Learning to discover and protect sensitive data (PII) in Amazon S3.",
+    "topic": "Security Services"
+  },
+  {
+    "id": "d2-q3",
+    "question": "What is a key difference between Security Groups and Network Access Control Lists (NACLs)?",
+    "options": ["Security Groups are stateless; NACLs are stateful", "Security Groups operate at the instance level and are stateful; NACLs operate at the subnet level and are stateless", "Security Groups support explicit Deny rules; NACLs do not support Deny rules", "NACLs apply to individual S3 buckets; Security Groups apply to VPCs"],
+    "answer": 1,
+    "explanation": "Security Groups are stateful virtual firewalls attached at the EC2 instance level. NACLs are stateless virtual firewalls attached at the subnet level.",
+    "topic": "Security Controls"
+  },
+  {
+    "id": "d2-q4",
+    "question": "Which AWS service records all API calls and user account activity across your AWS account for auditing and compliance forensic analysis?",
+    "options": ["Amazon CloudWatch", "AWS CloudTrail", "AWS Trusted Advisor", "AWS Artifact"],
+    "answer": 1,
+    "explanation": "AWS CloudTrail records and logs all API calls and account user actions ('Who did what, when, and from where').",
+    "topic": "Compliance & Auditing"
+  },
+  {
+    "id": "d2-q5",
+    "question": "Which service protects web applications from Layer 7 exploits such as SQL Injection (SQLi) and Cross-Site Scripting (XSS)?",
+    "options": ["AWS Shield Standard", "AWS WAF (Web Application Firewall)", "AWS KMS", "AWS Secrets Manager"],
+    "answer": 1,
+    "explanation": "AWS WAF filters Layer 7 HTTP/HTTPS traffic to protect web applications from common web exploits like SQL injection and XSS.",
+    "topic": "Security Controls"
+  },
+  {
+    "id": "d2-q6",
+    "question": "Which security feature should be enabled immediately on the AWS Account Root User to provide a mandatory secondary authentication check?",
+    "options": ["Multi-Factor Authentication (MFA)", "VPC Peering", "AWS KMS Key Rotation", "Amazon GuardDuty"],
+    "answer": 0,
+    "explanation": "MFA adds a mandatory secondary verification step (e.g. authenticator token) to secure access, essential for the Root account.",
+    "topic": "Identity & Access Management"
+  },
+  {
+    "id": "d2-q7",
+    "question": "A developer needs an EC2 instance to read files from an S3 bucket securely without storing hardcoded API credentials on the server. What IAM feature should be used?",
+    "options": ["IAM User Access Keys", "IAM Role attached to the EC2 instance", "Root Account Login", "AWS CloudHSM Token"],
+    "answer": 1,
+    "explanation": "IAM Roles allow AWS compute resources (like EC2) to assume temporary permissions securely without hardcoding credentials.",
+    "topic": "Identity & Access Management"
+  },
+  {
+    "id": "d2-q8",
+    "question": "Which AWS service provides on-demand self-service access to AWS security and compliance reports, SOC reports, and PCI certificates?",
+    "options": ["AWS Artifact", "AWS Config", "AWS Security Hub", "AWS Audit Manager"],
+    "answer": 0,
+    "explanation": "AWS Artifact is a free portal providing direct access to AWS compliance reports, certificates, and legal agreements.",
+    "topic": "Compliance"
+  },
+  {
+    "id": "d2-q9",
+    "question": "What is the primary function of AWS Secrets Manager?",
+    "options": ["Filtering Layer 4 DDoS attacks", "Storing, retrieving, and automatically rotating database credentials and API keys", "Scanning S3 buckets for credit card numbers", "Logging EC2 CPU metrics"],
+    "answer": 1,
+    "explanation": "AWS Secrets Manager securely stores and automatically rotates secrets like database passwords and API keys.",
+    "topic": "Encryption & Key Management"
+  },
+  {
+    "id": "d2-q10",
+    "question": "Under the Shared Responsibility Model, who is responsible for managing physical security guards and biometric access controls at AWS data centers?",
+    "options": ["The Customer", "AWS", "Shared 50/50 between AWS and Customer", "Third-party IAM vendors"],
+    "answer": 1,
+    "explanation": "Physical security of infrastructure facilities (guards, biometrics, building access) is strictly the responsibility of AWS (Security OF the Cloud).",
+    "topic": "Shared Responsibility Model"
+  },
+  {
+    "id": "d2-q11",
+    "question": "Which intelligent threat detection service continuously monitors AWS CloudTrail logs, VPC Flow Logs, and DNS logs using Machine Learning?",
+    "options": ["Amazon GuardDuty", "AWS Inspector", "AWS Shield", "AWS KMS"],
+    "answer": 0,
+    "explanation": "Amazon GuardDuty continuously analyzes AWS log sources using Machine Learning to identify unauthorized or malicious behavior.",
+    "topic": "Security Services"
+  },
+  {
+    "id": "d2-q12",
+    "question": "Which security tool provides a single centralized security dashboard that aggregates alerts from GuardDuty, Inspector, and Macie?",
+    "options": ["AWS Security Hub", "AWS Config", "AWS CloudTrail", "AWS Trusted Advisor"],
+    "answer": 0,
+    "explanation": "AWS Security Hub aggregates and prioritizes security findings from multiple AWS security services in a single dashboard.",
+    "topic": "Security Services"
+  },
+  {
+    "id": "d2-q13",
+    "question": "Which service offers dedicated, single-tenant Hardware Security Module (HSM) appliances under direct customer control for strict regulatory key compliance?",
+    "options": ["AWS KMS", "AWS CloudHSM", "AWS Secrets Manager", "AWS Certificate Manager"],
+    "answer": 1,
+    "explanation": "AWS CloudHSM provides dedicated single-tenant HSM hardware for cryptographic key storage under direct customer control.",
+    "topic": "Encryption & Key Management"
+  },
+  {
+    "id": "d2-q14",
+    "question": "If an IAM policy contains both an explicit ALLOW statement and an explicit DENY statement for the same API action, what is the resulting permission?",
+    "options": ["The ALLOW overrides the DENY", "The DENY statement always overrides the ALLOW statement", "The user gets read-only access", "AWS root approval is requested"],
+    "answer": 1,
+    "explanation": "In AWS IAM policy evaluation, an explicit DENY always overrides any ALLOW statement.",
+    "topic": "Identity & Access Management"
+  },
+  {
+    "id": "d2-q15",
+    "question": "Which service automatically scans EC2 instances and ECR container images for software OS vulnerabilities?",
+    "options": ["Amazon Inspector", "Amazon Macie", "AWS WAF", "AWS Artifact"],
+    "answer": 0,
+    "explanation": "Amazon Inspector automates vulnerability management by scanning EC2 instances and container images for software vulnerabilities.",
+    "topic": "Security Services"
+  },
+  {
+    "id": "d2-q16",
+    "question": "Under the Shared Responsibility Model, who is responsible for configuring security patches for an operating system running on Amazon EC2?",
+    "options": ["The Customer", "AWS", "Third-party OS vendors", "Amazon RDS team"],
+    "answer": 0,
+    "explanation": "For IaaS services like EC2, guest operating system updates and security patches are the sole responsibility of the customer.",
+    "topic": "Shared Responsibility Model"
+  },
+  {
+    "id": "d2-q17",
+    "question": "Which AWS IAM component represents an identity that can be assumed temporarily by an EC2 instance or external user?",
+    "options": ["IAM Role", "IAM User", "IAM Group", "Root Account"],
+    "answer": 0,
+    "explanation": "An IAM Role is an identity with permission policies that is assumed temporarily by users or AWS services.",
+    "topic": "Identity & Access Management"
+  },
+  {
+    "id": "d2-q18",
+    "question": "Which security service provides free managed protection against Layer 3 and Layer 4 DDoS attacks for all AWS customers by default?",
+    "options": ["AWS Shield Standard", "AWS Shield Advanced", "AWS WAF", "Amazon GuardDuty"],
+    "answer": 0,
+    "explanation": "AWS Shield Standard is automatically active for all AWS customers at no additional charge to protect against Layer 3/4 DDoS attacks.",
+    "topic": "Security Controls"
+  },
+  {
+    "id": "d2-q19",
+    "question": "What is the primary function of AWS Config?",
+    "options": ["Recording configuration history and evaluating resource compliance against guidelines over time", "Encrypting database volumes", "Mitigating SQL injection attacks", "Managing IAM passwords"],
+    "answer": 0,
+    "explanation": "AWS Config tracks configuration history and compliance of AWS resources against desired guidelines.",
+    "topic": "Compliance"
+  },
+  {
+    "id": "d2-q20",
+    "question": "Which service manages SSL/TLS certificates for encryption in transit with AWS services like CloudFront and Elastic Load Balancing?",
+    "options": ["AWS Certificate Manager (ACM)", "AWS KMS", "AWS Secrets Manager", "AWS IAM"],
+    "answer": 0,
+    "explanation": "AWS Certificate Manager (ACM) provisions and manages SSL/TLS certificates for in-transit network encryption.",
+    "topic": "Encryption & Key Management"
+  },
+  {
+    "id": "d2-q21",
+    "question": "Under the Shared Responsibility Model, who is responsible for managing underlying operating system patches on Amazon RDS database instances?",
+    "options": ["AWS", "The Customer", "Shared 50/50", "Oracle/MySQL vendors"],
+    "answer": 0,
+    "explanation": "Because RDS is a managed PaaS service, AWS manages the underlying operating system installation and security patching.",
+    "topic": "Shared Responsibility Model"
+  },
+  {
+    "id": "d2-q22",
+    "question": "Which IAM security best practice restricts user permissions strictly to the minimal access needed to perform their job?",
+    "options": ["Principle of Least Privilege", "Multi-Tenant Isolation", "Root Account Delegation", "Consolidated Access"],
+    "answer": 0,
+    "explanation": "The Principle of Least Privilege ensures users receive ONLY the minimal permissions necessary to perform their work.",
+    "topic": "Identity & Access Management"
+  },
+  {
+    "id": "d2-q23",
+    "question": "Which AWS tool provides single sign-on access across multiple AWS accounts using existing corporate directory credentials?",
+    "options": ["AWS IAM Identity Center (successor to AWS SSO)", "AWS KMS", "AWS Directory Service", "AWS Secrets Manager"],
+    "answer": 0,
+    "explanation": "AWS IAM Identity Center provides centralized single sign-on (SSO) management across AWS accounts.",
+    "topic": "Identity & Access Management"
+  },
+  {
+    "id": "d2-q24",
+    "question": "What is the key difference between Amazon CloudWatch and AWS CloudTrail?",
+    "options": ["CloudWatch monitors performance metrics; CloudTrail logs API calls and user actions", "CloudTrail monitors CPU; CloudWatch logs compliance certificates", "CloudWatch is for security; CloudTrail is for networking", "They are identical services"],
+    "answer": 0,
+    "explanation": "CloudWatch collects operational performance metrics and system logs. CloudTrail audits API event actions ('Who did what').",
+    "topic": "Compliance & Auditing"
+  },
+  {
+    "id": "d2-q25",
+    "question": "Which AWS security service provides 24/7 access to the AWS DDoS Response Team (DRT) and financial protection against scaling charges during a DDoS attack?",
+    "options": ["AWS Shield Advanced", "AWS Shield Standard", "AWS WAF", "Amazon GuardDuty"],
+    "answer": 0,
+    "explanation": "AWS Shield Advanced offers 24/7 access to the DRT, advanced mitigation, and financial protection against DDoS scaling costs.",
+    "topic": "Security Controls"
+  }
+]

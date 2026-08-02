@@ -9,7 +9,31 @@ export function renderNavLinks(navLinks, currentPath = "") {
   return navLinks
     .map((link) => {
       const isActive = link.href === currentPath;
-      return `<li><a href="${link.href}"${isActive ? ' class="is-active" aria-current="page"' : ""}>${link.label}</a></li>`;
+      if (link.children && link.children.length > 0) {
+        const childrenMarkup = link.children
+          .map(
+            (child) => `
+          <li>
+            <a href="${child.href}" class="dropdown-item">${child.label}</a>
+          </li>`
+          )
+          .join("");
+
+        return `
+        <li class="nav-item nav-item--dropdown">
+          <a href="${link.href}" class="dropdown-toggle${isActive ? " is-active" : ""}" aria-expanded="false">
+            ${link.label} <span class="dropdown-arrow" aria-hidden="true">&#9662;</span>
+          </a>
+          <ul class="dropdown-menu">
+            ${childrenMarkup}
+          </ul>
+        </li>`;
+      }
+
+      return `
+      <li class="nav-item">
+        <a href="${link.href}"${isActive ? ' class="is-active" aria-current="page"' : ""}>${link.label}</a>
+      </li>`;
     })
     .join("");
 }
@@ -66,7 +90,8 @@ export function renderAboutCard(aboutUs) {
       <div class="about-avatar" aria-hidden="true">${initial}</div>
       <div>
         <p class="about-name">${aboutUs.name}</p>
-        <p>${aboutUs.blurb}</p>
+        <p class="about-title">${aboutUs.title}</p>
+        <p class="about-blurb">${aboutUs.blurb}</p>
       </div>
     </div>`;
 }

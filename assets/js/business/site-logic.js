@@ -1,0 +1,72 @@
+// ==========================================================================
+// BUSINESS LOGIC LAYER
+// Takes plain data (from data/site-data.js) and turns it into markup.
+// Knows nothing about *where* things get mounted in the page - that's the
+// UI layer's job.
+// ==========================================================================
+
+export function renderNavLinks(navLinks, currentPath = "") {
+  return navLinks
+    .map((link) => {
+      const isActive = link.href === currentPath;
+      return `<li><a href="${link.href}"${isActive ? ' class="is-active" aria-current="page"' : ""}>${link.label}</a></li>`;
+    })
+    .join("");
+}
+
+export function renderReviewerCards(domains) {
+  return domains
+    .map(
+      (domain) => `
+      <a class="card card--${domain.id}" href="${domain.reviewerHref}">
+        <span class="card-badge">${domain.number}</span>
+        <h3 class="card-title">${domain.name}</h3>
+        <p class="card-desc">${domain.description}</p>
+        <span class="card-link">Read the reviewer &rarr;</span>
+      </a>`
+    )
+    .join("");
+}
+
+export function renderQuizCards(domains) {
+  return domains
+    .map(
+      (domain) => `
+      <a class="card card--${domain.id}" href="${domain.quizHref}">
+        <span class="card-badge">${domain.number}</span>
+        <h3 class="card-title">${domain.name}</h3>
+        <p class="card-desc">100 practice questions for this domain.</p>
+        <span class="card-link">Start practicing &rarr;</span>
+      </a>`
+    )
+    .join("");
+}
+
+export function renderMockExamCard(mockExam) {
+  return `
+    <a class="card card--mock-exam" href="${mockExam.href}">
+      <div>
+        <span class="card-badge">&#9889;</span>
+        <h3 class="card-title">${mockExam.title}</h3>
+        <p class="card-desc">${mockExam.description}</p>
+        <div class="mock-exam-meta">
+          <span>${mockExam.questionCount} Questions</span>
+          <span>${mockExam.timeLimit}</span>
+          <span>${mockExam.scope}</span>
+        </div>
+      </div>
+      <span class="cta">Take the mock exam</span>
+    </a>`;
+}
+
+export function renderAboutCard(aboutUs) {
+  const initial = aboutUs.name.charAt(0).toUpperCase();
+  return `
+    <div class="about-card">
+      <div class="about-avatar" aria-hidden="true">${initial}</div>
+      <div>
+        <p class="about-name">${aboutUs.name}</p>
+        <p>${aboutUs.blurb}</p>
+      </div>
+    </div>`;
+}

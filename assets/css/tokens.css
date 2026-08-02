@@ -1,0 +1,62 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   Single source of truth for color, type, and shape. Everything else reads
+   from these variables - change the palette or fonts here only.
+
+   THEME: bold flat-color geometric shapes on a graph-paper grid.
+   ========================================================================== */
+
+:root {
+  /* ---- Base ---- */
+  --color-paper:        #F5F1E6; /* graph-paper background */
+  --color-grid-line:    #DCD5C2; /* faint grid lines on the paper */
+  --color-ink:          #14151A; /* near-black - text, borders, outlines */
+  --color-cloud-white:  #FFFFFF; /* cards */
+  --color-slate-soft:   #4B4C55; /* secondary/body text on light bg */
+  --color-border:       #14151A; /* bold borders use pure ink, not soft grey */
+
+  /* ---- Accent palette (bold, flat, from the reference shapes) ---- */
+  --color-mustard:      #F2A73B;
+  --color-navy:         #16215E;
+  --color-cobalt:       #1E3FE0;
+  --color-sky:          #29A9F0;
+  --color-red:          #E8392B;
+
+  /* Domain color-coding: each domain owns one accent, reused for its
+     reviewer card AND its quiz card so the color = the domain everywhere. */
+  --color-domain-1: var(--color-mustard);
+  --color-domain-2: var(--color-navy);
+  --color-domain-3: var(--color-cobalt);
+  --color-domain-4: var(--color-red);
+  --color-mock-exam: var(--color-sky);
+
+  /* ---- Typography ---- */
+  --font-display: "Space Grotesk", system-ui, sans-serif; /* bold, geometric, technical */
+  --font-body: "Atkinson Hyperlegible", system-ui, sans-serif; /* dyslexia-friendly */
+
+  --body-font-size: 1.125rem;
+  --body-line-height: 1.75;
+  --body-letter-spacing: 0.01em;
+  --body-max-measure: 68ch;
+
+  /* ---- Spacing scale ---- */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* ---- Shape ----
+     Sharper corners than the old playful direction - Memphis/brutalist
+     shapes are blocky, not rounded pills. */
+  --radius-card: 0.5rem;
+  --radius-pill: 999px; /* kept for nav links / tags only */
+  --border-width: 3px;
+
+  /* ---- Shadow ----
+     Hard, offset "sticker" shadow instead of soft blur - matches the flat
+     graphic reference. */
+  --shadow-hard: 6px 6px 0 var(--color-ink);
+  --shadow-hard-sm: 4px 4px 0 var(--color-ink);
+}

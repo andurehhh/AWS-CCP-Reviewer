@@ -116,6 +116,7 @@ Virtual Private Cloud (VPC) and global networking components securely route appl
 - **Elastic Load Balancing (ELB)**: Automatically distributes incoming application traffic across multiple target instances (EC2, ECS, Lambda) across Availability Zones.
   - **Application Load Balancer (ALB)**: Operates at Layer 7 (HTTP/HTTPS routing, microservices, path-based routing).
   - **Network Load Balancer (NLB)**: Operates at Layer 4 (TCP/UDP, ultra-high performance, static IP support).
+  - **Gateway Load Balancer (GLB)**: Operates at Layer 3 (deploy, manage and scale third-party virtual appliances such as firewalls, intrusion detection systems, and deep packet inspection systems.)
 - **Amazon Route 53**: Highly available cloud Domain Name System (DNS) service. Supports routing policies: Simple, Weighted, Latency, Failover, Geolocation, and Geoproximity.
 - **Amazon CloudFront**: Global Content Delivery Network (CDN) that caches content at Edge Locations worldwide for fast video streaming, web assets, and dynamic API delivery.
 - **AWS Direct Connect**: Dedicated physical fiber connection from an on-premise data center directly to AWS, bypassing the public internet for consistent throughput and low latency.
@@ -144,8 +145,10 @@ Services designed to streamline migrating databases, servers, and massive datase
 - **AWS Database Migration Service (DMS)**: Helps migrate databases to AWS quickly and securely with minimal application downtime. Supports homogeneous (MySQL to MySQL) and heterogeneous (Oracle to Aurora) migrations.
 - **AWS Application Migration Service (MGN)**: Primary migration service for lift-and-shift server migration to AWS without changing source applications.
 - **AWS DataSync**: Automated data transfer service that simplifies moving data between on-premises storage and S3, EFS, or FSx.
-- **AWS Snow Family**: Physical storage devices used to transfer petabytes/exabytes of data into AWS when network bandwidth is limited or unavailable:
-  - **AWS Snowball Edge**: Storage-optimized or compute-optimized briefcase device (80+ TB capacity).
+- **AWS Data Transfer Terminal**: A secure, physical facility provided by AWS where customers can bring their own physical storage devices (SSDs, hard drives) and plug them directly into a 100G+ high-speed optical fiber network to upload data directly to the AWS Cloud. This reduces upload times from days/weeks to minutes and is the new recommended solution for physical data migration.
+- **AWS Snow Family**: Physical storage devices used to transfer petabytes/exabytes of data into AWS when network bandwidth is limited, unavailable, or when running edge compute workloads in austere environments.
+  - **AWS Snowball Edge**: Rugged, secure briefcase-sized device (80+ TB capacity) available in *Storage Optimized* or *Compute Optimized* configurations. *(Note: As of Nov 2025, restricted to existing AWS customers only, but remains highly testable on the CCP exam for scenarios involving "offline migration" or "no internet connection").*
+  - **Legacy Devices (Exam Distractors)**: Be aware of *AWS Snowcone* (small 4.5lb device) and *AWS Snowmobile* (a 45-foot shipping container truck), which have been discontinued but may appear as incorrect distractor options on the exam.
 - **AWS Migration Hub**: Single central dashboard to track migration progress across multiple AWS tools.
 
 ---

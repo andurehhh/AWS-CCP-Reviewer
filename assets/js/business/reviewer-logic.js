@@ -111,7 +111,7 @@ export function parseMarkdownToHTML(markdownText) {
     const rawText = code.textContent;
 
     // 1. AWS Global Infrastructure Diagram
-    if (rawText.includes("AWS GLOBAL") && rawText.includes("AVAILABILITY ZONE")) {
+    if (rawText.includes("AWS GLOBAL") && (rawText.includes("AVAILABILITY") || rawText.includes("REGION"))) {
       const diagram = document.createElement("div");
       diagram.className = "visual-diagram visual-diagram--global";
       diagram.innerHTML = `
@@ -140,8 +140,8 @@ export function parseMarkdownToHTML(markdownText) {
           </div>
           <div class="diagram-box diagram-box--edge">
             <span class="card-icon">&#9889;</span>
-            <strong>Edge Locations & CloudFront POPs</strong>
-            <small>Global Caching & DNS Points of Presence</small>
+            <strong>AWS Edge Infrastructure</strong>
+            <small>Edge Locations (CloudFront POPs, Route 53), Local Zones, Wavelength & Outposts</small>
           </div>
         </div>`;
       code.parentNode.parentNode.replaceChild(diagram, code.parentNode);

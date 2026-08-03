@@ -69,14 +69,14 @@ AWS provides dedicated tools to estimate, track, visualize, and control cloud sp
 
 ## AWS Support Plans
 
-AWS offers 4 primary technical Support Plans tailored to different operational needs and organizational scale.
+AWS offers structured technical Support Plans tailored to different operational needs. (Note: Legacy Developer and Business plans were replaced by Business Support+).
 
-| Support Plan | Target Audience | Technical Support Access | Response Times (SLA) | TAM Included? |
+| Support Plan | Target Audience | Technical Support Access | Response Times (SLA) | Key Enterprise Features |
 | :--- | :--- | :--- | :--- | :--- |
-| **Basic** | All AWS Customers | Customer Service & Communities only | N/A | No |
-| **Developer** | Experimentation & Testing | Email support during business hours | < 24h (General), < 12h (System Impaired) | No |
-| **Business** | Production Workloads | 24/7 Phone, Web Chat & Email | < 1h (Production System Down), < 4h (System Impaired) | No |
-| **Enterprise** | Mission-Critical Production | 24/7 Phone, Web Chat & Email | **< 15 min** (Business-Critical System Down) | **YES** (Designated TAM) |
+| **Basic** | All AWS Customers | Customer Service & Communities only | N/A | None |
+| **Business Support+** | Production Workloads (Min. $29/mo) | 24/7 Phone, Web Chat & Email | < 1h (Production System Down), < 4h (System Impaired) | None |
+| **Enterprise Support** | Mission-Critical (Min. $5,000/mo) | 24/7 Phone, Web Chat & Email | **< 15 min** (Business-Critical System Down) | Designated TAM, Concierge Billing, AWS Infrastructure Event Management (IEM) |
+| **Unified Operations** | Massive Scale (Min. $50,000/mo) | 24/7 Phone, Web Chat & Email | **< 5 min** (Via Incident Management Engineers) | All Enterprise features + Incident Management Engineers (IMEs) |
 
 ---
 

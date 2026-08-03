@@ -66,19 +66,23 @@ AWS operates a global infrastructure footprint designed to deliver low-latency p
 
 ```
 +-----------------------------------------------------------------------+
-|                             AWS GLOBAL                                |
+|                              AWS GLOBAL                               |
 |                                                                       |
 |  +-----------------------------------------------------------------+  |
 |  |                           AWS REGION                            |  |
-|  |  +------------------+  +------------------+  +------------------+  |  |
-|  |  |  AVAILABILITY    |  |  AVAILABILITY    |  |  AVAILABILITY    |  |  |
-|  |  |  ZONE 1 (AZ-1)   |  |  ZONE 2 (AZ-2)   |  |  ZONE 3 (AZ-3)   |  |  |
-|  |  |  [Data Center]   |  |  [Data Center]   |  |  [Data Center]   |  |  |
-|  |  +------------------+  +------------------+  +------------------+  |  |
+|  |  +------------------+  +------------------+  +------------------+  |
+|  |  |   AVAILABILITY   |  |   AVAILABILITY   |  |   AVAILABILITY   |  |
+|  |  |   ZONE 1 (AZ-1)  |  |   ZONE 2 (AZ-2)  |  |   ZONE 3 (AZ-3)  |  |
+|  |  | [  Data Center ] |  | [  Data Center ] |  | [  Data Center ] |  |
+|  |  +------------------+  +------------------+  +------------------+  |
 |  +-----------------------------------------------------------------+  |
 |                                                                       |
 |  +-----------------------------------------------------------------+  |
-|  | EDGE LOCATIONS (CloudFront CDN, Route 53 DNS caching points)      |  |
+|  |                    AWS EDGE INFRASTRUCTURE                      |  |
+|  | - Edge Locations (CloudFront CDN, Route 53 DNS caching points)  |  |
+|  | - Local Zones (Extend Regions to metropolitan areas)            |  |
+|  | - Wavelength Zones (AWS services at the edge of 5G networks)    |  |
+|  | - AWS Outposts (Native AWS services on-premises)                |  |
 |  +-----------------------------------------------------------------+  |
 +-----------------------------------------------------------------------+
 ```

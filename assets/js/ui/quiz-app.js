@@ -15,7 +15,6 @@ let allRawQuestions = [];
 let questions = [];
 let currentIndex = 0;
 let userAnswers = {};
-let flaggedQuestions = new Set();
 let currentDomain = null;
 
 const QUESTIONS_PER_QUIZ = 30;
@@ -39,16 +38,8 @@ function renderQuestion() {
   const q = questions[currentIndex];
   const selectedIdx = userAnswers[currentIndex];
   const hasAnswered = selectedIdx !== undefined;
-  const isFlagged = flaggedQuestions.has(currentIndex);
 
   updateProgressBar();
-
-  // Flag button state
-  const flagBtn = document.querySelector("#flag-btn");
-  if (flagBtn) {
-    flagBtn.classList.toggle("is-flagged", isFlagged);
-    flagBtn.innerHTML = isFlagged ? "&#9873; Flagged" : "&#9872; Flag for Review";
-  }
 
   // Question header & text
   mount("#question-badge", `Question ${currentIndex + 1} of ${questions.length} &middot; ${q.topic || "Domain Practice"}`);
@@ -189,7 +180,6 @@ function renderResults() {
 
     document.querySelector("#retake-btn")?.addEventListener("click", () => {
       userAnswers = {};
-      flaggedQuestions.clear();
       currentIndex = 0;
       const shuffled = shuffleArray(allRawQuestions);
       questions = shuffled.slice(0, Math.min(QUESTIONS_PER_QUIZ, shuffled.length));
@@ -232,15 +222,6 @@ async function initQuiz() {
       currentIndex++;
       renderQuestion();
     }
-  });
-
-  document.querySelector("#flag-btn")?.addEventListener("click", () => {
-    if (flaggedQuestions.has(currentIndex)) {
-      flaggedQuestions.delete(currentIndex);
-    } else {
-      flaggedQuestions.add(currentIndex);
-    }
-    renderQuestion();
   });
 
   document.querySelector("#submit-btn")?.addEventListener("click", handleQuizSubmission);

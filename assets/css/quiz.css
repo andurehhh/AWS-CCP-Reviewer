@@ -180,21 +180,41 @@
 }
 
 .flag-question-btn {
-  background: var(--color-cloud-white);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
   border: 2px solid var(--color-ink);
-  padding: 0.35rem 0.75rem;
+  box-shadow: 2px 2px 0 var(--color-ink);
+  padding: 0.35rem 0.85rem;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  border-radius: 4px;
-  transition: all 0.15s ease;
+  border-radius: var(--radius-card);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.flag-question-btn:hover,
+.flag-question-btn:hover {
+  background-color: #FFFDF0;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
 .flag-question-btn.is-flagged {
-  background-color: var(--color-mustard);
+  background-color: var(--color-red);
+  color: var(--color-cloud-white);
+  border-color: var(--color-ink);
   box-shadow: 2px 2px 0 var(--color-ink);
+}
+
+.flag-question-btn.is-flagged:hover {
+  background-color: #C02619;
 }
 
 /* Question Text */

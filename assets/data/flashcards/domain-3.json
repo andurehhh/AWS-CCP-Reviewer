@@ -1,0 +1,82 @@
+[
+  {
+    "id": "fc-d3-01",
+    "domain": 3,
+    "category": "Compute",
+    "term": "Amazon EC2 (Elastic Compute Cloud)",
+    "definition": "Web service providing resizable virtual servers (instances) in the cloud with full control over operating system and hardware configuration.",
+    "keyTakeaway": "IaaS (Infrastructure as a Service). Pay per second/hour."
+  },
+  {
+    "id": "fc-d3-02",
+    "domain": 3,
+    "category": "Compute",
+    "term": "AWS Lambda",
+    "definition": "Serverless compute service that runs code in response to events and automatically manages underlying compute resources.",
+    "keyTakeaway": "FaaS (Function as a Service). Event-driven; zero server management; pay per millisecond execution."
+  },
+  {
+    "id": "fc-d3-03",
+    "domain": 3,
+    "category": "Storage",
+    "term": "Amazon S3 (Simple Storage Service)",
+    "definition": "Object storage service offering industry-leading scalability, data availability, security, and performance for unstructured data.",
+    "keyTakeaway": "Stores objects in buckets. Designed for 99.999999999% (11 9's) durability."
+  },
+  {
+    "id": "fc-d3-04",
+    "domain": 3,
+    "category": "Storage",
+    "term": "Amazon EBS (Elastic Block Store)",
+    "definition": "Persistent block storage volumes designed for use with Amazon EC2 instances.",
+    "keyTakeaway": "Acts like a virtual hard drive attached to a single EC2 instance in the same AZ."
+  },
+  {
+    "id": "fc-d3-05",
+    "domain": 3,
+    "category": "Storage",
+    "term": "Amazon EFS (Elastic File System)",
+    "definition": "Serverless, fully managed elastic NFS file system that can be mounted simultaneously by hundreds of EC2 instances.",
+    "keyTakeaway": "Shared file storage across multiple EC2 instances & AZs."
+  },
+  {
+    "id": "fc-d3-06",
+    "domain": 3,
+    "category": "Database",
+    "term": "Amazon RDS (Relational Database Service)",
+    "definition": "Managed relational database service supporting Aurora, PostgreSQL, MySQL, MariaDB, Oracle, and SQL Server.",
+    "keyTakeaway": "Handles provisioning, patching, backups, and Multi-AZ replication for SQL databases."
+  },
+  {
+    "id": "fc-d3-07",
+    "domain": 3,
+    "category": "Database",
+    "term": "Amazon DynamoDB",
+    "definition": "Fully managed, serverless NoSQL key-value and document database delivering single-digit millisecond performance at any scale.",
+    "keyTakeaway": "Non-relational (NoSQL) database with automatic scaling and Multi-Region replication."
+  },
+  {
+    "id": "fc-d3-08",
+    "domain": 3,
+    "category": "Analytics & DW",
+    "term": "Amazon Redshift",
+    "definition": "Fully managed, petabyte-scale cloud data warehouse service for complex analytical queries and business intelligence.",
+    "keyTakeaway": "OLAP (Online Analytical Processing) column-oriented data warehouse."
+  },
+  {
+    "id": "fc-d3-09",
+    "domain": 3,
+    "category": "Networking",
+    "term": "Amazon VPC (Virtual Private Cloud)",
+    "definition": "Logically isolated virtual network dedicated to your AWS account where you launch resources in defined subnets.",
+    "keyTakeaway": "Full control over IP address ranges, subnets, route tables, and network gateways."
+  },
+  {
+    "id": "fc-d3-10",
+    "domain": 3,
+    "category": "Networking & DNS",
+    "term": "Amazon Route 53",
+    "definition": "Highly available and scalable cloud Domain Name System (DNS) web service with health checking and domain registration.",
+    "keyTakeaway": "Translates domain names to IP addresses (Port 53). Supports latency, geo, and failover routing."
+  }
+]

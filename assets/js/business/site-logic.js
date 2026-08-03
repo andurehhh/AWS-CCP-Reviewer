@@ -59,7 +59,7 @@ export function renderQuizCards(domains) {
       <a class="card card--${domain.id}" href="${domain.quizHref}">
         <span class="card-badge">${domain.number}</span>
         <h3 class="card-title">${domain.name}</h3>
-        <p class="card-desc">100 practice questions for this domain.</p>
+        <p class="card-desc">30 randomized practice questions per session.</p>
         <span class="card-link">Start practicing &rarr;</span>
       </a>`
     )

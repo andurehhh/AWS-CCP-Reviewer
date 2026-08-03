@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS CCP Flashcards - Service & Concept Active Recall</title>
+  <meta name="description"
+    content="Interactive 3D AWS Certified Cloud Practitioner (CLF-C02) flashcards for high-speed active recall of AWS services, security, architecture, and billing concepts." />
+
+  <!-- Fonts: Space Grotesk (display) + Atkinson Hyperlegible (dyslexia-friendly body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/navbar.css" />
+  <link rel="stylesheet" href="../assets/css/flashcard.css" />
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="navbar-brand" href="../index.html#overview">
+        <span class="brand-badge" aria-hidden="true">&#9633;</span>
+        CCP Reviewer
+      </a>
+      <div class="navbar-right">
+        <nav aria-label="Primary">
+          <ul class="navbar-links" id="navbar-links">
+            <!-- populated dynamically -->
+          </ul>
+        </nav>
+        <button class="navbar-toggle" id="navbar-toggle" aria-expanded="false" aria-controls="navbar-links"
+          aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flashcard-section">
+    <div class="container section-panel">
+
+      <!-- Flashcards Title Banner -->
+      <div class="flashcard-header">
+        <span class="eyebrow">Flashcards</span>
+        <h1 style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; margin-top: 0.5rem; text-transform: uppercase;">AWS CCP High-Yield Flashcards</h1>
+        <p style="color: var(--color-slate-soft); font-size: 1.1rem;">Active recall training for AWS service definitions, core architecture pillars, and exam triggers.</p>
+      </div>
+
+      <!-- Controls & Filter Bar -->
+      <div class="flashcard-controls">
+        <div class="filter-group">
+          <div class="filter-item">
+            <label for="domain-select">Domain:</label>
+            <select id="domain-select" class="filter-select">
+              <option value="all">All Domains (1 - 4)</option>
+              <option value="1">Domain 1: Cloud Concepts</option>
+              <option value="2">Domain 2: Security & Compliance</option>
+              <option value="3">Domain 3: Cloud Technology</option>
+              <option value="4">Domain 4: Billing & Pricing</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="category-select">Category:</label>
+            <select id="category-select" class="filter-select">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="mode-select">Show First:</label>
+            <select id="mode-select" class="filter-select">
+              <option value="term">Term First</option>
+              <option value="definition">Definition First</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="action-group">
+          <button class="btn-shuffle" id="shuffle-btn" title="Randomize card deck order (Shortcut: S)">
+            <span class="spin-icon">&#8635;</span>
+            <span>Shuffle Deck</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3D Flashcard Stage -->
+      <div class="flashcard-stage" id="flashcard-stage">
+        <div class="flashcard-card" id="flashcard-card" tabIndex="0" role="button" aria-label="Flashcard. Click or press Space to flip.">
+          <!-- Populated dynamically via flashcard-app.js -->
+        </div>
+      </div>
+
+      <!-- Deck Navigation & Progress Counter -->
+      <div class="deck-navigation">
+        <button class="nav-btn" id="prev-card-btn" aria-label="Previous flashcard (Shortcut: Left Arrow or A)">
+          &larr; Previous
+        </button>
+        <div class="deck-counter" id="deck-counter">0 of 0</div>
+        <button class="nav-btn" id="next-card-btn" aria-label="Next flashcard (Shortcut: Right Arrow or D)">
+          Next &rarr;
+        </button>
+      </div>
+
+      <!-- Keyboard Shortcuts Reference -->
+      <div class="keyboard-hints">
+        <span><span class="key-pill">Space</span> Flip Card</span>
+        <span><span class="key-pill">&larr;</span> / <span class="key-pill">A</span> Previous Card</span>
+        <span><span class="key-pill">&rarr;</span> / <span class="key-pill">D</span> Next Card</span>
+        <span><span class="key-pill">S</span> Shuffle Deck</span>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built by an aspiring Cloud Practitioner with the help of AI, for all future Cloud Practitioners. Good luck out there.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/js/ui/flashcard-app.js"></script>
+</body>
+
+</html>

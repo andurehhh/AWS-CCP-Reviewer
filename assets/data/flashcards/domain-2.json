@@ -1,0 +1,82 @@
+[
+  {
+    "id": "fc-d2-01",
+    "domain": 2,
+    "category": "Security Model",
+    "term": "Shared Responsibility Model",
+    "definition": "AWS is responsible for security OF the cloud (hardware, host OS, data centers). Customer is responsible for security IN the cloud (data, IAM, guest OS, network config).",
+    "keyTakeaway": "AWS manages infrastructure; Customer manages data & access."
+  },
+  {
+    "id": "fc-d2-02",
+    "domain": 2,
+    "category": "Identity & Access",
+    "term": "AWS IAM (Identity and Access Management)",
+    "definition": "Web service to securely manage access to AWS services and resources by creating users, groups, roles, and JSON policies.",
+    "keyTakeaway": "Principle of Least Privilege: Grant only permissions necessary to perform a task."
+  },
+  {
+    "id": "fc-d2-03",
+    "domain": 2,
+    "category": "Threat Detection",
+    "term": "Amazon GuardDuty",
+    "definition": "Intelligent threat detection service that continuously monitors AWS accounts and workloads using ML for unauthorized activity.",
+    "keyTakeaway": "Analyzes VPC Flow Logs, AWS CloudTrail, and DNS logs automatically."
+  },
+  {
+    "id": "fc-d2-04",
+    "domain": 2,
+    "category": "Vulnerability Mgmt",
+    "term": "Amazon Inspector",
+    "definition": "Automated vulnerability management service that scans Amazon EC2 instances and container images (ECR) for software vulnerabilities.",
+    "keyTakeaway": "Agent-based or agentless software vulnerability & network exposure scanner."
+  },
+  {
+    "id": "fc-d2-05",
+    "domain": 2,
+    "category": "DDoS Protection",
+    "term": "AWS Shield",
+    "definition": "Managed Distributed Denial of Service (DDoS) protection service for applications running on AWS.",
+    "keyTakeaway": "Shield Standard (free for all AWS customers); Shield Advanced (24/7 DDoS response team & financial protection)."
+  },
+  {
+    "id": "fc-d2-06",
+    "domain": 2,
+    "category": "Application Firewall",
+    "term": "AWS WAF (Web Application Firewall)",
+    "definition": "Web application firewall that helps protect web applications from common web exploits (SQL injection, XSS) and bot traffic.",
+    "keyTakeaway": "Monitors HTTP/HTTPS requests at Layer 7."
+  },
+  {
+    "id": "fc-d2-07",
+    "domain": 2,
+    "category": "Encryption & Keys",
+    "term": "AWS KMS (Key Management Service)",
+    "definition": "Managed service to create, control, and manage cryptographic keys used to encrypt data across AWS services.",
+    "keyTakeaway": "Enables envelope encryption and manages Customer Master Keys (CMKs)."
+  },
+  {
+    "id": "fc-d2-08",
+    "domain": 2,
+    "category": "Auditing & Compliance",
+    "term": "AWS CloudTrail",
+    "definition": "Service that records AWS API calls, account activity, and user actions for auditing and governance across your AWS infrastructure.",
+    "keyTakeaway": "Who did what, when, and from where in your AWS account."
+  },
+  {
+    "id": "fc-d2-09",
+    "domain": 2,
+    "category": "Compliance Reports",
+    "term": "AWS Artifact",
+    "definition": "Centralized resource for on-demand access to AWS security and compliance reports (SOC, PCI-DSS) and agreements.",
+    "keyTakeaway": "Free portal to download AWS auditor reports and sign agreements."
+  },
+  {
+    "id": "fc-d2-10",
+    "domain": 2,
+    "category": "Data Privacy",
+    "term": "Amazon Macie",
+    "definition": "Fully managed data security and privacy service that uses machine learning to discover and protect sensitive data (PII) in Amazon S3.",
+    "keyTakeaway": "Scans S3 buckets for Personally Identifiable Information (PII)."
+  }
+]

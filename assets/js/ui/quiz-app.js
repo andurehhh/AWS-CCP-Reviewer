@@ -9,13 +9,16 @@ import { domains, navLinks } from "../data/site-data.js";
 import { renderNavLinks } from "../business/site-logic.js";
 import { getAdjustedNavLinks, initNavToggle } from "./shared-nav.js";
 import { fetchQuizQuestions } from "../data/quiz-data.js";
-import { calculateQuizResults } from "../business/quiz-logic.js";
+import { calculateQuizResults, shuffleArray } from "../business/quiz-logic.js";
 
+let allRawQuestions = [];
 let questions = [];
 let currentIndex = 0;
 let userAnswers = {};
 let flaggedQuestions = new Set();
 let currentDomain = null;
+
+const QUESTIONS_PER_QUIZ = 30;
 
 function mount(selector, html) {
   const el = document.querySelector(selector);
@@ -188,6 +191,8 @@ function renderResults() {
       userAnswers = {};
       flaggedQuestions.clear();
       currentIndex = 0;
+      const shuffled = shuffleArray(allRawQuestions);
+      questions = shuffled.slice(0, Math.min(QUESTIONS_PER_QUIZ, shuffled.length));
       if (resultsContainer) resultsContainer.style.display = "none";
       if (quizContainer) quizContainer.style.display = "block";
       renderQuestion();
@@ -206,7 +211,7 @@ async function initQuiz() {
       `var(--color-domain-${currentDomain.number})`
     );
     mount("#quiz-title", `${currentDomain.name} Practice Quiz`);
-    mount("#quiz-subtitle", `Practice Questions for Domain ${currentDomain.number}.`);
+    mount("#quiz-subtitle", `30 Randomized Practice Questions for Domain ${currentDomain.number}.`);
   }
 
   // Mount navbar
@@ -240,9 +245,11 @@ async function initQuiz() {
 
   document.querySelector("#submit-btn")?.addEventListener("click", handleQuizSubmission);
 
-  // Fetch JSON question bank
+  // Fetch JSON question bank & sample 30 questions
   try {
-    questions = await fetchQuizQuestions(domainId);
+    allRawQuestions = await fetchQuizQuestions(domainId);
+    const shuffled = shuffleArray(allRawQuestions);
+    questions = shuffled.slice(0, Math.min(QUESTIONS_PER_QUIZ, shuffled.length));
     renderQuestion();
   } catch (error) {
     console.error("Error loading quiz questions:", error);

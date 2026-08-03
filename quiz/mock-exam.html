@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full Mock Exam (65 Qs) - AWS CCP Reviewer</title>
+  <meta name="description"
+    content="Official 90-minute 65-question timed mock exam for AWS Certified Cloud Practitioner (CLF-C02) with weighted domain questions and detailed diagnostic score report." />
+
+  <!-- Fonts: Space Grotesk (display) + Atkinson Hyperlegible (dyslexia-friendly body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/navbar.css" />
+  <link rel="stylesheet" href="../assets/css/quiz.css" />
+  <link rel="stylesheet" href="../assets/css/mock-exam.css" />
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="navbar-brand" href="../index.html#overview">
+        <span class="brand-badge" aria-hidden="true">&#9633;</span>
+        CCP Reviewer
+      </a>
+      <div class="navbar-right">
+        <nav aria-label="Primary">
+          <ul class="navbar-links" id="navbar-links">
+            <!-- populated dynamically -->
+          </ul>
+        </nav>
+        <button class="navbar-toggle" id="navbar-toggle" aria-expanded="false" aria-controls="navbar-links"
+          aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mock-exam-section">
+    <div class="container">
+
+      <!-- Sticky Exam Timer & Header Bar -->
+      <div class="exam-sticky-bar">
+        <div class="exam-bar-title">
+          <span>AWS CLF-C02 Full Mock Exam</span>
+        </div>
+        <div class="exam-bar-meta">
+          <span id="exam-progress-text" style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Question 1 of 65</span>
+          <div class="exam-timer" id="exam-timer">⏱️ 90:00</div>
+        </div>
+      </div>
+
+      <!-- Main Layout: Question Viewport + Sidebar Navigator -->
+      <div class="mock-exam-layout" id="mock-exam-main-container">
+        
+        <!-- Question Viewport Panel -->
+        <div class="quiz-container">
+          <div class="quiz-question-header">
+            <span class="question-number-badge" id="question-badge">Question 1 of 65</span>
+            <button class="flag-question-btn" id="flag-btn">&#9872; Flag for Review</button>
+          </div>
+
+          <div class="quiz-question-text" id="question-text">
+            Loading mock exam questions...
+          </div>
+
+          <div class="quiz-options-list" id="options-list">
+            <!-- Options populated dynamically -->
+          </div>
+
+          <div class="quiz-footer">
+            <button class="quiz-btn" id="prev-btn" disabled>&larr; Previous</button>
+            <button class="quiz-btn quiz-btn--primary" id="next-btn">Next &rarr;</button>
+            <button class="quiz-btn quiz-btn--primary" id="submit-btn" style="display: none; background-color: var(--color-red); color: white;">
+              Submit Final Exam
+            </button>
+          </div>
+        </div>
+
+        <!-- 65-Question Navigator Grid Panel -->
+        <aside class="exam-navigator-panel">
+          <div class="navigator-header">
+            <span>Question Navigator</span>
+            <span>65 Qs</span>
+          </div>
+          <div class="navigator-grid" id="navigator-grid">
+            <!-- 65 Pills populated dynamically -->
+          </div>
+        </aside>
+
+      </div>
+
+      <!-- Results & Diagnostic Score Report Container -->
+      <div class="mock-results-container" id="results-container">
+        <!-- Populated dynamically via mock-exam-app.js -->
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built by an aspiring Cloud Practitioner with the help of AI, for all future Cloud Practitioners. Good luck out there.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/js/ui/mock-exam-app.js"></script>
+</body>
+
+</html>

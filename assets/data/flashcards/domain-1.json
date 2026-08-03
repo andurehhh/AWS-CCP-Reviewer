@@ -1,0 +1,66 @@
+[
+  {
+    "id": "fc-d1-01",
+    "domain": 1,
+    "category": "Cloud Architecture",
+    "term": "AWS Well-Architected Framework",
+    "definition": "A set of principles and guidelines for designing secure, high-performing, resilient, and efficient cloud infrastructure.",
+    "keyTakeaway": "6 Pillars: Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability."
+  },
+  {
+    "id": "fc-d1-02",
+    "domain": 1,
+    "category": "Economics",
+    "term": "CapEx vs OpEx",
+    "definition": "CapEx (Capital Expenditure) requires upfront capital investment in physical servers/hardware. OpEx (Operational Expenditure) pays for resources on-demand as they are used.",
+    "keyTakeaway": "AWS trades upfront CapEx for low variable OpEx (pay-as-you-go)."
+  },
+  {
+    "id": "fc-d1-03",
+    "domain": 1,
+    "category": "Infrastructure",
+    "term": "AWS Region",
+    "definition": "A physical, isolated geographical area in the world that contains multiple, physically separated Availability Zones (AZs).",
+    "keyTakeaway": "Each Region has at least 3 AZs. Regions are chosen based on compliance, latency, cost, and service availability."
+  },
+  {
+    "id": "fc-d1-04",
+    "domain": 1,
+    "category": "Infrastructure",
+    "term": "Availability Zone (AZ)",
+    "definition": "One or more discrete physical data centers with redundant power, networking, and connectivity within an AWS Region.",
+    "keyTakeaway": "AZs are physically isolated from each other (miles apart) to protect against localized disasters."
+  },
+  {
+    "id": "fc-d1-05",
+    "domain": 1,
+    "category": "Infrastructure",
+    "term": "Edge Location & CloudFront POP",
+    "definition": "AWS sites that cache content closer to global end-users to reduce latency.",
+    "keyTakeaway": "Used primarily by Amazon CloudFront (CDN) and AWS Global Accelerator."
+  },
+  {
+    "id": "fc-d1-06",
+    "domain": 1,
+    "category": "Cloud Models",
+    "term": "Hybrid Cloud Deployment",
+    "definition": "A cloud deployment model connecting on-premises data centers with AWS cloud infrastructure.",
+    "keyTakeaway": "Common hybrid services: AWS Outposts, AWS Storage Gateway, AWS Direct Connect."
+  },
+  {
+    "id": "fc-d1-07",
+    "domain": 1,
+    "category": "Economics",
+    "term": "Economies of Scale",
+    "definition": "AWS aggregates usage from hundreds of thousands of customers, resulting in lower pay-as-you-go prices for all users.",
+    "keyTakeaway": "Higher cloud usage = lower variable costs for customers."
+  },
+  {
+    "id": "fc-d1-08",
+    "domain": 1,
+    "category": "Architecture",
+    "term": "Loose Coupling",
+    "definition": "An architectural principle where application components are decoupled so that a failure in one component doesn't cascade to others.",
+    "keyTakeaway": "Achieved using messaging queues and event-driven services like Amazon SQS and SNS."
+  }
+]

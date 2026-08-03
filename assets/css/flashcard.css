@@ -1,0 +1,426 @@
+/* ==========================================================================
+   FLASHCARDS COMPONENT STYLES
+   Graph-paper Memphis aesthetic matching tokens.css & landing.css.
+   ========================================================================== */
+
+.flashcard-section {
+  padding: var(--space-xl) 0;
+}
+
+.flashcard-header {
+  margin-bottom: var(--space-lg);
+}
+
+/* Section Panel wrapping controls & cards */
+.flashcard-panel {
+  background-color: var(--color-cloud-white);
+  border: var(--border-width) solid var(--color-ink);
+  box-shadow: var(--shadow-hard);
+  padding: var(--space-lg);
+}
+
+/* Controls Bar: Filters & Actions */
+.flashcard-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  background-color: var(--color-paper);
+  border: var(--border-width) solid var(--color-ink);
+  box-shadow: var(--shadow-hard-sm);
+  padding: 1rem 1.25rem;
+  margin-bottom: var(--space-lg);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.filter-select {
+  background-color: var(--color-cloud-white);
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-card);
+  padding: 0.5rem 0.85rem;
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 2px 2px 0 var(--color-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.filter-select:hover,
+.filter-select:focus-visible {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-shuffle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--color-mustard);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 0.9rem;
+  border: var(--border-width) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  padding: 0.6rem 1.25rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-hard-sm);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-shuffle:hover,
+.btn-shuffle:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+.btn-shuffle:active {
+  transform: translate(0, 0);
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+
+.btn-shuffle .spin-icon {
+  display: inline-block;
+  font-size: 1.1rem;
+  transition: transform 0.4s ease;
+}
+
+.btn-shuffle:hover .spin-icon {
+  transform: rotate(180deg);
+}
+
+.flashcard-stage {
+  perspective: 1200px;
+  max-width: 680px;
+  margin: 0 auto var(--space-lg);
+  width: 100%;
+  overflow: visible;
+  padding: 4px;
+}
+
+.flashcard-card,
+.flashcard-card *,
+.nav-btn,
+.btn-shuffle {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none !important;
+}
+
+.flashcard-card {
+  width: 100%;
+  min-height: 360px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+  cursor: pointer;
+  opacity: 1;
+}
+
+.flashcard-card:focus,
+.flashcard-card:focus-visible,
+.flashcard-card:active {
+  outline: none !important;
+  box-shadow: none;
+}
+
+.flashcard-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* Slide Out Left (Next card moving out) */
+.flashcard-card.slide-out-left {
+  transform: translateX(-110%) rotate(-6deg);
+  opacity: 0;
+  transition: transform 0.22s ease-in, opacity 0.2s ease-in;
+}
+
+/* Slide Out Right (Prev card moving out) */
+.flashcard-card.slide-out-right {
+  transform: translateX(110%) rotate(6deg);
+  opacity: 0;
+  transition: transform 0.22s ease-in, opacity 0.2s ease-in;
+}
+
+/* Initial state for incoming card from Right */
+.flashcard-card.slide-in-right {
+  transform: translateX(110%) rotate(6deg);
+  opacity: 0;
+  transition: none !important;
+}
+
+/* Initial state for incoming card from Left */
+.flashcard-card.slide-in-left {
+  transform: translateX(-110%) rotate(-6deg);
+  opacity: 0;
+  transition: none !important;
+}
+
+.card-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-card);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--color-cloud-white);
+  border: var(--border-width) solid var(--color-ink);
+  box-shadow: var(--shadow-hard);
+  border-top-width: 8px; /* Thicker domain accent top border */
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.flashcard-card:hover .card-face {
+  box-shadow: 8px 8px 0 var(--color-ink);
+}
+
+/* Dynamic Domain Top Border Colors */
+.card-face[data-domain="1"] { border-top-color: var(--color-domain-1); }
+.card-face[data-domain="2"] { border-top-color: var(--color-domain-2); }
+.card-face[data-domain="3"] { border-top-color: var(--color-domain-3); }
+.card-face[data-domain="4"] { border-top-color: var(--color-domain-4); }
+
+/* Front Face Styling */
+.card-face--front {
+  background-color: var(--color-cloud-white);
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card-domain-badge {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0.75rem;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background-color: var(--color-ink);
+  color: var(--color-cloud-white);
+}
+
+.card-face[data-domain="1"] .card-domain-badge { background-color: var(--color-domain-1); color: var(--color-ink); }
+.card-face[data-domain="2"] .card-domain-badge { background-color: var(--color-domain-2); color: var(--color-cloud-white); }
+.card-face[data-domain="3"] .card-domain-badge { background-color: var(--color-domain-3); color: var(--color-cloud-white); }
+.card-face[data-domain="4"] .card-domain-badge { background-color: var(--color-domain-4); color: var(--color-cloud-white); }
+
+.card-category-badge {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
+}
+
+.card-body-front {
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+}
+
+.card-term {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.25;
+}
+
+.card-flip-hint {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-slate-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.card-flip-hint .hint-icon {
+  font-size: 1.1rem;
+  color: var(--color-ink);
+}
+
+/* Back Face Styling */
+.card-face--back {
+  transform: rotateY(180deg);
+  background-color: var(--color-cloud-white);
+}
+
+.card-definition {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+  margin-bottom: 1.25rem;
+}
+
+.card-takeaway {
+  background-color: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  border-left: 6px solid var(--color-mustard);
+  box-shadow: 3px 3px 0 var(--color-ink);
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+}
+
+.card-takeaway strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-ink);
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Deck Controls & Progress */
+.deck-navigation {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--color-cloud-white);
+  color: var(--color-ink);
+  border: var(--border-width) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--shadow-hard-sm);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.nav-btn:hover:not(:disabled) {
+  background-color: var(--color-mustard);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+.nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.deck-counter {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  border: var(--border-width) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  padding: 0.5rem 1.25rem;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+/* Keyboard Hints Footer */
+.keyboard-hints {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-slate-soft);
+}
+
+.key-pill {
+  display: inline-block;
+  background-color: var(--color-ink);
+  color: var(--color-cloud-white);
+  border: 2px solid var(--color-ink);
+  border-radius: 4px;
+  padding: 0.15rem 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-right: 0.25rem;
+}
+
+@media (max-width: 640px) {
+  .flashcard-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-group {
+    justify-content: center;
+  }
+
+  .flashcard-card {
+    min-height: 400px;
+  }
+
+  .card-face {
+    padding: 1.5rem;
+  }
+
+  .card-term {
+    font-size: 1.6rem;
+  }
+}

@@ -2,7 +2,12 @@
   {
     "id": "d3-q1",
     "question": "Which EC2 pricing model is best suited for short-term, fault-tolerant batch processing workloads that can handle sudden server terminations?",
-    "options": ["On-Demand Instances", "Reserved Instances", "Spot Instances", "Dedicated Hosts"],
+    "options": [
+      "On-Demand Instances",
+      "Reserved Instances",
+      "Spot Instances",
+      "Dedicated Hosts"
+    ],
     "answer": 2,
     "explanation": "Spot Instances offer up to 90% discount on unused EC2 capacity. They can be interrupted by AWS with a 2-minute notice, making them ideal for fault-tolerant batch processing.",
     "topic": "Compute Services"
@@ -10,7 +15,12 @@
   {
     "id": "d3-q2",
     "question": "An application requires an interactive SQL query tool to query raw CSV and Parquet files stored directly inside Amazon S3 without loading them into a database. Which service achieves this?",
-    "options": ["Amazon RDS", "Amazon Athena", "Amazon DynamoDB", "Amazon Redshift"],
+    "options": [
+      "Amazon RDS",
+      "Amazon Athena",
+      "Amazon DynamoDB",
+      "Amazon Redshift"
+    ],
     "answer": 1,
     "explanation": "Amazon Athena is a serverless interactive query service that lets you analyze data directly in Amazon S3 using standard SQL queries.",
     "topic": "Analytics Services"
@@ -18,7 +28,12 @@
   {
     "id": "d3-q3",
     "question": "Which AWS storage service provides a shared Network File System (NFS) that can be mounted concurrently by hundreds of EC2 instances across multiple Availability Zones?",
-    "options": ["Amazon EBS", "Amazon S3 Standard", "Amazon EFS (Elastic File System)", "AWS Storage Gateway"],
+    "options": [
+      "Amazon EBS",
+      "Amazon S3 Standard",
+      "Amazon EFS (Elastic File System)",
+      "AWS Storage Gateway"
+    ],
     "answer": 2,
     "explanation": "Amazon EFS provides a scalable file storage system that can be attached concurrently to hundreds of EC2 instances across multiple AZs.",
     "topic": "Storage Services"
@@ -26,7 +41,12 @@
   {
     "id": "d3-q4",
     "question": "A developer wants to upload application code and have AWS handle deployment, load balancing, auto-scaling, and health monitoring automatically. Which PaaS service should be used?",
-    "options": ["AWS Lambda", "AWS Elastic Beanstalk", "Amazon EC2", "AWS CloudFormation"],
+    "options": [
+      "AWS Lambda",
+      "AWS Elastic Beanstalk",
+      "Amazon EC2",
+      "AWS CloudFormation"
+    ],
     "answer": 1,
     "explanation": "AWS Elastic Beanstalk is a Platform-as-a-Service (PaaS) where developers upload code and Beanstalk handles provisioning, load balancing, auto-scaling, and health monitoring automatically.",
     "topic": "Compute Services"
@@ -34,7 +54,12 @@
   {
     "id": "d3-q5",
     "question": "Which database service is a fully managed NoSQL key-value and document database offering single-digit millisecond performance at scale?",
-    "options": ["Amazon RDS PostgreSQL", "Amazon Aurora", "Amazon DynamoDB", "Amazon Redshift"],
+    "options": [
+      "Amazon RDS PostgreSQL",
+      "Amazon Aurora",
+      "Amazon DynamoDB",
+      "Amazon Redshift"
+    ],
     "answer": 2,
     "explanation": "Amazon DynamoDB is a fully managed NoSQL key-value and document database offering single-digit millisecond latency at any scale.",
     "topic": "Database Services"
@@ -42,7 +67,12 @@
   {
     "id": "d3-q6",
     "question": "Which AWS service is designed to transfer petabytes or exabytes of data into AWS using physical shipping devices when internet bandwidth is limited?",
-    "options": ["AWS Direct Connect", "AWS DataSync", "AWS Snow Family (Snowball / Snowcone / Snowmobile)", "Amazon CloudFront"],
+    "options": [
+      "AWS Direct Connect",
+      "AWS DataSync",
+      "AWS Snow Family (Snowball / Snowcone / Snowmobile)",
+      "Amazon CloudFront"
+    ],
     "answer": 2,
     "explanation": "The AWS Snow Family consists of physical storage devices (Snowcone, Snowball Edge, Snowmobile) shipped to customer locations for offline data transfer.",
     "topic": "Migration & Transfer"
@@ -50,7 +80,12 @@
   {
     "id": "d3-q7",
     "question": "A company wants to decouple two microservices so that one microservice places messages in a queue and the second microservice processes them asynchronously. Which service should be used?",
-    "options": ["Amazon SNS", "Amazon SQS (Simple Queue Service)", "Amazon EventBridge", "AWS Step Functions"],
+    "options": [
+      "Amazon SNS",
+      "Amazon SQS (Simple Queue Service)",
+      "Amazon EventBridge",
+      "AWS Step Functions"
+    ],
     "answer": 1,
     "explanation": "Amazon SQS is a fully managed message queuing service used to decouple microservices and distributed applications.",
     "topic": "Application Integration"
@@ -58,7 +93,12 @@
   {
     "id": "d3-q8",
     "question": "Which S3 storage class automatically moves objects between access tiers to save costs based on changing access patterns without performance impact?",
-    "options": ["S3 Standard", "S3 Intelligent-Tiering", "S3 Glacier Deep Archive", "S3 Outposts"],
+    "options": [
+      "S3 Standard",
+      "S3 Intelligent-Tiering",
+      "S3 Glacier Deep Archive",
+      "S3 Outposts"
+    ],
     "answer": 1,
     "explanation": "S3 Intelligent-Tiering monitors access patterns and automatically shifts objects between frequent and infrequent access tiers to optimize storage cost.",
     "topic": "Storage Services"
@@ -66,7 +106,12 @@
   {
     "id": "d3-q9",
     "question": "Which networking component allows EC2 instances in a Private Subnet to initiate outbound connections to the internet for software patches while blocking incoming internet connections?",
-    "options": ["Internet Gateway (IGW)", "NAT Gateway", "VPC Peering Connection", "Virtual Private Gateway"],
+    "options": [
+      "Internet Gateway (IGW)",
+      "NAT Gateway",
+      "VPC Peering Connection",
+      "Virtual Private Gateway"
+    ],
     "answer": 1,
     "explanation": "A NAT Gateway allows instances in a private subnet to connect to the internet (outbound-only) while preventing the internet from initiating connections with those instances.",
     "topic": "Networking Services"
@@ -74,7 +119,12 @@
   {
     "id": "d3-q10",
     "question": "Which generative AI service provides access to leading Foundation Models (LLMs) from Amazon and AI startups via a unified serverless API?",
-    "options": ["Amazon SageMaker", "Amazon Bedrock", "Amazon Rekognition", "Amazon Comprehend"],
+    "options": [
+      "Amazon SageMaker",
+      "Amazon Bedrock",
+      "Amazon Rekognition",
+      "Amazon Comprehend"
+    ],
     "answer": 1,
     "explanation": "Amazon Bedrock is a serverless service that gives access to high-performing Foundation Models (LLMs) via an API for building generative AI applications.",
     "topic": "AI & Machine Learning"
@@ -82,7 +132,12 @@
   {
     "id": "d3-q11",
     "question": "Which relational database engine designed by AWS is compatible with MySQL and PostgreSQL, offering 5x performance of standard MySQL?",
-    "options": ["Amazon RDS SQL Server", "Amazon Aurora", "Amazon ElastiCache", "Amazon Neptune"],
+    "options": [
+      "Amazon RDS SQL Server",
+      "Amazon Aurora",
+      "Amazon ElastiCache",
+      "Amazon Neptune"
+    ],
     "answer": 1,
     "explanation": "Amazon Aurora is an AWS-designed enterprise relational database compatible with MySQL and PostgreSQL offering high performance and 6-way replication across 3 AZs.",
     "topic": "Database Services"
@@ -90,7 +145,12 @@
   {
     "id": "d3-q12",
     "question": "What is the main function of Amazon CloudFront?",
-    "options": ["Global Content Delivery Network (CDN) that caches web content at Edge Locations for low latency", "Database migration engine for on-prem databases", "Object storage bucket lifecycle manager", "Private VPN endpoint generator"],
+    "options": [
+      "Global Content Delivery Network (CDN) that caches web content at Edge Locations for low latency",
+      "Database migration engine for on-prem databases",
+      "Object storage bucket lifecycle manager",
+      "Private VPN endpoint generator"
+    ],
     "answer": 0,
     "explanation": "Amazon CloudFront is a global Content Delivery Network (CDN) service that caches video, data, and web assets at Edge Locations for fast delivery.",
     "topic": "Networking & CDN"
@@ -98,7 +158,12 @@
   {
     "id": "d3-q13",
     "question": "Which AWS service helps developers perform distributed tracing and debugging to troubleshoot performance bottlenecks in microservice applications?",
-    "options": ["AWS X-Ray", "AWS CodeDeploy", "Amazon CloudWatch Logs", "AWS OpsWorks"],
+    "options": [
+      "AWS X-Ray",
+      "AWS CodeDeploy",
+      "Amazon CloudWatch Logs",
+      "AWS OpsWorks"
+    ],
     "answer": 0,
     "explanation": "AWS X-Ray helps developers analyze and debug production microservice applications by providing end-to-end request tracing.",
     "topic": "Developer Tools"
@@ -106,7 +171,12 @@
   {
     "id": "d3-q14",
     "question": "Which database service is specifically optimized for petabyte-scale data warehousing, complex SQL analytics, and business intelligence reporting?",
-    "options": ["Amazon RDS", "Amazon Redshift", "Amazon DynamoDB", "Amazon ElastiCache"],
+    "options": [
+      "Amazon RDS",
+      "Amazon Redshift",
+      "Amazon DynamoDB",
+      "Amazon ElastiCache"
+    ],
     "answer": 1,
     "explanation": "Amazon Redshift is an enterprise cloud data warehouse designed for high-performance complex SQL analytics and BI queries on massive datasets.",
     "topic": "Database Services"
@@ -114,7 +184,12 @@
   {
     "id": "d3-q15",
     "question": "Which service allows you to establish a dedicated physical fiber-optic network connection from your on-premises data center directly to AWS, bypassing the public internet?",
-    "options": ["AWS Site-to-Site VPN", "AWS Direct Connect", "Amazon Route 53", "AWS Transit Gateway"],
+    "options": [
+      "AWS Site-to-Site VPN",
+      "AWS Direct Connect",
+      "Amazon Route 53",
+      "AWS Transit Gateway"
+    ],
     "answer": 1,
     "explanation": "AWS Direct Connect links your internal network directly to an AWS location over a dedicated physical fiber connection, bypassing the public internet.",
     "topic": "Networking Services"
@@ -122,7 +197,12 @@
   {
     "id": "d3-q16",
     "question": "Which serverless compute engine allows you to run containers on Amazon ECS and Amazon EKS without managing EC2 worker instances?",
-    "options": ["AWS Fargate", "AWS Lambda", "AWS Beanstalk", "Amazon Lightsail"],
+    "options": [
+      "AWS Fargate",
+      "AWS Lambda",
+      "AWS Beanstalk",
+      "Amazon Lightsail"
+    ],
     "answer": 0,
     "explanation": "AWS Fargate is a serverless compute engine for containers that works with both ECS and EKS.",
     "topic": "Compute Services"
@@ -130,7 +210,12 @@
   {
     "id": "d3-q17",
     "question": "Which AWS storage option provides high-performance block storage volumes attached to a single EC2 instance in a specific Availability Zone?",
-    "options": ["Amazon EBS (Elastic Block Store)", "Amazon S3", "Amazon EFS", "AWS Storage Gateway"],
+    "options": [
+      "Amazon EBS (Elastic Block Store)",
+      "Amazon S3",
+      "Amazon EFS",
+      "AWS Storage Gateway"
+    ],
     "answer": 0,
     "explanation": "Amazon EBS provides block storage volumes attached to EC2 instances in a single AZ.",
     "topic": "Storage Services"
@@ -138,7 +223,12 @@
   {
     "id": "d3-q18",
     "question": "Which database feature in Amazon RDS creates a synchronous secondary database instance in a different Availability Zone for high availability and automatic failover?",
-    "options": ["Multi-AZ Deployment", "Read Replica", "Global Tables", "DynamoDB Streams"],
+    "options": [
+      "Multi-AZ Deployment",
+      "Read Replica",
+      "Global Tables",
+      "DynamoDB Streams"
+    ],
     "answer": 0,
     "explanation": "Multi-AZ deployments provide high availability and automatic failover by maintaining a synchronous standby replica in a secondary AZ.",
     "topic": "Database Services"
@@ -146,7 +236,12 @@
   {
     "id": "d3-q19",
     "question": "Which fully managed Extract, Transform, and Load (ETL) service is used to prepare and catalog data for analytics?",
-    "options": ["AWS Glue", "Amazon Athena", "Amazon QuickSight", "AWS DataSync"],
+    "options": [
+      "AWS Glue",
+      "Amazon Athena",
+      "Amazon QuickSight",
+      "AWS DataSync"
+    ],
     "answer": 0,
     "explanation": "AWS Glue is a serverless data integration service that makes it easy to discover, prepare, and combine data for analytics.",
     "topic": "Analytics Services"
@@ -154,7 +249,12 @@
   {
     "id": "d3-q20",
     "question": "Which service allows you to execute remote commands, manage OS software patches, and securely log into EC2 instances without opening SSH port 22?",
-    "options": ["AWS Systems Manager (SSM)", "AWS CodePipeline", "AWS CloudFormation", "AWS X-Ray"],
+    "options": [
+      "AWS Systems Manager (SSM)",
+      "AWS CodePipeline",
+      "AWS CloudFormation",
+      "AWS X-Ray"
+    ],
     "answer": 0,
     "explanation": "AWS Systems Manager (SSM) provides operational tools including Session Manager (secure terminal access without SSH) and Patch Manager.",
     "topic": "Systems Management"
@@ -162,7 +262,12 @@
   {
     "id": "d3-q21",
     "question": "Which Amazon S3 storage class offers the lowest storage cost across all AWS for long-term archiving with a 12-hour retrieval window?",
-    "options": ["S3 Glacier Deep Archive", "S3 Standard-IA", "S3 Glacier Flexible Archive", "S3 One Zone-IA"],
+    "options": [
+      "S3 Glacier Deep Archive",
+      "S3 Standard-IA",
+      "S3 Glacier Flexible Archive",
+      "S3 One Zone-IA"
+    ],
     "answer": 0,
     "explanation": "S3 Glacier Deep Archive is the lowest-cost storage tier in AWS, designed for long-term data archiving.",
     "topic": "Storage Services"
@@ -170,7 +275,12 @@
   {
     "id": "d3-q22",
     "question": "Which AWS compute option offers up to 72% discount compared to On-Demand in exchange for committing to a 1-year or 3-year term of consistent compute usage ($/hour)?",
-    "options": ["Compute Savings Plans", "Spot Instances", "Dedicated Hosts", "On-Demand"],
+    "options": [
+      "Compute Savings Plans",
+      "Spot Instances",
+      "Dedicated Hosts",
+      "On-Demand"
+    ],
     "answer": 0,
     "explanation": "Savings Plans offer significant cost savings in exchange for a commitment to a consistent amount of compute usage over a 1 or 3-year term.",
     "topic": "Compute Services"
@@ -178,7 +288,12 @@
   {
     "id": "d3-q23",
     "question": "Which service is a cloud-native Business Intelligence (BI) service used to build interactive dashboards and data visualizations?",
-    "options": ["Amazon QuickSight", "Amazon Athena", "AWS Glue", "Amazon Redshift"],
+    "options": [
+      "Amazon QuickSight",
+      "Amazon Athena",
+      "AWS Glue",
+      "Amazon Redshift"
+    ],
     "answer": 0,
     "explanation": "Amazon QuickSight is a cloud-powered Business Intelligence service that delivers easy-to-understand data visualizations.",
     "topic": "Analytics Services"
@@ -186,7 +301,12 @@
   {
     "id": "d3-q24",
     "question": "Which Amazon Route 53 DNS routing policy directs user traffic to the AWS Region that provides the lowest network latency for that specific user?",
-    "options": ["Latency Routing Policy", "Weighted Routing Policy", "Failover Routing Policy", "Geolocation Routing Policy"],
+    "options": [
+      "Latency Routing Policy",
+      "Weighted Routing Policy",
+      "Failover Routing Policy",
+      "Geolocation Routing Policy"
+    ],
     "answer": 0,
     "explanation": "Latency routing directs user traffic to the AWS Region that provides the best response time (lowest latency).",
     "topic": "Networking & DNS"
@@ -194,9 +314,654 @@
   {
     "id": "d3-q25",
     "question": "Which AI service provides automatic computer vision capabilities to detect objects, faces, and text inside images and videos?",
-    "options": ["Amazon Rekognition", "Amazon Polly", "Amazon Lex", "Amazon Comprehend"],
+    "options": [
+      "Amazon Rekognition",
+      "Amazon Polly",
+      "Amazon Lex",
+      "Amazon Comprehend"
+    ],
     "answer": 0,
     "explanation": "Amazon Rekognition is a computer vision service that analyzes images and videos to identify objects, people, and text.",
     "topic": "AI & Machine Learning"
+  },
+  {
+    "id": "d3-q26",
+    "question": "A company runs a legacy application requiring a consistent server for the next 3 years, with no expected changes in usage. Which EC2 pricing option offers the deepest discount for this predictable workload?",
+    "options": [
+      "On-Demand Instances",
+      "Reserved Instances",
+      "Spot Instances",
+      "Free Tier"
+    ],
+    "answer": 1,
+    "explanation": "Reserved Instances offer up to a 72% discount over On-Demand pricing in exchange for a 1-year or 3-year commitment, ideal for predictable, steady-state workloads.",
+    "topic": "Compute Services"
+  },
+  {
+    "id": "d3-q27",
+    "question": "A software vendor's licensing terms require that their application run on a physical server dedicated entirely to a single customer, not shared at the hardware level with anyone else. Which EC2 option satisfies this?",
+    "options": [
+      "Dedicated Hosts",
+      "Spot Instances",
+      "On-Demand Instances",
+      "Reserved Instances"
+    ],
+    "answer": 0,
+    "explanation": "Dedicated Hosts provide a physical server dedicated entirely to one customer's usage, which helps satisfy strict licensing requirements like Bring Your Own License (BYOL).",
+    "topic": "Compute Services"
+  },
+  {
+    "id": "d3-q28",
+    "question": "A company wants a 1-year discount commitment but wants the flexibility to shift usage between EC2, Fargate, and Lambda without losing the discount. Which pricing model fits this need?",
+    "options": [
+      "Savings Plans",
+      "Reserved Instances",
+      "Dedicated Instances",
+      "Spot Instances"
+    ],
+    "answer": 0,
+    "explanation": "Savings Plans offer a discount in exchange for a commitment to a consistent amount of compute usage ($/hour), while remaining flexible across EC2, Fargate, and Lambda.",
+    "topic": "Compute Services"
+  },
+  {
+    "id": "d3-q29",
+    "question": "A team wants to run Docker containers without deciding between managing raw EC2 instances themselves. They also don't want the added complexity of Kubernetes. Which combination best fits their needs?",
+    "options": [
+      "Amazon ECS with AWS Fargate",
+      "Amazon EKS with self-managed EC2 nodes",
+      "AWS Lambda with container triggers only",
+      "Amazon Lightsail"
+    ],
+    "answer": 0,
+    "explanation": "Amazon ECS is AWS's own container orchestration service (simpler than Kubernetes), and pairing it with Fargate removes the need to manage underlying EC2 worker instances.",
+    "topic": "Compute Services"
+  },
+  {
+    "id": "d3-q30",
+    "question": "A developer wants a small function to run automatically whenever a new file is uploaded to an S3 bucket, without provisioning any servers. Which service fits this scenario?",
+    "options": [
+      "AWS Lambda",
+      "Amazon EC2",
+      "AWS Elastic Beanstalk",
+      "Amazon Lightsail"
+    ],
+    "answer": 0,
+    "explanation": "AWS Lambda runs code in response to events, such as an S3 file upload, without provisioning or managing any servers, and only charges per millisecond of execution.",
+    "topic": "Compute Services"
+  },
+  {
+    "id": "d3-q31",
+    "question": "A small business owner wants to launch a simple website with an all-in-one bundle of compute, storage, and networking at a predictable low monthly cost, without needing deep AWS expertise. Which service is designed for this?",
+    "options": [
+      "Amazon Lightsail",
+      "Amazon EC2 with manual VPC setup",
+      "AWS Fargate",
+      "Amazon EKS"
+    ],
+    "answer": 0,
+    "explanation": "Amazon Lightsail is an all-in-one, low-cost VPS bundle (compute + storage + networking) designed specifically for simple websites and small applications.",
+    "topic": "Compute Services"
+  },
+  {
+    "id": "d3-q32",
+    "question": "A company needs to run a large, scheduled batch processing job across a fleet of compute resources, automatically provisioning the right amount of capacity for the job. Which service is purpose-built for this?",
+    "options": [
+      "AWS Batch",
+      "Amazon Lightsail",
+      "AWS Elastic Beanstalk",
+      "Amazon Route 53"
+    ],
+    "answer": 0,
+    "explanation": "AWS Batch is a fully managed batch processing service that plans, schedules, and executes batch workloads across EC2 and Fargate automatically.",
+    "topic": "Compute Services"
+  },
+  {
+    "id": "d3-q33",
+    "question": "A company needs storage that costs less than S3 Standard, but still requires the data to be available immediately (with millisecond retrieval) when accessed. Which storage class fits best?",
+    "options": [
+      "S3 Standard-Infrequent Access (S3 Standard-IA)",
+      "S3 Glacier Deep Archive",
+      "S3 Glacier Flexible Archive",
+      "Amazon EFS"
+    ],
+    "answer": 0,
+    "explanation": "S3 Standard-IA offers lower storage cost for infrequently accessed data while still providing immediate (millisecond) access when the data is requested.",
+    "topic": "Storage Services"
+  },
+  {
+    "id": "d3-q34",
+    "question": "A company wants the lowest-cost S3 storage tier available, understanding that data may not be replicated across multiple Availability Zones. Which class fits this description?",
+    "options": [
+      "S3 One Zone-IA",
+      "S3 Standard",
+      "S3 Intelligent-Tiering",
+      "S3 Glacier Instant Retrieval"
+    ],
+    "answer": 0,
+    "explanation": "S3 One Zone-IA offers a lower storage cost than other infrequent-access tiers by storing data in only a single Availability Zone, making it less durable against a zone-level disaster.",
+    "topic": "Storage Services"
+  },
+  {
+    "id": "d3-q35",
+    "question": "A media company needs to archive old footage that is rarely accessed but must still be retrievable within milliseconds if a request comes in. Which storage class is best suited?",
+    "options": [
+      "S3 Glacier Instant Retrieval",
+      "S3 Glacier Deep Archive",
+      "S3 Glacier Flexible Archive",
+      "Amazon EBS"
+    ],
+    "answer": 0,
+    "explanation": "S3 Glacier Instant Retrieval offers the lowest-cost archive storage while still supporting millisecond retrieval times, unlike Deep Archive or Flexible Archive which have longer retrieval windows.",
+    "topic": "Storage Services"
+  },
+  {
+    "id": "d3-q36",
+    "question": "A company attaches a high-performance storage volume to a single EC2 instance to act like a virtual hard drive. Which AWS storage service is this, and what is its key Availability Zone restriction?",
+    "options": [
+      "Amazon EBS - restricted to a single Availability Zone",
+      "Amazon EFS - spans multiple Availability Zones automatically",
+      "Amazon S3 - has no Availability Zone restriction",
+      "AWS Storage Gateway - lives entirely on-premises"
+    ],
+    "answer": 0,
+    "explanation": "Amazon EBS provides block storage volumes attached to EC2 instances, and is restricted to a single Availability Zone.",
+    "topic": "Storage Services"
+  },
+  {
+    "id": "d3-q37",
+    "question": "A company needs a shared file system that hundreds of EC2 instances across multiple Availability Zones can mount and write to simultaneously. Which service fits this requirement?",
+    "options": [
+      "Amazon EFS",
+      "Amazon EBS",
+      "S3 Glacier Deep Archive",
+      "Amazon Redshift"
+    ],
+    "answer": 0,
+    "explanation": "Amazon EFS provides a scalable Network File System (NFS) that can be mounted concurrently by hundreds of EC2 instances across multiple Availability Zones.",
+    "topic": "Storage Services"
+  },
+  {
+    "id": "d3-q38",
+    "question": "A company migrating a Windows-based application needs native SMB file storage in the cloud for its file shares. Which AWS service is designed for this?",
+    "options": [
+      "FSx for Windows File Server",
+      "FSx for Lustre",
+      "Amazon EFS",
+      "Amazon S3"
+    ],
+    "answer": 0,
+    "explanation": "FSx for Windows File Server provides native SMB file storage specifically designed for Windows-based environments.",
+    "topic": "Storage Services"
+  },
+  {
+    "id": "d3-q39",
+    "question": "A research team running high-performance computing (HPC) and machine learning workloads needs an ultra-fast file system optimized for these use cases. Which service fits best?",
+    "options": [
+      "FSx for Lustre",
+      "FSx for Windows File Server",
+      "Amazon EBS",
+      "AWS Storage Gateway"
+    ],
+    "answer": 0,
+    "explanation": "FSx for Lustre is a fully managed file system specifically optimized for high-performance computing (HPC) and machine learning workloads.",
+    "topic": "Storage Services"
+  },
+  {
+    "id": "d3-q40",
+    "question": "A company wants to extend its on-premises storage into AWS, allowing local applications to access cloud storage as if it were a local file share, tape backup, or block volume. Which service enables this hybrid approach?",
+    "options": [
+      "AWS Storage Gateway",
+      "Amazon EFS",
+      "Amazon S3 Transfer Acceleration",
+      "AWS DataSync"
+    ],
+    "answer": 0,
+    "explanation": "AWS Storage Gateway is a hybrid storage appliance connecting on-premises environments to AWS cloud storage via File Gateway, Volume Gateway, or Tape Gateway modes.",
+    "topic": "Storage Services"
+  },
+  {
+    "id": "d3-q41",
+    "question": "A company wants to offload heavy read traffic from its primary RDS database without affecting write performance. Which RDS feature is designed for this?",
+    "options": [
+      "Read Replicas",
+      "Multi-AZ Deployment",
+      "DynamoDB Global Tables",
+      "S3 Cross-Region Replication"
+    ],
+    "answer": 0,
+    "explanation": "Read Replicas use asynchronous replication to offload read traffic from the primary RDS instance, improving read performance without impacting writes.",
+    "topic": "Database Services"
+  },
+  {
+    "id": "d3-q42",
+    "question": "A company needs its RDS database to automatically fail over to a standby instance in a different Availability Zone if the primary instance fails, with minimal data loss from synchronous replication. Which feature provides this?",
+    "options": [
+      "Multi-AZ Deployment",
+      "Read Replica",
+      "S3 Intelligent-Tiering",
+      "Amazon ElastiCache"
+    ],
+    "answer": 0,
+    "explanation": "Multi-AZ deployments maintain a synchronous standby replica in a secondary AZ, enabling automatic failover with minimal data loss if the primary instance fails.",
+    "topic": "Database Services"
+  },
+  {
+    "id": "d3-q43",
+    "question": "A global gaming company needs its DynamoDB tables to be automatically replicated and kept in sync across multiple AWS Regions for low-latency access by players worldwide. Which DynamoDB feature enables this?",
+    "options": [
+      "Global Tables",
+      "Read Replicas",
+      "Multi-AZ Deployment",
+      "DynamoDB Accelerator only"
+    ],
+    "answer": 0,
+    "explanation": "DynamoDB Global Tables provide automatic multi-region replication, keeping tables in sync across Regions for low-latency global access.",
+    "topic": "Database Services"
+  },
+  {
+    "id": "d3-q44",
+    "question": "An application experiences heavy repeated read queries against the same database records, slowing down performance. Which service can be added in front of the database to cache these frequent reads in-memory?",
+    "options": [
+      "Amazon ElastiCache",
+      "Amazon Redshift",
+      "Amazon Athena",
+      "AWS Glue"
+    ],
+    "answer": 0,
+    "explanation": "Amazon ElastiCache is a managed in-memory caching engine (Redis or Memcached) designed to accelerate read-heavy database performance.",
+    "topic": "Database Services"
+  },
+  {
+    "id": "d3-q45",
+    "question": "A company wants to run complex SQL analytics and business intelligence queries against petabytes of structured historical data. Which service is purpose-built for this, as opposed to querying data directly in S3?",
+    "options": [
+      "Amazon Redshift",
+      "Amazon Athena",
+      "Amazon DynamoDB",
+      "Amazon Neptune"
+    ],
+    "answer": 0,
+    "explanation": "Amazon Redshift is an enterprise data warehouse purpose-built for large-scale, complex SQL analytics and BI reporting, unlike Athena which queries data directly in S3 without a dedicated warehouse.",
+    "topic": "Database Services"
+  },
+  {
+    "id": "d3-q46",
+    "question": "A social media company wants to build a friend-recommendation engine based on highly connected relationships between users. Which database is designed for this kind of use case?",
+    "options": [
+      "Amazon Neptune",
+      "Amazon Redshift",
+      "Amazon Timestream",
+      "Amazon RDS"
+    ],
+    "answer": 0,
+    "explanation": "Amazon Neptune is a fully managed graph database built for applications with highly connected datasets, such as social networks and recommendation engines.",
+    "topic": "Database Services"
+  },
+  {
+    "id": "d3-q47",
+    "question": "A manufacturing company collects millions of IoT sensor readings per second and needs a database optimized for storing and querying this time-stamped data efficiently. Which service fits best?",
+    "options": [
+      "Amazon Timestream",
+      "Amazon Neptune",
+      "Amazon Redshift",
+      "Amazon RDS"
+    ],
+    "answer": 0,
+    "explanation": "Amazon Timestream is a fast, scalable, managed time-series database purpose-built for IoT data and operational metrics.",
+    "topic": "Database Services"
+  },
+  {
+    "id": "d3-q48",
+    "question": "Which of the following is NOT one of the relational database engines supported by Amazon RDS?",
+    "options": ["MongoDB", "PostgreSQL", "MySQL", "Oracle"],
+    "answer": 0,
+    "explanation": "Amazon RDS supports PostgreSQL, MySQL, MariaDB, Oracle, and SQL Server. MongoDB is a NoSQL database and is not one of RDS's supported relational engines.",
+    "topic": "Database Services"
+  },
+  {
+    "id": "d3-q49",
+    "question": "A company sets up a VPC and wants web servers in a subnet to be directly reachable from the internet with public IP addresses. What must this subnet be connected to?",
+    "options": [
+      "An Internet Gateway (IGW)",
+      "A NAT Gateway",
+      "A VPC Peering connection only",
+      "AWS Transit Gateway only"
+    ],
+    "answer": 0,
+    "explanation": "A subnet becomes a 'public subnet' when it has a route to an Internet Gateway (IGW), which allows two-way traffic between the subnet's resources and the internet.",
+    "topic": "Networking Services"
+  },
+  {
+    "id": "d3-q50",
+    "question": "A company wants database servers in a private subnet to remain completely unreachable from the internet, while still allowing them to download software patches. What networking setup achieves this?",
+    "options": [
+      "A private subnet routing outbound traffic through a NAT Gateway",
+      "A private subnet directly connected to an Internet Gateway",
+      "Removing all route tables from the subnet",
+      "Attaching a public IP directly to each database server"
+    ],
+    "answer": 0,
+    "explanation": "A private subnet with outbound-only access through a NAT Gateway lets resources reach the internet for updates, without allowing any inbound connections from the internet.",
+    "topic": "Networking Services"
+  },
+  {
+    "id": "d3-q51",
+    "question": "A company needs to connect hundreds of VPCs and multiple on-premises networks together through a single central hub, rather than creating individual connections between each pair. Which service is designed for this at scale?",
+    "options": [
+      "AWS Transit Gateway",
+      "VPC Peering",
+      "AWS Direct Connect",
+      "Amazon Route 53"
+    ],
+    "answer": 0,
+    "explanation": "AWS Transit Gateway acts as a central hub connecting hundreds of VPCs and on-premises networks, avoiding the complexity of many individual VPC Peering connections.",
+    "topic": "Networking Services"
+  },
+  {
+    "id": "d3-q52",
+    "question": "An application needs to route HTTP traffic intelligently based on URL path (e.g., /api vs /images) across different microservices. Which load balancer type is designed for this Layer 7 use case?",
+    "options": [
+      "Application Load Balancer (ALB)",
+      "Network Load Balancer (NLB)",
+      "AWS Transit Gateway",
+      "AWS Direct Connect"
+    ],
+    "answer": 0,
+    "explanation": "The Application Load Balancer (ALB) operates at Layer 7 and supports HTTP/HTTPS routing decisions, including path-based routing across microservices.",
+    "topic": "Networking Services"
+  },
+  {
+    "id": "d3-q53",
+    "question": "A financial trading application needs ultra-high-performance load balancing with a static IP address and support for raw TCP/UDP traffic. Which load balancer type fits best?",
+    "options": [
+      "Network Load Balancer (NLB)",
+      "Application Load Balancer (ALB)",
+      "Amazon CloudFront",
+      "Amazon Route 53"
+    ],
+    "answer": 0,
+    "explanation": "The Network Load Balancer (NLB) operates at Layer 4, supporting ultra-high performance TCP/UDP traffic and static IP addresses.",
+    "topic": "Networking Services"
+  },
+  {
+    "id": "d3-q54",
+    "question": "A company wants 90% of its traffic sent to a new application version and 10% sent to the old version, to test the new release gradually. Which Route 53 routing policy supports this?",
+    "options": [
+      "Weighted Routing Policy",
+      "Latency Routing Policy",
+      "Geolocation Routing Policy",
+      "Simple Routing Policy"
+    ],
+    "answer": 0,
+    "explanation": "Weighted Routing allows traffic to be distributed across multiple resources based on assigned weights, useful for gradual rollouts like A/B testing or canary releases.",
+    "topic": "Networking & DNS"
+  },
+  {
+    "id": "d3-q55",
+    "question": "A company wants traffic automatically redirected to a backup site only if health checks detect that the primary site is down. Which Route 53 routing policy supports this?",
+    "options": [
+      "Failover Routing Policy",
+      "Weighted Routing Policy",
+      "Geoproximity Routing Policy",
+      "Simple Routing Policy"
+    ],
+    "answer": 0,
+    "explanation": "Failover Routing directs traffic to a primary resource, and automatically shifts to a secondary resource if health checks indicate the primary has failed.",
+    "topic": "Networking & DNS"
+  },
+  {
+    "id": "d3-q56",
+    "question": "A media streaming company wants to reduce latency for video content by caching it at locations physically closer to viewers around the world. Which service should they use?",
+    "options": [
+      "Amazon CloudFront",
+      "AWS Direct Connect",
+      "Amazon Route 53",
+      "AWS Transit Gateway"
+    ],
+    "answer": 0,
+    "explanation": "Amazon CloudFront is a global Content Delivery Network (CDN) that caches content at Edge Locations worldwide to reduce latency for end users.",
+    "topic": "Networking & CDN"
+  },
+  {
+    "id": "d3-q57",
+    "question": "A company needs consistent, high-throughput, low-latency connectivity between its on-premises data center and AWS, bypassing potential public internet congestion entirely. Which service is designed for this?",
+    "options": [
+      "AWS Direct Connect",
+      "AWS Site-to-Site VPN",
+      "Amazon Route 53",
+      "Amazon CloudFront"
+    ],
+    "answer": 0,
+    "explanation": "AWS Direct Connect establishes a dedicated physical fiber connection between an on-premises network and AWS, bypassing the public internet for consistent throughput and latency.",
+    "topic": "Networking Services"
+  },
+  {
+    "id": "d3-q58",
+    "question": "A data analyst wants to run one-off SQL queries against raw CSV files stored in S3, paying only for the data scanned per query, without provisioning any infrastructure. Which service fits this need?",
+    "options": ["Amazon Athena", "Amazon Redshift", "AWS Glue", "Amazon EMR"],
+    "answer": 0,
+    "explanation": "Amazon Athena is a serverless, interactive query service that lets you run standard SQL directly against data in S3, paying only per query scanned.",
+    "topic": "Analytics Services"
+  },
+  {
+    "id": "d3-q59",
+    "question": "A company has messy data scattered across multiple sources and needs it discovered, cataloged, and transformed before analysis. Which service is purpose-built for this ETL process?",
+    "options": [
+      "AWS Glue",
+      "Amazon Athena",
+      "Amazon QuickSight",
+      "AWS DataSync"
+    ],
+    "answer": 0,
+    "explanation": "AWS Glue is a serverless data integration/ETL service that discovers, prepares, and combines data from multiple sources for analytics, including maintaining a Data Catalog.",
+    "topic": "Analytics Services"
+  },
+  {
+    "id": "d3-q60",
+    "question": "A company needs to ingest a continuous, high-volume stream of clickstream data in real time for custom processing applications. Which service is designed for this?",
+    "options": [
+      "Amazon Kinesis Data Streams",
+      "Amazon Kinesis Data Firehose",
+      "AWS Glue",
+      "Amazon QuickSight"
+    ],
+    "answer": 0,
+    "explanation": "Kinesis Data Streams is designed to ingest massive real-time data streams for custom real-time processing applications, as opposed to Firehose, which is built for automatically loading data into a destination like S3 or Redshift.",
+    "topic": "Analytics Services"
+  },
+  {
+    "id": "d3-q61",
+    "question": "A company wants real-time streaming data automatically delivered into Amazon S3 and Amazon Redshift without writing custom consumer applications. Which service fits best?",
+    "options": [
+      "Amazon Kinesis Data Firehose",
+      "Amazon Kinesis Data Streams",
+      "AWS Glue",
+      "Amazon Athena"
+    ],
+    "answer": 0,
+    "explanation": "Kinesis Data Firehose automatically loads streaming data directly into destinations like S3, Redshift, or OpenSearch, without requiring custom consumer code.",
+    "topic": "Analytics Services"
+  },
+  {
+    "id": "d3-q62",
+    "question": "A research organization needs to process huge datasets using open-source big data tools like Apache Spark and Hadoop. Which AWS service provides a managed platform for this?",
+    "options": [
+      "Amazon EMR (Elastic MapReduce)",
+      "Amazon Athena",
+      "AWS Glue",
+      "Amazon Redshift"
+    ],
+    "answer": 0,
+    "explanation": "Amazon EMR is a managed big data platform for processing large datasets using open-source tools like Apache Spark, Hadoop, and Hive.",
+    "topic": "Analytics Services"
+  },
+  {
+    "id": "d3-q63",
+    "question": "An executive team wants an interactive dashboard showing sales trends, without writing custom reporting code. Which service is designed for this?",
+    "options": [
+      "Amazon QuickSight",
+      "AWS Glue",
+      "Amazon Athena",
+      "Amazon Kinesis"
+    ],
+    "answer": 0,
+    "explanation": "Amazon QuickSight is a cloud-native BI service used to build interactive dashboards and data visualizations.",
+    "topic": "Analytics Services"
+  },
+  {
+    "id": "d3-q64",
+    "question": "A company wants to migrate its on-premises Oracle database to Amazon Aurora with minimal application downtime, converting the schema along the way. Which service is designed for this kind of heterogeneous migration?",
+    "options": [
+      "AWS Database Migration Service (DMS)",
+      "AWS Application Migration Service (MGN)",
+      "AWS DataSync",
+      "AWS Migration Hub"
+    ],
+    "answer": 0,
+    "explanation": "AWS DMS supports both homogeneous (same engine) and heterogeneous (different engine, e.g. Oracle to Aurora) database migrations with minimal downtime.",
+    "topic": "Migration & Transfer"
+  },
+  {
+    "id": "d3-q65",
+    "question": "A company wants to lift-and-shift its physical on-premises servers to AWS as EC2 instances without changing the source applications. Which service is the primary tool for this?",
+    "options": [
+      "AWS Application Migration Service (MGN)",
+      "AWS Database Migration Service (DMS)",
+      "AWS DataSync",
+      "AWS Direct Connect"
+    ],
+    "answer": 0,
+    "explanation": "AWS Application Migration Service (MGN) is AWS's primary service for lift-and-shift server migrations into AWS without changing the source applications.",
+    "topic": "Migration & Transfer"
+  },
+  {
+    "id": "d3-q66",
+    "question": "A company wants to automate ongoing data transfer between its on-premises file storage and Amazon S3, without manually scripting file transfers. Which service fits this need?",
+    "options": [
+      "AWS DataSync",
+      "AWS Database Migration Service",
+      "AWS Direct Connect",
+      "AWS Migration Hub"
+    ],
+    "answer": 0,
+    "explanation": "AWS DataSync automates and simplifies data transfer between on-premises storage systems and AWS storage services like S3, EFS, or FSx.",
+    "topic": "Migration & Transfer"
+  },
+  {
+    "id": "d3-q67",
+    "question": "A large enterprise running many migration projects at once wants a single dashboard to track progress across all of them. Which service provides this centralized view?",
+    "options": [
+      "AWS Migration Hub",
+      "AWS DataSync",
+      "AWS Direct Connect",
+      "Amazon CloudWatch"
+    ],
+    "answer": 0,
+    "explanation": "AWS Migration Hub provides a single central dashboard to track migration progress across multiple AWS migration tools and projects.",
+    "topic": "Migration & Transfer"
+  },
+  {
+    "id": "d3-q68",
+    "question": "A company wants to build a custom machine learning model from scratch, including training and tuning it on their own dataset, rather than using a pre-built AI service. Which service is designed for this?",
+    "options": [
+      "Amazon SageMaker",
+      "Amazon Rekognition",
+      "Amazon Comprehend",
+      "Amazon Polly"
+    ],
+    "answer": 0,
+    "explanation": "Amazon SageMaker is a managed platform for building, training, tuning, and deploying custom machine learning models, unlike the pre-built AI services.",
+    "topic": "AI & Machine Learning"
+  },
+  {
+    "id": "d3-q69",
+    "question": "A security team wants to automatically detect and identify faces and objects within security camera video footage. Which service is purpose-built for this?",
+    "options": [
+      "Amazon Rekognition",
+      "Amazon Polly",
+      "Amazon Lex",
+      "Amazon Textract"
+    ],
+    "answer": 0,
+    "explanation": "Amazon Rekognition is a computer vision service for automated image and video analysis, including facial recognition and object detection.",
+    "topic": "AI & Machine Learning"
+  },
+  {
+    "id": "d3-q70",
+    "question": "A company wants to convert written article text into natural-sounding spoken audio for an accessibility feature. Which service fits this need?",
+    "options": [
+      "Amazon Polly",
+      "Amazon Transcribe",
+      "Amazon Comprehend",
+      "Amazon Lex"
+    ],
+    "answer": 0,
+    "explanation": "Amazon Polly is a text-to-speech service that converts written text into lifelike spoken audio.",
+    "topic": "AI & Machine Learning"
+  },
+  {
+    "id": "d3-q71",
+    "question": "A call center wants to automatically convert recorded customer support calls into searchable text transcripts. Which service is designed for this?",
+    "options": [
+      "Amazon Transcribe",
+      "Amazon Polly",
+      "Amazon Rekognition",
+      "Amazon Textract"
+    ],
+    "answer": 0,
+    "explanation": "Amazon Transcribe is an automatic speech recognition (ASR) service that converts spoken audio into text.",
+    "topic": "AI & Machine Learning"
+  },
+  {
+    "id": "d3-q72",
+    "question": "A company wants to analyze thousands of customer reviews to automatically detect sentiment (positive/negative) and key phrases. Which service fits best?",
+    "options": [
+      "Amazon Comprehend",
+      "Amazon Lex",
+      "Amazon Polly",
+      "Amazon Rekognition"
+    ],
+    "answer": 0,
+    "explanation": "Amazon Comprehend is a Natural Language Processing (NLP) service that uncovers insights, sentiment, and key phrases in unstructured text.",
+    "topic": "AI & Machine Learning"
+  },
+  {
+    "id": "d3-q73",
+    "question": "A company wants to build a voice-and-text chatbot for their customer support website, similar to the technology that powers Amazon Alexa. Which service should they use?",
+    "options": [
+      "Amazon Lex",
+      "Amazon Polly",
+      "Amazon Transcribe",
+      "Amazon Comprehend"
+    ],
+    "answer": 0,
+    "explanation": "Amazon Lex is a conversational AI engine for building voice and text chatbots, and is the same technology that powers Amazon Alexa.",
+    "topic": "AI & Machine Learning"
+  },
+  {
+    "id": "d3-q74",
+    "question": "A company wants to automatically extract structured data and handwritten notes from thousands of scanned paper forms. Which service fits best?",
+    "options": [
+      "Amazon Textract",
+      "Amazon Rekognition",
+      "Amazon Comprehend",
+      "Amazon Polly"
+    ],
+    "answer": 0,
+    "explanation": "Amazon Textract automatically extracts printed text, handwriting, and structured data from scanned documents.",
+    "topic": "AI & Machine Learning"
+  },
+  {
+    "id": "d3-q75",
+    "question": "A company wants to send the same event notification to an email address, an SMS number, and an SQS queue simultaneously, using a publish/subscribe model. Which service is designed for this, as opposed to a simple point-to-point queue?",
+    "options": [
+      "Amazon SNS (Simple Notification Service)",
+      "Amazon SQS (Simple Queue Service)",
+      "AWS Step Functions",
+      "Amazon EventBridge"
+    ],
+    "answer": 0,
+    "explanation": "Amazon SNS is a pub/sub push notification service that can fan out a single message to multiple subscribers at once, such as email, SMS, and SQS queues - unlike SQS, which is a point-to-point queue.",
+    "topic": "Application Integration"
   }
 ]

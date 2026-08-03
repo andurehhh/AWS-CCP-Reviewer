@@ -80,6 +80,18 @@ export const mockExam = {
   href: "quiz/mock-exam.html",
 };
 
+export const flashCards = {
+  title: "Flash Cards",
+  description: "Refresh on cloud services and concepts with interactive flash cards!",
+  href: "extras/flashcards.html",
+};
+
+export const learningPlan = {
+  title: "Learning Plan",
+  description: "A comprehensive guide to help you prepare for the exam, including study tips, resources, and best practices.",
+  href: "learning-plan.html",
+}
+
 export const aboutUs = {
   name: "Andre Almazora",
   title: "Aspiring Cloud Practitioner",

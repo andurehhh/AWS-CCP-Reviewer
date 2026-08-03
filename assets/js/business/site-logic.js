@@ -83,6 +83,27 @@ export function renderMockExamCard(mockExam) {
     </a>`;
 }
 
+export function renderFlashCards(flashcards) {
+  return `
+    <a class="card card--flashcards" href="${flashcards.href}">
+      <div>
+        <h3 class="card-title">${flashcards.title}</h3>
+        <p class="card-desc">${flashcards.description}</p>
+      </div>
+      <span class="cta">Study the flashcards</span>
+    </a>`;
+}
+export function renderLearningPlan(learningPlan) {
+  return `
+    <a class="card card--learning-plan" href="${learningPlan.href}">
+      <div>
+        <h3 class="card-title">${learningPlan.title}</h3>
+        <p class="card-desc">${learningPlan.description}</p>
+      </div>
+      <span class="cta">Follow the learning plan</span>
+    </a>`;
+}
+
 export function renderAboutCard(aboutUs) {
   const initial = aboutUs.name.charAt(0).toUpperCase();
   return `

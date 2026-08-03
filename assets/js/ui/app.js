@@ -5,13 +5,15 @@
 // Also owns interactive behavior (scrollspy nav highlighting, mobile menu).
 // ==========================================================================
 
-import { domains, navLinks, mockExam, aboutUs } from "../data/site-data.js";
+import { domains, navLinks, mockExam, aboutUs, flashCards, learningPlan } from "../data/site-data.js";
 import {
   renderNavLinks,
   renderReviewerCards,
   renderQuizCards,
   renderMockExamCard,
   renderAboutCard,
+  renderFlashCards,
+  renderLearningPlan
 } from "../business/site-logic.js";
 import { initNavToggle } from "./shared-nav.js";
 
@@ -25,6 +27,7 @@ function initContent() {
   mount("#reviewer-cards", renderReviewerCards(domains));
   mount("#quiz-cards", renderQuizCards(domains) + renderMockExamCard(mockExam));
   mount("#about-card", renderAboutCard(aboutUs));
+  mount("#extras-card", renderFlashCards(flashCards) + renderLearningPlan(learningPlan));
 }
 
 // Highlights the nav link for the section currently in view.

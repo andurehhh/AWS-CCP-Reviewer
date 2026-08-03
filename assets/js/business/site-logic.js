@@ -106,12 +106,27 @@ export function renderLearningPlan(learningPlan) {
 
 export function renderAboutCard(aboutUs) {
   const initial = aboutUs.name.charAt(0).toUpperCase();
+  const githubSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>`;
+
+  const linkedinSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>`;
+
+  const instagramSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`;
+
+  const githubLink = aboutUs.github ? `<a href="${aboutUs.github}" target="_blank" rel="noopener" aria-label="GitHub" class="social-icon-btn">${githubSvg}</a>` : "";
+  const linkedinLink = aboutUs.linkedin ? `<a href="${aboutUs.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-icon-btn">${linkedinSvg}</a>` : "";
+  const instagramLink = aboutUs.instagram ? `<a href="${aboutUs.instagram}" target="_blank" rel="noopener" aria-label="Instagram" class="social-icon-btn">${instagramSvg}</a>` : "";
+
   return `
     <div class="about-card">
       <div class="about-avatar" aria-hidden="true">${initial}</div>
-      <div>
+      <div class="about-content">
         <p class="about-name">${aboutUs.name}</p>
         <p class="about-title">${aboutUs.title}</p>
+        <div class="about-socials">
+          ${githubLink}
+          ${linkedinLink}
+          ${instagramLink}
+        </div>
         <p class="about-blurb">${aboutUs.blurb}</p>
       </div>
     </div>`;

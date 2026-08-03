@@ -1,66 +1,25 @@
 [
-  {
-    "id": "fc-d4-01",
-    "domain": 4,
-    "category": "Cost Management",
-    "term": "AWS Cost Explorer",
-    "definition": "Visual tool that enables you to visualize, understand, and manage your AWS costs and usage over time.",
-    "keyTakeaway": "Provides 12-month historical data and 12-month cost forecasting."
-  },
-  {
-    "id": "fc-d4-02",
-    "domain": 4,
-    "category": "Cost Management",
-    "term": "AWS Budgets",
-    "definition": "Service that allows you to set custom spending limits and receive alerts when your costs or usage exceed (or are forecasted to exceed) your budget.",
-    "keyTakeaway": "Proactive email/SNS alerts for cost or usage thresholds."
-  },
-  {
-    "id": "fc-d4-03",
-    "domain": 4,
-    "category": "Optimization",
-    "term": "AWS Trusted Advisor",
-    "definition": "Online tool that acts as your customized cloud expert, inspecting your AWS environment and providing recommendations across 5 pillars.",
-    "keyTakeaway": "5 Pillars: Cost Optimization, Performance, Security, Fault Tolerance, Service Limits."
-  },
-  {
-    "id": "fc-d4-04",
-    "domain": 4,
-    "category": "Pricing Models",
-    "term": "AWS Pricing Calculator",
-    "definition": "Web-based planning tool to estimate monthly cost of architecture solutions on AWS before building.",
-    "keyTakeaway": "Used to create cost estimates for prospective AWS workloads."
-  },
-  {
-    "id": "fc-d4-05",
-    "domain": 4,
-    "category": "Compute Pricing",
-    "term": "EC2 Spot Instances",
-    "definition": "Purchasing option that lets you request unused EC2 capacity at up to a 90% discount compared to On-Demand prices.",
-    "keyTakeaway": "Ideal for stateless, fault-tolerant, batch jobs. Can be reclaimed by AWS with a 2-minute warning."
-  },
-  {
-    "id": "fc-d4-06",
-    "domain": 4,
-    "category": "Compute Pricing",
-    "term": "Reserved Instances (RIs) & Savings Plans",
-    "definition": "Commitment pricing models (1 or 3 year term) offering significant discounts (up to 72%) in exchange for steady-state usage.",
-    "keyTakeaway": "Best for workloads with predictable, continuous baseline compute usage."
-  },
-  {
-    "id": "fc-d4-07",
-    "domain": 4,
-    "category": "Account Management",
-    "term": "AWS Organizations & Consolidated Billing",
-    "definition": "Account management service that enables you to consolidate multiple AWS accounts into an Organization with centralized billing.",
-    "keyTakeaway": "Combines usage across accounts to reach higher volume discount tiers on S3 & EC2."
-  },
-  {
-    "id": "fc-d4-08",
-    "domain": 4,
-    "category": "Support Plans",
-    "term": "AWS Support Plans",
-    "definition": "Four tiers of technical support provided by AWS: Basic (Free), Developer (Business hours email), Business (24/7 phone/chat, 1hr SLA), Enterprise (TAM + 15min SLA).",
-    "keyTakeaway": "Technical Account Manager (TAM) is exclusive to Enterprise Support Plan."
-  }
+  {"id":"fc-d4-01","domain":4,"category":"Pricing & Free Tier","term":"AWS Pricing Model","definition":"AWS pricing is based on three fundamental drivers: Compute (charged per second/hour), Storage (charged per GB/month), and Data Transfer Out (data moving out of AWS data centers).","keyTakeaway":"Inbound data transfer and data transfer between AWS services in the same Region are typically free."},
+  {"id":"fc-d4-02","domain":4,"category":"Pricing & Free Tier","term":"Free Tier: Always Free","definition":"AWS offers that do not expire and remain available to all AWS customers indefinitely, such as 1 million free Lambda requests/month and 25 GB of DynamoDB storage.","keyTakeaway":"No time limit—these offers never run out as long as you stay under the usage cap."},
+  {"id":"fc-d4-03","domain":4,"category":"Pricing & Free Tier","term":"Free Tier: 12 Months Free","definition":"Free Tier offers available for 12 months starting from the initial AWS account creation date, such as 750 hours/month of EC2 t2.micro/t3.micro instances.","keyTakeaway":"The clock starts on account creation date, not on first use of the specific service."},
+  {"id":"fc-d4-04","domain":4,"category":"Pricing & Free Tier","term":"Free Tier: Trials","definition":"Short-term trial periods starting from the day a specific service is first activated, such as a 30-day free trial of Amazon GuardDuty.","keyTakeaway":"Unlike the 12-months-free offer, the trial clock starts when you activate that specific service."},
+  {"id":"fc-d4-05","domain":4,"category":"Organizations & Billing","term":"AWS Organizations","definition":"A service that allows centralized account governance, consolidated billing, and policy enforcement across multiple AWS accounts.","keyTakeaway":"The umbrella service that ties together consolidated billing, OUs, and SCPs."},
+  {"id":"fc-d4-06","domain":4,"category":"Organizations & Billing","term":"Consolidated Billing","definition":"Combines usage across all member accounts in an AWS Organization into a single monthly bill delivered to the Management Account.","keyTakeaway":"Also aggregates usage to reach volume discount tiers faster across all linked accounts."},
+  {"id":"fc-d4-07","domain":4,"category":"Organizations & Billing","term":"Organizational Units (OUs)","definition":"Logical hierarchical groupings of AWS accounts used to structure governance by department, environment (Prod/Dev), or region.","keyTakeaway":"The folder-like structure used to apply policies to groups of accounts at once."},
+  {"id":"fc-d4-08","domain":4,"category":"Organizations & Billing","term":"Service Control Policies (SCPs)","definition":"Centralized JSON policies applied to the Root, OUs, or individual accounts that specify the maximum permissions available to IAM entities within those accounts.","keyTakeaway":"SCPs set permission boundaries—they never grant permissions directly, only restrict what IAM policies can allow."},
+  {"id":"fc-d4-09","domain":4,"category":"Organizations & Billing","term":"AWS Control Tower","definition":"An automated service that sets up a secure, multi-account AWS environment (a 'landing zone') governed by AWS Organizations and SCP guardrails.","keyTakeaway":"Automates the best-practice setup of a multi-account Organization from scratch."},
+  {"id":"fc-d4-10","domain":4,"category":"Cost Management","term":"AWS Pricing Calculator","definition":"A free web-based planning tool to model and estimate architecture costs before building or deploying workloads on AWS.","keyTakeaway":"Used pre-deployment, for estimating costs before anything is built."},
+  {"id":"fc-d4-11","domain":4,"category":"Cost Management","term":"AWS Cost Explorer","definition":"An interactive reporting tool that visualizes historical spend (up to 12 months back) and forecasts future costs (up to 12 months ahead), filterable by service, tag, account, or region.","keyTakeaway":"Used post-deployment, to analyze and forecast actual spending."},
+  {"id":"fc-d4-12","domain":4,"category":"Cost Management","term":"AWS Budgets","definition":"A tool for setting custom cost or usage thresholds and receiving automated alerts (via Email or SNS) when actual or forecasted cost/usage exceeds specified limits.","keyTakeaway":"Supports cost, usage, RI utilization, and Savings Plans budgets—set this up right after account creation."},
+  {"id":"fc-d4-13","domain":4,"category":"Cost Management","term":"AWS Cost & Usage Report (CUR)","definition":"The single most comprehensive, detailed AWS dataset containing granular line-item cost details, delivered to an S3 bucket in CSV or Parquet format.","keyTakeaway":"The most granular cost data source available, meant for data warehouse analysis."},
+  {"id":"fc-d4-14","domain":4,"category":"Cost Management","term":"AWS Resource Tags","definition":"Metadata key-value pairs assigned to AWS resources (e.g. Environment: Production, Owner: Finance) used for cost allocation tracking and reporting.","keyTakeaway":"The foundation that makes cost filtering and Cost Categories possible."},
+  {"id":"fc-d4-15","domain":4,"category":"Support Plans","term":"AWS Basic Support","definition":"The default support plan for all AWS customers, offering Customer Service and Community access only, with no SLA response times.","keyTakeaway":"Free, but no technical support access—just self-service resources."},
+  {"id":"fc-d4-16","domain":4,"category":"Support Plans","term":"AWS Business Support+","definition":"A paid support plan (min. $29/mo) for production workloads offering 24/7 phone, web chat, and email access, with under 1 hour response for a production system down.","keyTakeaway":"The entry-level paid plan appropriate for most production workloads."},
+  {"id":"fc-d4-17","domain":4,"category":"Support Plans","term":"AWS Enterprise Support","definition":"A paid support plan (min. $5,000/mo) for mission-critical workloads offering under 15-minute response for a business-critical system down, plus a designated Technical Account Manager (TAM).","keyTakeaway":"The plan associated with a dedicated TAM and Infrastructure Event Management."},
+  {"id":"fc-d4-18","domain":4,"category":"Support Plans","term":"AWS Unified Operations","definition":"The highest-tier support plan (min. $50,000/mo) for massive-scale operations, offering under 5-minute response via dedicated Incident Management Engineers (IMEs).","keyTakeaway":"All Enterprise Support features, plus dedicated Incident Management Engineers."},
+  {"id":"fc-d4-19","domain":4,"category":"Trusted Advisor","term":"AWS Trusted Advisor","definition":"An online tool that acts as a customized cloud expert, evaluating your AWS environment in real time and providing actionable recommendations across 5 core pillars.","keyTakeaway":"The 5 pillars: Cost Optimization, Performance, Security, Fault Tolerance, and Service Limits."},
+  {"id":"fc-d4-20","domain":4,"category":"Trusted Advisor","term":"Trusted Advisor: Cost Optimization Pillar","definition":"Identifies unused, idle, or underutilized resources, such as unattached EBS volumes, idle RDS DB instances, and unassociated Elastic IPs.","keyTakeaway":"Flags resources you're paying for but not actually using."},
+  {"id":"fc-d4-21","domain":4,"category":"Trusted Advisor","term":"Trusted Advisor: Security Pillar","definition":"Evaluates security settings such as open S3 bucket permissions, unrestricted Security Group ports (e.g. SSH 22 open to 0.0.0.0/0), and missing root MFA.","keyTakeaway":"Directly checks for the exact misconfigurations the exam loves to test."},
+  {"id":"fc-d4-22","domain":4,"category":"Trusted Advisor","term":"Trusted Advisor: Fault Tolerance Pillar","definition":"Inspects missing backups, unconfigured RDS Multi-AZ failover, and Auto Scaling configurations.","keyTakeaway":"Focused on resilience gaps that could cause downtime."},
+  {"id":"fc-d4-23","domain":4,"category":"Trusted Advisor","term":"Trusted Advisor: Service Limits Pillar","definition":"Tracks resource usage against AWS regional quota limits to prevent accidental service disruption.","keyTakeaway":"Warns you before you hit an account/region quota ceiling unexpectedly."}
 ]

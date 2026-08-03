@@ -52,15 +52,19 @@ export function initNavToggle() {
   links.addEventListener("click", (event) => {
     const dropdownToggle = event.target.closest(".dropdown-toggle");
     if (dropdownToggle) {
-      // On mobile or keyboard click, toggle dropdown
-      const parent = dropdownToggle.closest(".nav-item--dropdown");
-      if (parent) {
-        // Close other dropdowns
-        document.querySelectorAll(".nav-item--dropdown").forEach((other) => {
-          if (other !== parent) other.classList.remove("is-dropdown-open");
-        });
-        const isOpen = parent.classList.toggle("is-dropdown-open");
-        dropdownToggle.setAttribute("aria-expanded", String(isOpen));
+      const isMobile = window.innerWidth <= 768 || (toggle && toggle.offsetWidth > 0);
+      if (isMobile) {
+        event.preventDefault();
+        // On mobile or keyboard click, toggle dropdown
+        const parent = dropdownToggle.closest(".nav-item--dropdown");
+        if (parent) {
+          // Close other dropdowns
+          document.querySelectorAll(".nav-item--dropdown").forEach((other) => {
+            if (other !== parent) other.classList.remove("is-dropdown-open");
+          });
+          const isOpen = parent.classList.toggle("is-dropdown-open");
+          dropdownToggle.setAttribute("aria-expanded", String(isOpen));
+        }
       }
     } else if (event.target.closest("a")) {
       closeMenu();

@@ -27,7 +27,7 @@ function initContent() {
   mount("#reviewer-cards", renderReviewerCards(domains));
   mount("#quiz-cards", renderQuizCards(domains) + renderMockExamCard(mockExam));
   mount("#about-card", renderAboutCard(aboutUs));
-  mount("#extras-card", renderFlashCards(flashCards) + renderLearningPlan(learningPlan));
+  mount("#flashCards-card", renderFlashCards(flashCards));
 }
 
 // Highlights the nav link for the section currently in view.

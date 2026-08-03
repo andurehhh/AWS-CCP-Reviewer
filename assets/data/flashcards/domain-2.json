@@ -1,82 +1,32 @@
 [
-  {
-    "id": "fc-d2-01",
-    "domain": 2,
-    "category": "Security Model",
-    "term": "Shared Responsibility Model",
-    "definition": "AWS is responsible for security OF the cloud (hardware, host OS, data centers). Customer is responsible for security IN the cloud (data, IAM, guest OS, network config).",
-    "keyTakeaway": "AWS manages infrastructure; Customer manages data & access."
-  },
-  {
-    "id": "fc-d2-02",
-    "domain": 2,
-    "category": "Identity & Access",
-    "term": "AWS IAM (Identity and Access Management)",
-    "definition": "Web service to securely manage access to AWS services and resources by creating users, groups, roles, and JSON policies.",
-    "keyTakeaway": "Principle of Least Privilege: Grant only permissions necessary to perform a task."
-  },
-  {
-    "id": "fc-d2-03",
-    "domain": 2,
-    "category": "Threat Detection",
-    "term": "Amazon GuardDuty",
-    "definition": "Intelligent threat detection service that continuously monitors AWS accounts and workloads using ML for unauthorized activity.",
-    "keyTakeaway": "Analyzes VPC Flow Logs, AWS CloudTrail, and DNS logs automatically."
-  },
-  {
-    "id": "fc-d2-04",
-    "domain": 2,
-    "category": "Vulnerability Mgmt",
-    "term": "Amazon Inspector",
-    "definition": "Automated vulnerability management service that scans Amazon EC2 instances and container images (ECR) for software vulnerabilities.",
-    "keyTakeaway": "Agent-based or agentless software vulnerability & network exposure scanner."
-  },
-  {
-    "id": "fc-d2-05",
-    "domain": 2,
-    "category": "DDoS Protection",
-    "term": "AWS Shield",
-    "definition": "Managed Distributed Denial of Service (DDoS) protection service for applications running on AWS.",
-    "keyTakeaway": "Shield Standard (free for all AWS customers); Shield Advanced (24/7 DDoS response team & financial protection)."
-  },
-  {
-    "id": "fc-d2-06",
-    "domain": 2,
-    "category": "Application Firewall",
-    "term": "AWS WAF (Web Application Firewall)",
-    "definition": "Web application firewall that helps protect web applications from common web exploits (SQL injection, XSS) and bot traffic.",
-    "keyTakeaway": "Monitors HTTP/HTTPS requests at Layer 7."
-  },
-  {
-    "id": "fc-d2-07",
-    "domain": 2,
-    "category": "Encryption & Keys",
-    "term": "AWS KMS (Key Management Service)",
-    "definition": "Managed service to create, control, and manage cryptographic keys used to encrypt data across AWS services.",
-    "keyTakeaway": "Enables envelope encryption and manages Customer Master Keys (CMKs)."
-  },
-  {
-    "id": "fc-d2-08",
-    "domain": 2,
-    "category": "Auditing & Compliance",
-    "term": "AWS CloudTrail",
-    "definition": "Service that records AWS API calls, account activity, and user actions for auditing and governance across your AWS infrastructure.",
-    "keyTakeaway": "Who did what, when, and from where in your AWS account."
-  },
-  {
-    "id": "fc-d2-09",
-    "domain": 2,
-    "category": "Compliance Reports",
-    "term": "AWS Artifact",
-    "definition": "Centralized resource for on-demand access to AWS security and compliance reports (SOC, PCI-DSS) and agreements.",
-    "keyTakeaway": "Free portal to download AWS auditor reports and sign agreements."
-  },
-  {
-    "id": "fc-d2-10",
-    "domain": 2,
-    "category": "Data Privacy",
-    "term": "Amazon Macie",
-    "definition": "Fully managed data security and privacy service that uses machine learning to discover and protect sensitive data (PII) in Amazon S3.",
-    "keyTakeaway": "Scans S3 buckets for Personally Identifiable Information (PII)."
-  }
+  {"id":"fc-d2-01","domain":2,"category":"Shared Responsibility","term":"Shared Responsibility Model","definition":"The security and compliance model dividing duties between AWS (security 'of' the cloud—physical infrastructure, hypervisor, global network) and the customer (security 'in' the cloud—data, IAM, OS patching, firewall rules).","keyTakeaway":"AWS secures the cloud itself; you secure what you put in it."},
+  {"id":"fc-d2-29","domain":2,"category":"Shared Responsibility","term":"Responsibility Split for IaaS (e.g. EC2)","definition":"For infrastructure services like EC2, AWS manages the physical infrastructure and hypervisor, while the customer manages the guest OS updates/patches, installed software, and firewall rules (Security Groups).","keyTakeaway":"More control on IaaS means more patching and configuration responsibility falls to you."},
+  {"id":"fc-d2-02","domain":2,"category":"Shared Responsibility","term":"Responsibility Split for Managed Services (e.g. RDS)","definition":"For managed/PaaS services like Amazon RDS, AWS handles the underlying OS, database engine installation, patching, and hardware, while the customer manages access permissions, network settings, and data encryption options.","keyTakeaway":"More AWS-managed a service is, the less OS/patching responsibility falls on the customer."},
+  {"id":"fc-d2-30","domain":2,"category":"Shared Responsibility","term":"Responsibility Split for Serverless (e.g. S3, Lambda)","definition":"For abstracted/serverless services like S3, DynamoDB, and Lambda, AWS manages all underlying infrastructure, OS, and runtime, while the customer is responsible only for access rights (IAM/bucket policies) and data classification.","keyTakeaway":"On serverless services, your responsibility narrows almost entirely to 'who can access what.'"},
+  {"id":"fc-d2-03","domain":2,"category":"IAM","term":"AWS Account Root User","definition":"The single account principal created when an AWS account is first opened, with complete unrestricted access to all resources and billing.","keyTakeaway":"Best practice: delete root access keys, enable MFA on root, and use it only for tasks that explicitly require it."},
+  {"id":"fc-d2-31","domain":2,"category":"IAM","term":"IAM Users","definition":"Identities created within an AWS account representing individual people or applications that require login access.","keyTakeaway":"Represents a single person or app; permissions are usually managed via group membership instead of per-user."},
+  {"id":"fc-d2-32","domain":2,"category":"IAM","term":"IAM Groups","definition":"Collections of IAM users; attaching a permissions policy to a group applies those permissions to every user within it automatically.","keyTakeaway":"Best practice for managing permissions at scale instead of assigning policies to individual users."},
+  {"id":"fc-d2-04","domain":2,"category":"IAM","term":"IAM Roles","definition":"An IAM identity with specific permission policies that is not tied to a single user, and can be assumed temporarily by users, federated identities, or AWS services.","keyTakeaway":"Use roles (not hardcoded access keys) to let an EC2 instance securely access S3 or other AWS services."},
+  {"id":"fc-d2-05","domain":2,"category":"IAM","term":"IAM Policies","definition":"JSON documents defining permissions, containing Effect (Allow/Deny), Principal (who), Action (what API call), Resource (ARN target), and Condition (when).","keyTakeaway":"An explicit Deny in any policy always overrides an Allow statement."},
+  {"id":"fc-d2-06","domain":2,"category":"IAM","term":"Principle of Least Privilege","definition":"A security principle specifying that users and services should be granted only the minimal permissions necessary to perform their required job duties.","keyTakeaway":"The foundational rule behind every well-designed IAM policy."},
+  {"id":"fc-d2-07","domain":2,"category":"IAM","term":"Multi-Factor Authentication (MFA)","definition":"A security feature adding a mandatory secondary verification step beyond a password, such as a virtual authenticator app or hardware token.","keyTakeaway":"Should always be enabled on the root user, at minimum."},
+  {"id":"fc-d2-33","domain":2,"category":"IAM","term":"AWS IAM Identity Center","definition":"Centralized management portal (successor to AWS SSO) to manage single sign-on access across multiple AWS accounts and cloud applications using corporate credentials like Active Directory or Okta.","keyTakeaway":"Use this for centralized workforce sign-on across many AWS accounts, not just one."},
+  {"id":"fc-d2-08","domain":2,"category":"Network Security","term":"Security Groups","definition":"Stateful virtual firewalls attached to EC2 instances or network interfaces, supporting Allow rules only, with all unauthorized traffic implicitly denied.","keyTakeaway":"Stateful: allowed inbound traffic automatically permits its return outbound traffic."},
+  {"id":"fc-d2-09","domain":2,"category":"Network Security","term":"Network Access Control Lists (NACLs)","definition":"Stateless virtual firewalls applied at the subnet level, supporting both Allow and explicit Deny rules for traffic entering and leaving the subnet.","keyTakeaway":"Stateless: inbound and outbound rules must be configured separately, unlike Security Groups."},
+  {"id":"fc-d2-10","domain":2,"category":"Network Security","term":"AWS WAF (Web Application Firewall)","definition":"A service that protects web applications from Layer 7 HTTP/HTTPS exploits like SQL Injection and Cross-Site Scripting, filtering traffic based on web ACL rules.","keyTakeaway":"Think Layer 7 web exploits: SQLi and XSS."},
+  {"id":"fc-d2-11","domain":2,"category":"Network Security","term":"AWS Shield","definition":"A managed DDoS protection service, with a free Standard tier covering common Layer 3/4 attacks and a paid Advanced tier adding 24/7 DDoS Response Team access and Layer 7 mitigation.","keyTakeaway":"Shield = DDoS defense (Layer 3/4); WAF = web exploit defense (Layer 7)."},
+  {"id":"fc-d2-12","domain":2,"category":"Network Security","term":"Amazon GuardDuty","definition":"An intelligent threat detection service that continuously monitors AWS accounts, EC2 workloads, CloudTrail logs, VPC Flow Logs, and DNS logs using machine learning to detect malicious activity.","keyTakeaway":"ML-based threat detection across your logs and workloads, account-wide."},
+  {"id":"fc-d2-13","domain":2,"category":"Network Security","term":"Amazon Macie","definition":"A fully managed data security service that uses machine learning and pattern matching to discover, classify, and protect sensitive data such as PII stored in Amazon S3.","keyTakeaway":"Macie = finds sensitive data (PII) specifically in S3 buckets."},
+  {"id":"fc-d2-14","domain":2,"category":"Network Security","term":"Amazon Inspector","definition":"An automated security assessment engine that scans EC2 instances, ECR container images, and Lambda functions for software vulnerabilities and unintended network exposure.","keyTakeaway":"Inspector = scans compute resources (EC2, containers, Lambda) for vulnerabilities."},
+  {"id":"fc-d2-34","domain":2,"category":"Network Security","term":"AWS Security Hub","definition":"A centralized security dashboard that aggregates, organizes, and prioritizes security alerts and compliance checks from multiple AWS services (GuardDuty, Inspector, Macie, Firewall Manager).","keyTakeaway":"The 'single pane of glass' that rolls up findings from GuardDuty, Inspector, and Macie."},
+  {"id":"fc-d2-15","domain":2,"category":"Encryption & Key Management","term":"AWS Key Management Service (KMS)","definition":"A fully managed service to create, manage, and rotate cryptographic keys used to encrypt data across AWS services like S3, EBS, RDS, and DynamoDB, using shared hardware.","keyTakeaway":"Default choice for encryption key management across most AWS services."},
+  {"id":"fc-d2-16","domain":2,"category":"Encryption & Key Management","term":"AWS CloudHSM","definition":"A dedicated, single-tenant Hardware Security Module appliance under direct customer control, designed for strict regulatory compliance requirements (FIPS 140-2 Level 3).","keyTakeaway":"Choose CloudHSM over KMS when regulations require dedicated single-tenant hardware."},
+  {"id":"fc-d2-17","domain":2,"category":"Encryption & Key Management","term":"AWS Secrets Manager","definition":"A managed service for securely storing, retrieving, and automatically rotating database credentials, API keys, and secret tokens.","keyTakeaway":"Need automatic rotation of database passwords/credentials? Use Secrets Manager."},
+  {"id":"fc-d2-35","domain":2,"category":"Encryption & Key Management","term":"AWS Systems Manager Parameter Store","definition":"A capability of AWS Systems Manager providing secure, hierarchical storage for configuration data and secrets like passwords, strings, and license keys.","keyTakeaway":"Simpler/cheaper alternative to Secrets Manager when you don't need automatic rotation."},
+  {"id":"fc-d2-36","domain":2,"category":"Encryption & Key Management","term":"AWS Certificate Manager (ACM)","definition":"A service to provision, manage, and deploy public and private SSL/TLS certificates for encryption in-transit with services like CloudFront and Elastic Load Balancing.","keyTakeaway":"ACM handles the certificates that power HTTPS encryption in transit."},
+  {"id":"fc-d2-18","domain":2,"category":"Compliance & Governance","term":"AWS Artifact","definition":"A free self-service portal providing instant access to AWS security and compliance reports (SOC, PCI) and legal agreements such as the BAA for HIPAA compliance.","keyTakeaway":"Go here for compliance reports/agreements, not for monitoring or auditing your own account."},
+  {"id":"fc-d2-37","domain":2,"category":"Compliance & Governance","term":"AWS Audit Manager","definition":"A service that continuously collects evidence to automate risk and compliance assessments against industry standards and frameworks.","keyTakeaway":"Automates the evidence-gathering process for audits, rather than manually pulling reports."},
+  {"id":"fc-d2-19","domain":2,"category":"Compliance & Governance","term":"AWS Config","definition":"A service that assesses, audits, and evaluates AWS resource configurations over time, keeping a history of changes and alerting when resources drift out of compliance.","keyTakeaway":"Config = tracks configuration changes and compliance drift over time."},
+  {"id":"fc-d2-20","domain":2,"category":"Compliance & Governance","term":"AWS CloudTrail","definition":"A service that records and logs all API calls, console actions, and user activity across AWS infrastructure—who did what, when, and from where.","keyTakeaway":"CloudTrail = auditing API/account activity; AWS Config = auditing resource configuration state."},
+  {"id":"fc-d2-38","domain":2,"category":"Compliance & Governance","term":"Amazon CloudWatch","definition":"A monitoring and observability platform that collects operational metrics, system logs, and CPU utilization, and triggers automated alarms when thresholds are breached.","keyTakeaway":"CloudWatch = performance/operational monitoring; CloudTrail = who-did-what auditing."}
 ]

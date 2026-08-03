@@ -66,9 +66,10 @@ export const navLinks = [
       { label: "Full Mock Exam (65 Qs)", href: "quiz/mock-exam.html" },
     ],
   },
-  { label: "About", href: "#about" },
   { label: "Flashcards", href: "extras/flashcards.html" },
-  { label: "Learning Plan", href: "learning-plan.html" },
+  { label: "About", href: "#about" },
+
+  // { label: "Learning Plan", href: "learning-plan.html" },
 ];
 
 export const mockExam = {
@@ -96,4 +97,9 @@ export const aboutUs = {
   name: "Andre Almazora",
   title: "Aspiring Cloud Practitioner",
   blurb: "I made this site for all aspiring Cloud Practitioners like myself preparing for the CLF-C02 exam, hoping to be able to help my community one little step at a time.",
+  github: "https://github.com/andurehhh",
+  linkedin: "https://www.linkedin.com/in/jose-ryle-andre-almazora-034827276/",
+  instagram: "https://www.instagram.com/andurehhh/",
+  portfolio: "",
+
 };

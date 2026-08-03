@@ -1,66 +1,30 @@
 [
-  {
-    "id": "fc-d1-01",
-    "domain": 1,
-    "category": "Cloud Architecture",
-    "term": "AWS Well-Architected Framework",
-    "definition": "A set of principles and guidelines for designing secure, high-performing, resilient, and efficient cloud infrastructure.",
-    "keyTakeaway": "6 Pillars: Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability."
-  },
-  {
-    "id": "fc-d1-02",
-    "domain": 1,
-    "category": "Economics",
-    "term": "CapEx vs OpEx",
-    "definition": "CapEx (Capital Expenditure) requires upfront capital investment in physical servers/hardware. OpEx (Operational Expenditure) pays for resources on-demand as they are used.",
-    "keyTakeaway": "AWS trades upfront CapEx for low variable OpEx (pay-as-you-go)."
-  },
-  {
-    "id": "fc-d1-03",
-    "domain": 1,
-    "category": "Infrastructure",
-    "term": "AWS Region",
-    "definition": "A physical, isolated geographical area in the world that contains multiple, physically separated Availability Zones (AZs).",
-    "keyTakeaway": "Each Region has at least 3 AZs. Regions are chosen based on compliance, latency, cost, and service availability."
-  },
-  {
-    "id": "fc-d1-04",
-    "domain": 1,
-    "category": "Infrastructure",
-    "term": "Availability Zone (AZ)",
-    "definition": "One or more discrete physical data centers with redundant power, networking, and connectivity within an AWS Region.",
-    "keyTakeaway": "AZs are physically isolated from each other (miles apart) to protect against localized disasters."
-  },
-  {
-    "id": "fc-d1-05",
-    "domain": 1,
-    "category": "Infrastructure",
-    "term": "Edge Location & CloudFront POP",
-    "definition": "AWS sites that cache content closer to global end-users to reduce latency.",
-    "keyTakeaway": "Used primarily by Amazon CloudFront (CDN) and AWS Global Accelerator."
-  },
-  {
-    "id": "fc-d1-06",
-    "domain": 1,
-    "category": "Cloud Models",
-    "term": "Hybrid Cloud Deployment",
-    "definition": "A cloud deployment model connecting on-premises data centers with AWS cloud infrastructure.",
-    "keyTakeaway": "Common hybrid services: AWS Outposts, AWS Storage Gateway, AWS Direct Connect."
-  },
-  {
-    "id": "fc-d1-07",
-    "domain": 1,
-    "category": "Economics",
-    "term": "Economies of Scale",
-    "definition": "AWS aggregates usage from hundreds of thousands of customers, resulting in lower pay-as-you-go prices for all users.",
-    "keyTakeaway": "Higher cloud usage = lower variable costs for customers."
-  },
-  {
-    "id": "fc-d1-08",
-    "domain": 1,
-    "category": "Architecture",
-    "term": "Loose Coupling",
-    "definition": "An architectural principle where application components are decoupled so that a failure in one component doesn't cascade to others.",
-    "keyTakeaway": "Achieved using messaging queues and event-driven services like Amazon SQS and SNS."
-  }
+  {"id":"fc-d1-01","domain":1,"category":"Cloud Concepts","term":"Cloud Computing","definition":"The on-demand delivery of IT resources—compute, storage, databases, networking, and software—over the internet with pay-as-you-go pricing.","keyTakeaway":"Replaces owning/maintaining physical data centers with metered access to resources over the internet."},
+  {"id":"fc-d1-02","domain":1,"category":"Cloud Concepts","term":"Trade Fixed Expense for Variable Expense (CapEx to OpEx)","definition":"A cloud advantage where heavy upfront hardware investment (Capital Expenditure) is replaced with variable, pay-as-you-go costs that scale with actual usage (Operational Expenditure).","keyTakeaway":"CapEx = buy servers upfront. OpEx = pay only for what you use, as a utility."},
+  {"id":"fc-d1-03","domain":1,"category":"Cloud Concepts","term":"Benefit from Massive Economies of Scale","definition":"A cloud advantage where AWS aggregates usage across hundreds of thousands of customers, achieving efficiencies that translate into continuous price reductions.","keyTakeaway":"More customers on shared infrastructure = lower per-unit costs passed on to everyone."},
+  {"id":"fc-d1-22","domain":1,"category":"Cloud Concepts","term":"Stop Guessing Capacity","definition":"A cloud advantage that eliminates server capacity estimation errors, letting you scale up instantly during peak demand and scale down when traffic subsides.","keyTakeaway":"No more over-provisioning 'just in case' or under-provisioning and crashing under load."},
+  {"id":"fc-d1-23","domain":1,"category":"Cloud Concepts","term":"Increase Speed and Agility","definition":"A cloud advantage that reduces the time to provision new IT infrastructure from weeks or months down to seconds or minutes via automated API calls.","keyTakeaway":"New resources are a single API call away, instead of a procurement cycle."},
+  {"id":"fc-d1-24","domain":1,"category":"Cloud Concepts","term":"Stop Spending Money Running and Maintaining Data Centers","definition":"A cloud advantage that eliminates 'undifferentiated heavy lifting'—racking servers, cooling, power, and physical security—so teams can focus on core business applications.","keyTakeaway":"Let AWS handle the data center grunt work; you focus on your product."},
+  {"id":"fc-d1-25","domain":1,"category":"Cloud Concepts","term":"Go Global in Minutes","definition":"A cloud advantage that lets you deploy applications across multiple AWS Regions worldwide with a few clicks, delivering lower latency and better global user experience.","keyTakeaway":"Global expansion becomes a deployment decision, not a years-long infrastructure project."},
+  {"id":"fc-d1-04","domain":1,"category":"Deployment Models","term":"Public Cloud","definition":"A deployment model where an application is fully deployed in the cloud, with all components running on AWS cloud infrastructure.","keyTakeaway":"Existing apps are migrated in, or new apps are built cloud-native, entirely on AWS."},
+  {"id":"fc-d1-05","domain":1,"category":"Deployment Models","term":"On-Premises (Private Cloud)","definition":"A deployment model where resources are deployed locally in a private data center using virtualization technology, retaining full physical control.","keyTakeaway":"Full control, but carries heavy CapEx and physical hardware maintenance."},
+  {"id":"fc-d1-06","domain":1,"category":"Deployment Models","term":"Hybrid Cloud","definition":"A deployment model that connects on-premises infrastructure with AWS cloud resources, often to retain sensitive or compliance-bound data locally while using AWS for scalable compute and backup.","keyTakeaway":"Powered by services like AWS Direct Connect, AWS Outposts, and AWS Storage Gateway."},
+  {"id":"fc-d1-21","domain":1,"category":"Deployment Models","term":"Multi-Cloud","definition":"A deployment strategy using multiple public cloud providers (e.g. AWS + Azure + GCP) to avoid vendor lock-in or leverage specific specialized services.","keyTakeaway":"Different from Hybrid Cloud, which combines on-premises with a single cloud provider."},
+  {"id":"fc-d1-07","domain":1,"category":"Deployment Models","term":"AWS Outposts","definition":"Physical AWS server racks delivered and installed in a customer's on-premises data center, running native AWS infrastructure managed via the AWS console.","keyTakeaway":"Brings AWS services and APIs to your own data center for a consistent hybrid experience."},
+  {"id":"fc-d1-08","domain":1,"category":"Migration Strategies","term":"Rehost (\"Lift and Shift\")","definition":"A migration strategy that moves applications to AWS without making any architecture changes, such as converting physical servers directly into EC2 instances.","keyTakeaway":"Fastest, lowest-risk migration strategy; no code changes required."},
+  {"id":"fc-d1-09","domain":1,"category":"Migration Strategies","term":"Replatform (\"Lift, Tinker, and Shift\")","definition":"A migration strategy that makes minor optimizations during migration, such as moving a self-hosted database on EC2 to managed Amazon RDS, without changing the core application code.","keyTakeaway":"Small cloud-optimizations applied during the move, without a full rewrite."},
+  {"id":"fc-d1-10","domain":1,"category":"Migration Strategies","term":"Refactor / Re-architect","definition":"A migration strategy that redesigns applications to be cloud-native, such as breaking a monolith into microservices using AWS Lambda and SQS.","keyTakeaway":"Takes longest, but yields maximum agility and cost optimization."},
+  {"id":"fc-d1-11","domain":1,"category":"Migration Strategies","term":"Repurchase (\"Drop and Shop\")","definition":"A migration strategy that replaces an existing custom application with a commercial SaaS solution, such as moving from an on-prem email server to Microsoft 365 or Salesforce.","keyTakeaway":"You drop the old custom app entirely and buy a ready-made SaaS replacement."},
+  {"id":"fc-d1-12","domain":1,"category":"Migration Strategies","term":"Retain","definition":"A migration strategy that keeps legacy applications in their current environment because migration cost outweighs the benefit, or due to regulatory compliance.","keyTakeaway":"Not every workload should move—sometimes staying put is the right call."},
+  {"id":"fc-d1-13","domain":1,"category":"Migration Strategies","term":"Retire","definition":"A migration strategy that decommissions obsolete applications that are no longer needed.","keyTakeaway":"Simplest strategy: just turn it off."},
+  {"id":"fc-d1-14","domain":1,"category":"Migration Strategies","term":"Relocate","definition":"A migration strategy that moves hypervisor-based virtual machines directly to VMware Cloud on AWS without rewriting software or changing OS configurations.","keyTakeaway":"The 7th 'R'—moves whole VMs as-is onto AWS-hosted VMware infrastructure."},
+  {"id":"fc-d1-15","domain":1,"category":"Global Infrastructure","term":"AWS Region","definition":"A geographic cluster of physical data centers located in a specific country or area, fully isolated from other Regions.","keyTakeaway":"Every AWS Region contains a minimum of 3 Availability Zones."},
+  {"id":"fc-d1-16","domain":1,"category":"Global Infrastructure","term":"Availability Zone (AZ)","definition":"One or more discrete physical data centers within a Region, each with independent redundant power, cooling, physical security, and networking.","keyTakeaway":"AZs are miles apart to prevent single-event failures, but linked by ultra-low latency fiber."},
+  {"id":"fc-d1-17","domain":1,"category":"Global Infrastructure","term":"Edge Locations","definition":"Caching sites that run AWS CloudFront (CDN) and Amazon Route 53 (DNS) to bring content closer to end users for ultra-low latency delivery.","keyTakeaway":"Far more numerous than Regions/AZs; used purely for caching and DNS, not compute."},
+  {"id":"fc-d1-18","domain":1,"category":"Global Infrastructure","term":"AWS Local Zones","definition":"An extension that places AWS compute, storage, and database services closer to large population centers where no full AWS Region exists.","keyTakeaway":"Enables sub-10 millisecond latency for local applications outside of Region coverage."},
+  {"id":"fc-d1-26","domain":1,"category":"Global Infrastructure","term":"AWS Wavelength","definition":"Embedded AWS compute and storage services inside 5G telecom provider networks, for ultra-low latency mobile application workloads.","keyTakeaway":"Think '5G edge computing'—different from Local Zones, which target metro areas generally."},
+  {"id":"fc-d1-19","domain":1,"category":"Well-Architected Framework","term":"AWS Well-Architected Framework","definition":"A set of architectural guidelines and best practices across 6 core pillars—Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, and Sustainability—for building resilient, secure, cost-effective infrastructure.","keyTakeaway":"Remember all 6 pillars by name; the exam often asks which pillar a scenario belongs to."},
+  {"id":"fc-d1-20","domain":1,"category":"Well-Architected Framework","term":"Well-Architected: Security Pillar","definition":"The pillar focused on protecting data, systems, and assets through risk assessment and mitigation, including least privilege, traceability, defense in depth, and data protection.","keyTakeaway":"Key principles: strong identity foundation, enable traceability (CloudTrail), and keep people away from data."},
+  {"id":"fc-d1-27","domain":1,"category":"Well-Architected Framework","term":"Well-Architected: Reliability Pillar","definition":"The pillar focused on ensuring a workload performs its intended function correctly and consistently, including automatic recovery from failure.","keyTakeaway":"Key principles: automatically recover from failure, test recovery procedures, scale horizontally."},
+  {"id":"fc-d1-28","domain":1,"category":"Well-Architected Framework","term":"Well-Architected: Cost Optimization Pillar","definition":"The pillar focused on avoiding unnecessary costs, understanding spending patterns, and choosing cost-effective resources without compromising performance.","keyTakeaway":"Key principles: adopt a consumption model, measure efficiency, analyze and attribute expenditure."}
 ]

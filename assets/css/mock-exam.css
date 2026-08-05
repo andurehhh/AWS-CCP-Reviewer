@@ -126,6 +126,7 @@
   justify-content: center;
   background-color: var(--color-paper);
   border: 2px solid var(--color-ink);
+  color: var(--color-ink);
   border-radius: 4px;
   cursor: pointer;
   position: relative;
@@ -281,4 +282,38 @@
   .exam-navigator-panel {
     position: static;
   }
+}
+
+/* ---- Dark Theme Mock Exam Overrides ---- */
+[data-theme="dark"] .nav-pill {
+  background-color: #24293A !important;
+  color: #FFFFFF !important;
+  border-color: var(--color-border) !important;
+}
+
+[data-theme="dark"] .nav-pill:hover {
+  background-color: var(--color-mustard) !important;
+  color: #0F1117 !important;
+  border-color: var(--color-mustard) !important;
+}
+
+[data-theme="dark"] .nav-pill.is-current {
+  background-color: var(--color-mustard) !important;
+  color: #0F1117 !important;
+  border-color: var(--color-mustard) !important;
+}
+
+[data-theme="dark"] .nav-pill.is-answered {
+  background-color: #0F3322 !important;
+  color: #4ADE80 !important;
+  border-color: #4ADE80 !important;
+}
+
+[data-theme="dark"] .exam-sticky-bar,
+[data-theme="dark"] .exam-navigator-panel,
+[data-theme="dark"] .mock-results-container,
+[data-theme="dark"] .results-header-box,
+[data-theme="dark"] .review-item {
+  border-color: var(--color-border);
+  box-shadow: 4px 4px 0 #000000;
 }

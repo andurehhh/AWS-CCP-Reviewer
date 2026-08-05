@@ -55,7 +55,55 @@
 .navbar-right {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: 0.65rem;
+}
+
+/* ---- Theme Toggle Button ---- */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  padding: 0;
+  border: 2px solid var(--color-ink);
+  background-color: var(--color-cloud-white);
+  color: var(--color-ink);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--color-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.theme-toggle-btn:hover,
+.theme-toggle-btn:focus-visible {
+  background-color: var(--color-mustard);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.theme-toggle-btn:active {
+  transform: translate(0, 0);
+  box-shadow: 1px 1px 0 var(--color-ink);
+}
+
+.sun-icon {
+  display: none;
+}
+
+.moon-icon {
+  display: block;
+}
+
+[data-theme="dark"] .sun-icon {
+  display: block;
+}
+
+[data-theme="dark"] .moon-icon {
+  display: none;
 }
 
 /* ---- Desktop tabs ---- */
@@ -253,7 +301,7 @@
     box-shadow: none;
     border: none;
     border-radius: 0;
-    background-color: #EFE9D9;
+    background-color: var(--color-paper);
     padding-left: var(--space-md);
   }
 
@@ -269,4 +317,51 @@
     border-bottom: 1px solid var(--color-grid-line);
     font-size: 0.9rem;
   }
+}
+
+/* ---- Dark Theme Navbar Overrides ---- */
+[data-theme="dark"] .navbar {
+  border-bottom: var(--border-width) solid var(--color-border) !important;
+}
+
+[data-theme="dark"] .navbar-brand .brand-badge {
+  border: var(--border-width) solid var(--color-border) !important;
+}
+
+[data-theme="dark"] .navbar-links a {
+  border: 2px solid var(--color-border) !important;
+}
+
+[data-theme="dark"] .dropdown-menu {
+  border: var(--border-width) solid var(--color-border) !important;
+}
+
+[data-theme="dark"] .theme-toggle-btn {
+  border: 2px solid var(--color-border) !important;
+  box-shadow: 2px 2px 0 #000000;
+}
+
+[data-theme="dark"] .navbar-toggle {
+  border: var(--border-width) solid var(--color-border) !important;
+}
+
+[data-theme="dark"] .navbar-toggle span {
+  background-color: var(--color-ink);
+}
+
+[data-theme="dark"] .navbar-links a:hover,
+[data-theme="dark"] .navbar-links a:focus-visible {
+  background-color: var(--color-mustard) !important;
+  color: #0F1117 !important;
+  border-color: var(--color-mustard) !important;
+}
+
+[data-theme="dark"] .navbar-links a.is-active {
+  background-color: var(--color-mustard) !important;
+  color: #0F1117 !important;
+  border-color: var(--color-mustard) !important;
+}
+
+[data-theme="dark"] .dropdown-menu a.dropdown-item {
+  border-bottom: 1px solid var(--color-grid-line);
 }

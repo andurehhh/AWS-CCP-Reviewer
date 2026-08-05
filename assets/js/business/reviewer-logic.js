@@ -155,7 +155,7 @@ export function parseMarkdownToHTML(markdownText) {
         <div class="diagram-title">&#128737; Shared Responsibility Model</div>
         <div class="diagram-stack">
           <div class="diagram-panel diagram-panel--customer">
-            <div class="panel-header">&#12449; CUSTOMER RESPONSIBILITY &mdash; Security IN the Cloud</div>
+            <div class="panel-header">&#128221; CUSTOMER RESPONSIBILITY &mdash; Security IN the Cloud</div>
             <ul>
               <li><strong>Customer Data:</strong> Encryption at rest & in transit</li>
               <li><strong>IAM Access & Identity:</strong> Users, Roles, MFA, Password Policies</li>
@@ -217,6 +217,44 @@ export function parseMarkdownToHTML(markdownText) {
           <div class="diagram-subnet diagram-subnet--private">
             <div class="subnet-header">&#128274; Private Subnet (No Direct Internet Access)</div>
             <p>Hosts Application Backend Servers & Databases (RDS). Outbound internet access only via NAT Gateway.</p>
+          </div>
+        </div>`;
+      code.parentNode.parentNode.replaceChild(diagram, code.parentNode);
+    }
+
+    // 5. AWS Organizations Diagram (Nested Boxes in Boxes)
+    else if (rawText.includes("AWS ORGANIZATIONS") || (rawText.includes("PAYING") && rawText.includes("PRODUCTION OU"))) {
+      const diagram = document.createElement("div");
+      diagram.className = "visual-diagram visual-diagram--orgs";
+      diagram.innerHTML = `
+        <div class="diagram-title">&#127970; AWS Organizations Multi-Account Architecture</div>
+        <div class="diagram-box diagram-box--orgs">
+          <div class="diagram-label">&#127760; AWS Organization (Root Container)</div>
+
+          <!-- Payer / Management Account Box -->
+          <div class="diagram-box diagram-box--payer">
+            <div class="subnet-header">&#128081; Paying / Management Account (Payer Account)</div>
+            <ul class="org-list">
+              <li><strong>Consolidated Billing:</strong> Single monthly invoice for all linked accounts</li>
+              <li><strong>Volume Pricing Tiers:</strong> Aggregates usage across accounts to reach volume discount tiers faster</li>
+            </ul>
+          </div>
+
+          <!-- Organizational Units (OUs) Nested Boxes -->
+          <div class="diagram-grid diagram-grid--2col" style="margin-top: 1rem;">
+            <div class="diagram-box diagram-box--ou diagram-box--ou-prod">
+              <div class="subnet-header">&#128230; Production OU</div>
+              <div class="account-pill">&#128187; Account A: Prod App Server</div>
+              <div class="account-pill">&#128452; Account B: Prod Database (RDS)</div>
+              <div class="scp-tag">&#128737; Governed by Production SCP</div>
+            </div>
+
+            <div class="diagram-box diagram-box--ou diagram-box--ou-dev">
+              <div class="subnet-header">&#9874; Development OU</div>
+              <div class="account-pill">&#128187; Account C: Dev Sandbox</div>
+              <div class="account-pill">&#129514; Account D: Staging / Test</div>
+              <div class="scp-tag">&#128737; Governed by Dev SCP</div>
+            </div>
           </div>
         </div>`;
       code.parentNode.parentNode.replaceChild(diagram, code.parentNode);

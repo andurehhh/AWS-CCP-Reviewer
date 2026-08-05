@@ -423,3 +423,37 @@
     align-items: flex-start;
   }
 }
+
+/* ---- Dark Theme Landing Page Overrides ---- */
+[data-theme="dark"] .domain-card,
+[data-theme="dark"] .about-card,
+[data-theme="dark"] .hero-box {
+  border-color: var(--color-border);
+  box-shadow: 4px 4px 0 #000000;
+}
+
+[data-theme="dark"] .card-desc {
+  color: #CBD2E6; /* Bright, crystal-clear body description text */
+}
+
+[data-theme="dark"] .card-link {
+  color: var(--color-mustard);
+}
+
+[data-theme="dark"] .social-icon-btn {
+  background-color: #1F2334;
+  color: #F0EDE6;
+  border-color: var(--color-border);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+[data-theme="dark"] .social-icon-btn:hover {
+  background-color: var(--color-mustard);
+  color: #0F1117;
+  border-color: var(--color-mustard);
+}
+
+[data-theme="dark"] .site-footer {
+  border-top-color: var(--color-border);
+  color: #CBD2E6;
+}

@@ -60,3 +60,47 @@
   --shadow-hard: 6px 6px 0 var(--color-ink);
   --shadow-hard-sm: 4px 4px 0 var(--color-ink);
 }
+
+/* ---- Dark Theme Token Overrides ---- */
+[data-theme="dark"] {
+  --color-paper:        #0F1117; /* sleek dark graph-paper background */
+  --color-grid-line:    #1A1D2A; /* faint dark grid lines */
+  --color-ink:          #F0EDE6; /* crisp off-white text */
+  --color-cloud-white:  #181B26; /* dark cards */
+  --color-slate-soft:   #CBD2E6; /* bright, high-contrast secondary body text */
+  --color-border:       #33394E; /* muted slate gray borders for cards & containers */
+
+  /* ---- Accent palette (vibrant contrast for dark mode) ---- */
+  --color-mustard:      #F4B447;
+  --color-navy:         #4B5EC4;
+  --color-cobalt:       #4D6DFF;
+  --color-sky:          #38BDF8;
+  --color-red:          #FF5252;
+
+  --shadow-hard: 6px 6px 0 #000000;
+  --shadow-hard-sm: 4px 4px 0 #000000;
+}
+
+/* Mute all basic element borders in dark mode to non-distracting slate gray */
+[data-theme="dark"] body,
+[data-theme="dark"] div,
+[data-theme="dark"] section,
+[data-theme="dark"] main,
+[data-theme="dark"] header,
+[data-theme="dark"] footer,
+[data-theme="dark"] nav,
+[data-theme="dark"] article,
+[data-theme="dark"] aside,
+[data-theme="dark"] button,
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea,
+[data-theme="dark"] table,
+[data-theme="dark"] th,
+[data-theme="dark"] td,
+[data-theme="dark"] tr,
+[data-theme="dark"] li,
+[data-theme="dark"] a,
+[data-theme="dark"] span {
+  border-color: var(--color-border);
+}

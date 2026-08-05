@@ -435,3 +435,148 @@
     margin-bottom: var(--space-md);
   }
 }
+
+/* ---- Dark Theme Reviewer Overrides ---- */
+[data-theme="dark"] .key-takeaways {
+  background-color: #242014;
+}
+
+[data-theme="dark"] .exam-tip {
+  background-color: #2D1617;
+}
+
+[data-theme="dark"] .note-box {
+  background-color: #142030;
+}
+
+[data-theme="dark"] .diagram-box--region {
+  background-color: #162238;
+}
+
+[data-theme="dark"] .diagram-box--edge {
+  background-color: #242014;
+}
+
+[data-theme="dark"] .diagram-panel--customer {
+  background-color: #242014;
+}
+
+[data-theme="dark"] .diagram-panel--aws {
+  background-color: #162035;
+}
+
+[data-theme="dark"] .diagram-box--vpc {
+  background-color: #151824;
+}
+
+[data-theme="dark"] .diagram-subnet--public {
+  background-color: #132738;
+}
+
+[data-theme="dark"] .diagram-subnet--private {
+  background-color: #2D1617;
+}
+
+[data-theme="dark"] code {
+  background-color: #222636;
+  color: #F4B447;
+}
+
+/* AWS Organizations Diagram (Nested Boxes in Boxes) */
+.diagram-box--orgs {
+  background-color: var(--color-cloud-white);
+  border: var(--border-width) solid var(--color-ink);
+  box-shadow: var(--shadow-hard-sm);
+  padding: 1.25rem;
+  border-radius: var(--radius-card);
+}
+
+.diagram-box--payer {
+  background-color: #FFFDF0;
+  border: 2px solid var(--color-mustard);
+  border-left: 8px solid var(--color-mustard);
+  padding: 1rem;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+}
+
+.org-list {
+  margin: 0.5rem 0 0 0;
+  padding-left: 1.2rem;
+}
+
+.org-list li {
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.diagram-grid--2col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.diagram-box--ou {
+  border: 2px solid var(--color-ink);
+  padding: 1rem;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.diagram-box--ou-prod {
+  background-color: #F0F4FE;
+  border-left: 6px solid var(--color-cobalt);
+}
+
+.diagram-box--ou-dev {
+  background-color: #FFF5F5;
+  border-left: 6px solid var(--color-red);
+}
+
+.account-pill {
+  background-color: var(--color-cloud-white);
+  border: 1px solid var(--color-ink);
+  padding: 0.45rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.scp-tag {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-slate-soft);
+  margin-top: 0.25rem;
+}
+
+/* Dark Mode Overrides for AWS Organizations Diagram */
+[data-theme="dark"] .diagram-box--orgs {
+  background-color: #151824;
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .diagram-box--payer {
+  background-color: #242014;
+  border-color: var(--color-mustard);
+}
+
+[data-theme="dark"] .diagram-box--ou-prod {
+  background-color: #142032;
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .diagram-box--ou-dev {
+  background-color: #2D1617;
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .account-pill {
+  background-color: #1E2232;
+  color: #F0EDE6;
+  border-color: var(--color-border);
+}

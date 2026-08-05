@@ -466,3 +466,40 @@
     font-size: 1.6rem;
   }
 }
+
+/* ---- Dark Theme Flashcard Overrides ---- */
+[data-theme="dark"] .flashcard-controls,
+[data-theme="dark"] .filter-select,
+[data-theme="dark"] .card-face,
+[data-theme="dark"] .deck-counter,
+[data-theme="dark"] .card-takeaway {
+  border-color: var(--color-border);
+  box-shadow: 4px 4px 0 #000000;
+}
+
+[data-theme="dark"] .nav-btn {
+  background-color: #1A1D2B;
+  color: #F0EDE6;
+  border-color: var(--color-border);
+  box-shadow: 3px 3px 0 #000000;
+}
+
+[data-theme="dark"] .nav-btn:hover:not(:disabled) {
+  background-color: var(--color-mustard);
+  color: #0F1117;
+  border-color: var(--color-mustard);
+}
+
+[data-theme="dark"] .nav-btn:disabled {
+  background-color: #141622;
+  color: #6C738B;
+  border-color: #2A2F42;
+  opacity: 1;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .key-pill {
+  background-color: #262B3D;
+  color: #F0EDE6;
+  border-color: var(--color-border);
+}

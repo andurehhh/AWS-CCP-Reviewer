@@ -3,6 +3,8 @@
 // Reusable navigation logic for multi-page support (root and nested pages).
 // ==========================================================================
 
+import { initTheme } from "./theme.js";
+
 export function getAdjustedNavLinks(navLinks, isSubpage = false) {
   const prefix = isSubpage ? "../" : "";
   return navLinks.map((link) => {
@@ -31,6 +33,7 @@ export function getAdjustedNavLinks(navLinks, isSubpage = false) {
 }
 
 export function initNavToggle() {
+  initTheme();
   const toggle = document.getElementById("navbar-toggle");
   const links = document.getElementById("navbar-links");
   if (!toggle || !links) return;

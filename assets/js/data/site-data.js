@@ -67,14 +67,13 @@ export const navLinks = [
     ],
   },
   { label: "Flashcards", href: "extras/flashcards.html" },
+  { label: "Mind Map", href: "extras/mind-map.html" },
   { label: "About", href: "#about" },
-
-  // { label: "Learning Plan", href: "learning-plan.html" },
 ];
 
 export const mockExam = {
   title: "Full Mock Exam",
-  description: "Simulates the real CLF-C02 exam: questions pulled and weighted the same way the actual test is scored.",
+  description: "Simulates the real CLF-C02 exam: questions pulled and weighted from our 1,350-question bank the same way the actual test is scored.",
   questionCount: 65,
   timeLimit: "90 min",
   scope: "All domains",
@@ -82,16 +81,39 @@ export const mockExam = {
 };
 
 export const flashCards = {
-  title: "Flash Cards",
-  description: "Refresh on cloud services and concepts with interactive flash cards!",
+  title: "Flash Cards (750+ Cards)",
+  description: "Refresh on every AWS service, architecture pillar, exam trigger phrase, and scenario with 758 interactive flashcards!",
   href: "extras/flashcards.html",
+};
+
+export const mindMap = {
+  title: "Interactive Mind Map",
+  description: "Explore a zoomable, collapsible visual knowledge tree of all 20 core AWS CCP topics linked directly to the domain reviewers.",
+  href: "extras/mind-map.html",
 };
 
 export const learningPlan = {
   title: "Learning Plan",
   description: "A comprehensive guide to help you prepare for the exam, including study tips, resources, and best practices.",
   href: "learning-plan.html",
-}
+};
+
+export const openSourceCredits = [
+  {
+    project: "CloudCertPrep (CLF-C02 Question Bank)",
+    author: "Nastaso",
+    repoUrl: "https://github.com/nastaso/cloudcertprep",
+    license: "MIT License",
+    contribution: "1,050 verified CLF-C02 practice questions and detailed distractor explanations.",
+  },
+  {
+    project: "AWS Certified Cloud Practitioner Notes",
+    author: "Nirav Kanani",
+    repoUrl: "https://github.com/kananinirav/AWS-Certified-Cloud-Practitioner-Notes",
+    license: "MIT License",
+    contribution: "Interactive Markmap mind-map structure outlining core AWS Cloud Practitioner topics.",
+  },
+];
 
 export const aboutUs = {
   name: "Andre Almazora",
@@ -101,5 +123,4 @@ export const aboutUs = {
   linkedin: "https://www.linkedin.com/in/jose-ryle-andre-almazora-034827276/",
   instagram: "https://www.instagram.com/andurehhh/",
   portfolio: "",
-
 };

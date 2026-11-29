@@ -1,6 +1,7 @@
 // ==========================================================================
 // QUIZ BUSINESS LOGIC LAYER
 // Pure functions for grading, score calculation, option shuffling, and summary statistics.
+// Supports both regulated 4-option single-answer questions and 5-option "Choose TWO" multi-answer questions.
 // ==========================================================================
 
 export function shuffleArray(array) {
@@ -12,11 +13,47 @@ export function shuffleArray(array) {
   return arr;
 }
 
-export function gradeQuestion(questionObj, selectedOptionIndex) {
-  const isCorrect = selectedOptionIndex === questionObj.answer;
+export function isMultiSelectQuestion(questionObj) {
+  return Boolean(questionObj.isMultiAnswer) || Array.isArray(questionObj.answer);
+}
+
+export function getRequiredSelectCount(questionObj) {
+  if (questionObj.selectCount && questionObj.selectCount > 1) {
+    return questionObj.selectCount;
+  }
+  if (Array.isArray(questionObj.answer)) {
+    return questionObj.answer.length;
+  }
+  return 1;
+}
+
+export function isQuestionComplete(questionObj, userAnswer) {
+  if (userAnswer === undefined || userAnswer === null) return false;
+  if (isMultiSelectQuestion(questionObj)) {
+    const req = getRequiredSelectCount(questionObj);
+    return Array.isArray(userAnswer) && userAnswer.length === req;
+  }
+  return typeof userAnswer === "number";
+}
+
+export function isAnswerCorrect(questionObj, userAnswer) {
+  if (!isQuestionComplete(questionObj, userAnswer)) return false;
+
+  if (isMultiSelectQuestion(questionObj)) {
+    const expected = [...questionObj.answer].sort((a, b) => a - b);
+    const actual = [...userAnswer].sort((a, b) => a - b);
+    if (expected.length !== actual.length) return false;
+    return expected.every((val, idx) => val === actual[idx]);
+  }
+
+  return userAnswer === questionObj.answer;
+}
+
+export function gradeQuestion(questionObj, selectedOption) {
+  const isCorrect = isAnswerCorrect(questionObj, selectedOption);
   return {
     questionId: questionObj.id,
-    selected: selectedOptionIndex,
+    selected: selectedOption,
     correct: questionObj.answer,
     isCorrect,
     explanation: questionObj.explanation,
@@ -39,9 +76,9 @@ export function calculateQuizResults(questions, userAnswers) {
     }
     topicStats[topic].total += 1;
 
-    if (answer === undefined || answer === null) {
+    if (!isQuestionComplete(q, answer)) {
       unattemptedCount += 1;
-    } else if (answer === q.answer) {
+    } else if (isAnswerCorrect(q, answer)) {
       correctCount += 1;
       topicStats[topic].correct += 1;
     } else {
@@ -50,7 +87,7 @@ export function calculateQuizResults(questions, userAnswers) {
   });
 
   const totalQuestions = questions.length;
-  const scorePercentage = Math.round((correctCount / totalQuestions) * 100);
+  const scorePercentage = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
   const isPass = scorePercentage >= 70; // Standard AWS 70% pass boundary
 
   return {

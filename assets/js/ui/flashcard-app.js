@@ -87,10 +87,13 @@ function renderCard() {
   const domainLabel = domainObj ? `Domain ${card.domain}: ${domainObj.name}` : `Domain ${card.domain}`;
   const showMode = document.querySelector("#mode-select")?.value || "term";
 
-  const termMarkup = `<div class="card-body-front"><div class="card-term">${card.term}</div></div>`;
+  const isScenarioTerm = (card.term || "").length > 75;
+  const termFontSize = isScenarioTerm ? " style=\"font-size: 1.35rem; line-height: 1.45;\"" : "";
+  const formattedDef = (card.definition || "").replace(/\n\n/g, "<br><br>");
+  const termMarkup = `<div class="card-body-front"><div class="card-term"${termFontSize}>${card.term}</div></div>`;
   const definitionMarkup = `
-    <div>
-      <p class="card-definition">${card.definition}</p>
+    <div style="overflow-y: auto; max-height: 280px; padding-right: 0.25rem;">
+      <p class="card-definition" style="font-size: 1.05rem;">${formattedDef}</p>
       ${
         card.keyTakeaway
           ? `<div class="card-takeaway">

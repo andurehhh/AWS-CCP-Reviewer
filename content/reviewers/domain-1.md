@@ -97,7 +97,7 @@ AWS operates a global infrastructure footprint designed to deliver low-latency p
 > [!EXAM-TIP]
 > Key infrastructure facts for the CLF-C02 exam:
 >
-> 1. An AWS Region ALWAYS consists of at least **2 Availability Zones**.
+> 1. Every standard AWS Region consists of a minimum of **3 Availability Zones**.
 > 2. Data in an AWS Region is NEVER replicated to another Region automatically unless you explicitly configure cross-region replication!
 
 ---

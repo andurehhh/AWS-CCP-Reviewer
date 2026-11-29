@@ -3,7 +3,7 @@
 // Weighted domain sampling, time formatting, and diagnostic score reports.
 // ==========================================================================
 
-import { shuffleArray } from "./quiz-logic.js";
+import { shuffleArray, isQuestionComplete, isAnswerCorrect } from "./quiz-logic.js";
 
 export function sampleDomainQuestions(bank, count, domainNumber) {
   if (!bank || !bank.length) return [];
@@ -52,7 +52,7 @@ export function calculateMockExamResults(questions, userAnswers) {
   };
 
   questions.forEach((q, index) => {
-    const selectedIdx = userAnswers[index];
+    const selected = userAnswers[index];
     const domainNum = q.domain || 1;
 
     if (!domainStats[domainNum]) {
@@ -61,9 +61,9 @@ export function calculateMockExamResults(questions, userAnswers) {
 
     domainStats[domainNum].total += 1;
 
-    if (selectedIdx === undefined || selectedIdx === null) {
+    if (!isQuestionComplete(q, selected)) {
       unattemptedCount += 1;
-    } else if (selectedIdx === q.answer) {
+    } else if (isAnswerCorrect(q, selected)) {
       correctCount += 1;
       domainStats[domainNum].correct += 1;
     } else {

@@ -1,15 +1,21 @@
 // ==========================================================================
 // QUIZ UI LAYER
 // Mounts practice quiz questions, handles user selections, instant grading, explanation toggling,
-// flagged questions, progress bar, and score results summary.
-// Enforces mandatory answer selection before advancing to the next question.
+// progress bar, and score results summary.
+// Supports both regulated 4-option single-choice and 5-option "Choose TWO" multi-choice questions.
 // ==========================================================================
 
 import { domains, navLinks } from "../data/site-data.js";
 import { renderNavLinks } from "../business/site-logic.js";
 import { getAdjustedNavLinks, initNavToggle } from "./shared-nav.js";
 import { fetchQuizQuestions } from "../data/quiz-data.js";
-import { calculateQuizResults, shuffleArray } from "../business/quiz-logic.js";
+import {
+  calculateQuizResults,
+  shuffleArray,
+  isMultiSelectQuestion,
+  getRequiredSelectCount,
+  isQuestionComplete,
+} from "../business/quiz-logic.js";
 
 let allRawQuestions = [];
 let questions = [];
@@ -18,6 +24,7 @@ let userAnswers = {};
 let currentDomain = null;
 
 const QUESTIONS_PER_QUIZ = 30;
+const PREFIXES = ["A", "B", "C", "D", "E", "F"];
 
 function mount(selector, html) {
   const el = document.querySelector(selector);
@@ -36,31 +43,46 @@ function updateProgressBar() {
 function renderQuestion() {
   if (!questions.length) return;
   const q = questions[currentIndex];
-  const selectedIdx = userAnswers[currentIndex];
-  const hasAnswered = selectedIdx !== undefined;
+  const isMulti = isMultiSelectQuestion(q);
+  const reqCount = getRequiredSelectCount(q);
+  const userAns = userAnswers[currentIndex];
+  const hasAnswered = isQuestionComplete(q, userAns);
 
   updateProgressBar();
 
   // Question header & text
-  mount("#question-badge", `Question ${currentIndex + 1} of ${questions.length} &middot; ${q.topic || "Domain Practice"}`);
+  const multiBadge = isMulti
+    ? ` &middot; <span style="color: var(--color-cobalt); font-weight: 700;">Select ${reqCount} options</span>`
+    : "";
+  mount(
+    "#question-badge",
+    `Question ${currentIndex + 1} of ${questions.length} &middot; ${q.topic || "Domain Practice"}${multiBadge}`
+  );
   mount("#question-text", q.question);
 
-  // Render options A, B, C, D
-  const prefixes = ["A", "B", "C", "D"];
+  // Render options (4 options for single-choice; 5 options when Choose TWO is applicable)
+  const correctIndices = isMulti ? q.answer : [q.answer];
+  const selectedIndices = isMulti ? (Array.isArray(userAns) ? userAns : []) : (typeof userAns === "number" ? [userAns] : []);
+
   const optionsHtml = q.options
     .map((optionText, idx) => {
       let optionClass = "quiz-option-btn";
+      const isSelected = selectedIndices.includes(idx);
+      const isCorrectOpt = correctIndices.includes(idx);
+
       if (hasAnswered) {
-        if (idx === q.answer) {
+        if (isCorrectOpt) {
           optionClass += " is-correct";
-        } else if (idx === selectedIdx) {
+        } else if (isSelected) {
           optionClass += " is-wrong";
         }
+      } else if (isSelected) {
+        optionClass += " is-selected";
       }
 
       return `
       <button class="${optionClass}" data-index="${idx}">
-        <span class="option-prefix">${prefixes[idx]}</span>
+        <span class="option-prefix">${PREFIXES[idx] || idx + 1}</span>
         <span>${optionText}</span>
       </button>`;
     })
@@ -73,19 +95,34 @@ function renderQuestion() {
   optionBtns.forEach((btn) => {
     btn.addEventListener("click", (e) => {
       const idx = parseInt(e.currentTarget.getAttribute("data-index"), 10);
-      userAnswers[currentIndex] = idx;
+
+      if (!isMulti) {
+        userAnswers[currentIndex] = idx;
+      } else {
+        let currentSelection = Array.isArray(userAnswers[currentIndex]) ? [...userAnswers[currentIndex]] : [];
+        if (currentSelection.includes(idx)) {
+          currentSelection = currentSelection.filter((i) => i !== idx);
+        } else if (currentSelection.length < reqCount) {
+          currentSelection.push(idx);
+        } else {
+          // Replace oldest selection if user clicks a different option after grading
+          currentSelection = [currentSelection[currentSelection.length - 1], idx];
+        }
+        userAnswers[currentIndex] = currentSelection;
+      }
       renderQuestion();
     });
   });
 
-  // Explanation panel
+  // Explanation panel (shows once full required answer count is selected)
   const explanationEl = document.querySelector("#explanation-panel");
   if (explanationEl) {
     if (hasAnswered) {
       explanationEl.classList.add("is-visible");
+      const formattedExp = (q.explanation || "").replace(/\n/g, "<br><br>");
       explanationEl.innerHTML = `
         <div class="explanation-title">&#128161; Explanation</div>
-        <p>${q.explanation}</p>`;
+        <p>${formattedExp}</p>`;
     } else {
       explanationEl.classList.remove("is-visible");
       explanationEl.innerHTML = "";
@@ -105,12 +142,12 @@ function renderQuestion() {
       if (submitBtn) {
         submitBtn.style.display = "inline-flex";
         submitBtn.disabled = !hasAnswered;
-        submitBtn.title = hasAnswered ? "" : "Select an answer to submit your quiz";
+        submitBtn.title = hasAnswered ? "" : "Select required answer(s) to submit your quiz";
       }
     } else {
       nextBtn.style.display = "inline-flex";
       nextBtn.disabled = !hasAnswered;
-      nextBtn.title = hasAnswered ? "" : "Select an answer to unlock Next";
+      nextBtn.title = hasAnswered ? "" : "Select required answer(s) to unlock Next";
       if (submitBtn) submitBtn.style.display = "none";
     }
   }
@@ -120,7 +157,7 @@ function handleQuizSubmission(e) {
   if (e) e.preventDefault();
   if (!questions || !questions.length) return;
 
-  const answeredCount = Object.keys(userAnswers).length;
+  const answeredCount = questions.filter((q, idx) => isQuestionComplete(q, userAnswers[idx])).length;
   const total = questions.length;
   const unansweredCount = total - answeredCount;
 
@@ -218,7 +255,10 @@ async function initQuiz() {
   });
 
   document.querySelector("#next-btn")?.addEventListener("click", () => {
-    if (currentIndex < questions.length - 1 && userAnswers[currentIndex] !== undefined) {
+    if (
+      currentIndex < questions.length - 1 &&
+      isQuestionComplete(questions[currentIndex], userAnswers[currentIndex])
+    ) {
       currentIndex++;
       renderQuestion();
     }
@@ -229,6 +269,12 @@ async function initQuiz() {
   // Fetch JSON question bank & sample 30 questions
   try {
     allRawQuestions = await fetchQuizQuestions(domainId);
+    if (currentDomain) {
+      mount(
+        "#quiz-subtitle",
+        `30 Randomized Practice Questions sampled from ${allRawQuestions.length} verified Domain ${currentDomain.number} questions.`
+      );
+    }
     const shuffled = shuffleArray(allRawQuestions);
     questions = shuffled.slice(0, Math.min(QUESTIONS_PER_QUIZ, shuffled.length));
     renderQuestion();

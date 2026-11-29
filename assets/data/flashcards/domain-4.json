@@ -1,25 +1,1130 @@
 [
-  {"id":"fc-d4-01","domain":4,"category":"Pricing & Free Tier","term":"AWS Pricing Model","definition":"AWS pricing is based on three fundamental drivers: Compute (charged per second/hour), Storage (charged per GB/month), and Data Transfer Out (data moving out of AWS data centers).","keyTakeaway":"Inbound data transfer and data transfer between AWS services in the same Region are typically free."},
-  {"id":"fc-d4-02","domain":4,"category":"Pricing & Free Tier","term":"Free Tier: Always Free","definition":"AWS offers that do not expire and remain available to all AWS customers indefinitely, such as 1 million free Lambda requests/month and 25 GB of DynamoDB storage.","keyTakeaway":"No time limit—these offers never run out as long as you stay under the usage cap."},
-  {"id":"fc-d4-03","domain":4,"category":"Pricing & Free Tier","term":"Free Tier: 12 Months Free","definition":"Free Tier offers available for 12 months starting from the initial AWS account creation date, such as 750 hours/month of EC2 t2.micro/t3.micro instances.","keyTakeaway":"The clock starts on account creation date, not on first use of the specific service."},
-  {"id":"fc-d4-04","domain":4,"category":"Pricing & Free Tier","term":"Free Tier: Trials","definition":"Short-term trial periods starting from the day a specific service is first activated, such as a 30-day free trial of Amazon GuardDuty.","keyTakeaway":"Unlike the 12-months-free offer, the trial clock starts when you activate that specific service."},
-  {"id":"fc-d4-05","domain":4,"category":"Organizations & Billing","term":"AWS Organizations","definition":"A service that allows centralized account governance, consolidated billing, and policy enforcement across multiple AWS accounts.","keyTakeaway":"The umbrella service that ties together consolidated billing, OUs, and SCPs."},
-  {"id":"fc-d4-06","domain":4,"category":"Organizations & Billing","term":"Consolidated Billing","definition":"Combines usage across all member accounts in an AWS Organization into a single monthly bill delivered to the Management Account.","keyTakeaway":"Also aggregates usage to reach volume discount tiers faster across all linked accounts."},
-  {"id":"fc-d4-07","domain":4,"category":"Organizations & Billing","term":"Organizational Units (OUs)","definition":"Logical hierarchical groupings of AWS accounts used to structure governance by department, environment (Prod/Dev), or region.","keyTakeaway":"The folder-like structure used to apply policies to groups of accounts at once."},
-  {"id":"fc-d4-08","domain":4,"category":"Organizations & Billing","term":"Service Control Policies (SCPs)","definition":"Centralized JSON policies applied to the Root, OUs, or individual accounts that specify the maximum permissions available to IAM entities within those accounts.","keyTakeaway":"SCPs set permission boundaries—they never grant permissions directly, only restrict what IAM policies can allow."},
-  {"id":"fc-d4-09","domain":4,"category":"Organizations & Billing","term":"AWS Control Tower","definition":"An automated service that sets up a secure, multi-account AWS environment (a 'landing zone') governed by AWS Organizations and SCP guardrails.","keyTakeaway":"Automates the best-practice setup of a multi-account Organization from scratch."},
-  {"id":"fc-d4-10","domain":4,"category":"Cost Management","term":"AWS Pricing Calculator","definition":"A free web-based planning tool to model and estimate architecture costs before building or deploying workloads on AWS.","keyTakeaway":"Used pre-deployment, for estimating costs before anything is built."},
-  {"id":"fc-d4-11","domain":4,"category":"Cost Management","term":"AWS Cost Explorer","definition":"An interactive reporting tool that visualizes historical spend (up to 12 months back) and forecasts future costs (up to 12 months ahead), filterable by service, tag, account, or region.","keyTakeaway":"Used post-deployment, to analyze and forecast actual spending."},
-  {"id":"fc-d4-12","domain":4,"category":"Cost Management","term":"AWS Budgets","definition":"A tool for setting custom cost or usage thresholds and receiving automated alerts (via Email or SNS) when actual or forecasted cost/usage exceeds specified limits.","keyTakeaway":"Supports cost, usage, RI utilization, and Savings Plans budgets—set this up right after account creation."},
-  {"id":"fc-d4-13","domain":4,"category":"Cost Management","term":"AWS Cost & Usage Report (CUR)","definition":"The single most comprehensive, detailed AWS dataset containing granular line-item cost details, delivered to an S3 bucket in CSV or Parquet format.","keyTakeaway":"The most granular cost data source available, meant for data warehouse analysis."},
-  {"id":"fc-d4-14","domain":4,"category":"Cost Management","term":"AWS Resource Tags","definition":"Metadata key-value pairs assigned to AWS resources (e.g. Environment: Production, Owner: Finance) used for cost allocation tracking and reporting.","keyTakeaway":"The foundation that makes cost filtering and Cost Categories possible."},
-  {"id":"fc-d4-15","domain":4,"category":"Support Plans","term":"AWS Basic Support","definition":"The default support plan for all AWS customers, offering Customer Service and Community access only, with no SLA response times.","keyTakeaway":"Free, but no technical support access—just self-service resources."},
-  {"id":"fc-d4-16","domain":4,"category":"Support Plans","term":"AWS Business Support+","definition":"A paid support plan (min. $29/mo) for production workloads offering 24/7 phone, web chat, and email access, with under 1 hour response for a production system down.","keyTakeaway":"The entry-level paid plan appropriate for most production workloads."},
-  {"id":"fc-d4-17","domain":4,"category":"Support Plans","term":"AWS Enterprise Support","definition":"A paid support plan (min. $5,000/mo) for mission-critical workloads offering under 15-minute response for a business-critical system down, plus a designated Technical Account Manager (TAM).","keyTakeaway":"The plan associated with a dedicated TAM and Infrastructure Event Management."},
-  {"id":"fc-d4-18","domain":4,"category":"Support Plans","term":"AWS Unified Operations","definition":"The highest-tier support plan (min. $50,000/mo) for massive-scale operations, offering under 5-minute response via dedicated Incident Management Engineers (IMEs).","keyTakeaway":"All Enterprise Support features, plus dedicated Incident Management Engineers."},
-  {"id":"fc-d4-19","domain":4,"category":"Trusted Advisor","term":"AWS Trusted Advisor","definition":"An online tool that acts as a customized cloud expert, evaluating your AWS environment in real time and providing actionable recommendations across 5 core pillars.","keyTakeaway":"The 5 pillars: Cost Optimization, Performance, Security, Fault Tolerance, and Service Limits."},
-  {"id":"fc-d4-20","domain":4,"category":"Trusted Advisor","term":"Trusted Advisor: Cost Optimization Pillar","definition":"Identifies unused, idle, or underutilized resources, such as unattached EBS volumes, idle RDS DB instances, and unassociated Elastic IPs.","keyTakeaway":"Flags resources you're paying for but not actually using."},
-  {"id":"fc-d4-21","domain":4,"category":"Trusted Advisor","term":"Trusted Advisor: Security Pillar","definition":"Evaluates security settings such as open S3 bucket permissions, unrestricted Security Group ports (e.g. SSH 22 open to 0.0.0.0/0), and missing root MFA.","keyTakeaway":"Directly checks for the exact misconfigurations the exam loves to test."},
-  {"id":"fc-d4-22","domain":4,"category":"Trusted Advisor","term":"Trusted Advisor: Fault Tolerance Pillar","definition":"Inspects missing backups, unconfigured RDS Multi-AZ failover, and Auto Scaling configurations.","keyTakeaway":"Focused on resilience gaps that could cause downtime."},
-  {"id":"fc-d4-23","domain":4,"category":"Trusted Advisor","term":"Trusted Advisor: Service Limits Pillar","definition":"Tracks resource usage against AWS regional quota limits to prevent accidental service disruption.","keyTakeaway":"Warns you before you hit an account/region quota ceiling unexpectedly."}
+  {
+    "id": "fc-d4-01",
+    "domain": 4,
+    "category": "Pricing & Free Tier",
+    "term": "AWS Pricing Model",
+    "definition": "AWS pricing is based on three fundamental drivers: Compute (charged per second/hour), Storage (charged per GB/month), and Data Transfer Out (data moving out of AWS data centers).",
+    "keyTakeaway": "Inbound data transfer and data transfer between AWS services in the same Region are typically free."
+  },
+  {
+    "id": "fc-d4-02",
+    "domain": 4,
+    "category": "Pricing & Free Tier",
+    "term": "Free Tier: Always Free",
+    "definition": "AWS offers that do not expire and remain available to all AWS customers indefinitely, such as 1 million free Lambda requests/month and 25 GB of DynamoDB storage.",
+    "keyTakeaway": "No time limit—these offers never run out as long as you stay under the usage cap."
+  },
+  {
+    "id": "fc-d4-03",
+    "domain": 4,
+    "category": "Pricing & Free Tier",
+    "term": "Free Tier: 12 Months Free",
+    "definition": "Free Tier offers available for 12 months starting from the initial AWS account creation date, such as 750 hours/month of EC2 t2.micro/t3.micro instances.",
+    "keyTakeaway": "The clock starts on account creation date, not on first use of the specific service."
+  },
+  {
+    "id": "fc-d4-04",
+    "domain": 4,
+    "category": "Pricing & Free Tier",
+    "term": "Free Tier: Trials",
+    "definition": "Short-term trial periods starting from the day a specific service is first activated, such as a 30-day free trial of Amazon GuardDuty.",
+    "keyTakeaway": "Unlike the 12-months-free offer, the trial clock starts when you activate that specific service."
+  },
+  {
+    "id": "fc-d4-05",
+    "domain": 4,
+    "category": "Organizations & Billing",
+    "term": "AWS Organizations",
+    "definition": "A service that allows centralized account governance, consolidated billing, and policy enforcement across multiple AWS accounts.",
+    "keyTakeaway": "The umbrella service that ties together consolidated billing, OUs, and SCPs."
+  },
+  {
+    "id": "fc-d4-06",
+    "domain": 4,
+    "category": "Organizations & Billing",
+    "term": "Consolidated Billing",
+    "definition": "Combines usage across all member accounts in an AWS Organization into a single monthly bill delivered to the Management Account.",
+    "keyTakeaway": "Also aggregates usage to reach volume discount tiers faster across all linked accounts."
+  },
+  {
+    "id": "fc-d4-07",
+    "domain": 4,
+    "category": "Organizations & Billing",
+    "term": "Organizational Units (OUs)",
+    "definition": "Logical hierarchical groupings of AWS accounts used to structure governance by department, environment (Prod/Dev), or region.",
+    "keyTakeaway": "The folder-like structure used to apply policies to groups of accounts at once."
+  },
+  {
+    "id": "fc-d4-08",
+    "domain": 4,
+    "category": "Organizations & Billing",
+    "term": "Service Control Policies (SCPs)",
+    "definition": "Centralized JSON policies applied to the Root, OUs, or individual accounts that specify the maximum permissions available to IAM entities within those accounts.",
+    "keyTakeaway": "SCPs set permission boundaries—they never grant permissions directly, only restrict what IAM policies can allow."
+  },
+  {
+    "id": "fc-d4-09",
+    "domain": 4,
+    "category": "Organizations & Billing",
+    "term": "AWS Control Tower",
+    "definition": "An automated service that sets up a secure, multi-account AWS environment (a 'landing zone') governed by AWS Organizations and SCP guardrails.",
+    "keyTakeaway": "Automates the best-practice setup of a multi-account Organization from scratch."
+  },
+  {
+    "id": "fc-d4-10",
+    "domain": 4,
+    "category": "Cost Management",
+    "term": "AWS Pricing Calculator",
+    "definition": "A free web-based planning tool to model and estimate architecture costs before building or deploying workloads on AWS.",
+    "keyTakeaway": "Used pre-deployment, for estimating costs before anything is built."
+  },
+  {
+    "id": "fc-d4-11",
+    "domain": 4,
+    "category": "Cost Management",
+    "term": "AWS Cost Explorer",
+    "definition": "An interactive reporting tool that visualizes historical spend (up to 12 months back) and forecasts future costs (up to 12 months ahead), filterable by service, tag, account, or region.",
+    "keyTakeaway": "Used post-deployment, to analyze and forecast actual spending."
+  },
+  {
+    "id": "fc-d4-12",
+    "domain": 4,
+    "category": "Cost Management",
+    "term": "AWS Budgets",
+    "definition": "A tool for setting custom cost or usage thresholds and receiving automated alerts (via Email or SNS) when actual or forecasted cost/usage exceeds specified limits.",
+    "keyTakeaway": "Supports cost, usage, RI utilization, and Savings Plans budgets—set this up right after account creation."
+  },
+  {
+    "id": "fc-d4-13",
+    "domain": 4,
+    "category": "Cost Management",
+    "term": "AWS Cost & Usage Report (CUR)",
+    "definition": "The single most comprehensive, detailed AWS dataset containing granular line-item cost details, delivered to an S3 bucket in CSV or Parquet format.",
+    "keyTakeaway": "The most granular cost data source available, meant for data warehouse analysis."
+  },
+  {
+    "id": "fc-d4-14",
+    "domain": 4,
+    "category": "Cost Management",
+    "term": "AWS Resource Tags",
+    "definition": "Metadata key-value pairs assigned to AWS resources (e.g. Environment: Production, Owner: Finance) used for cost allocation tracking and reporting.",
+    "keyTakeaway": "The foundation that makes cost filtering and Cost Categories possible."
+  },
+  {
+    "id": "fc-d4-15",
+    "domain": 4,
+    "category": "Support Plans",
+    "term": "AWS Basic Support",
+    "definition": "The default support plan for all AWS customers, offering Customer Service and Community access only, with no SLA response times.",
+    "keyTakeaway": "Free, but no technical support access—just self-service resources."
+  },
+  {
+    "id": "fc-d4-16",
+    "domain": 4,
+    "category": "Support Plans",
+    "term": "AWS Business Support+",
+    "definition": "A paid support plan (min. $29/mo) for production workloads offering 24/7 phone, web chat, and email access, with under 1 hour response for a production system down.",
+    "keyTakeaway": "The entry-level paid plan appropriate for most production workloads."
+  },
+  {
+    "id": "fc-d4-17",
+    "domain": 4,
+    "category": "Support Plans",
+    "term": "AWS Enterprise Support",
+    "definition": "A paid support plan (min. $5,000/mo) for mission-critical workloads offering under 15-minute response for a business-critical system down, plus a designated Technical Account Manager (TAM).",
+    "keyTakeaway": "The plan associated with a dedicated TAM and Infrastructure Event Management."
+  },
+  {
+    "id": "fc-d4-18",
+    "domain": 4,
+    "category": "Support Plans",
+    "term": "AWS Unified Operations",
+    "definition": "The highest-tier support plan (min. $50,000/mo) for massive-scale operations, offering under 5-minute response via dedicated Incident Management Engineers (IMEs).",
+    "keyTakeaway": "All Enterprise Support features, plus dedicated Incident Management Engineers."
+  },
+  {
+    "id": "fc-d4-19",
+    "domain": 4,
+    "category": "Trusted Advisor",
+    "term": "AWS Trusted Advisor",
+    "definition": "An online tool that acts as a customized cloud expert, evaluating your AWS environment in real time and providing actionable recommendations across 5 core pillars.",
+    "keyTakeaway": "The 5 pillars: Cost Optimization, Performance, Security, Fault Tolerance, and Service Limits."
+  },
+  {
+    "id": "fc-d4-20",
+    "domain": 4,
+    "category": "Trusted Advisor",
+    "term": "Trusted Advisor: Cost Optimization Pillar",
+    "definition": "Identifies unused, idle, or underutilized resources, such as unattached EBS volumes, idle RDS DB instances, and unassociated Elastic IPs.",
+    "keyTakeaway": "Flags resources you're paying for but not actually using."
+  },
+  {
+    "id": "fc-d4-21",
+    "domain": 4,
+    "category": "Trusted Advisor",
+    "term": "Trusted Advisor: Security Pillar",
+    "definition": "Evaluates security settings such as open S3 bucket permissions, unrestricted Security Group ports (e.g. SSH 22 open to 0.0.0.0/0), and missing root MFA.",
+    "keyTakeaway": "Directly checks for the exact misconfigurations the exam loves to test."
+  },
+  {
+    "id": "fc-d4-22",
+    "domain": 4,
+    "category": "Trusted Advisor",
+    "term": "Trusted Advisor: Fault Tolerance Pillar",
+    "definition": "Inspects missing backups, unconfigured RDS Multi-AZ failover, and Auto Scaling configurations.",
+    "keyTakeaway": "Focused on resilience gaps that could cause downtime."
+  },
+  {
+    "id": "fc-d4-23",
+    "domain": 4,
+    "category": "Trusted Advisor",
+    "term": "Trusted Advisor: Service Limits Pillar",
+    "definition": "Tracks resource usage against AWS regional quota limits to prevent accidental service disruption.",
+    "keyTakeaway": "Warns you before you hit an account/region quota ceiling unexpectedly."
+  },
+  {
+    "id": "fc-d4-exp-001",
+    "domain": 4,
+    "category": "Pricing & Free Tier",
+    "term": "Reserved Instances: Standard RI vs. Convertible RI",
+    "definition": "Standard RIs offer the highest discount (up to 72%) and allow changing AZ or instance size within the same family. Convertible RIs offer a slightly lower discount (up to 66%) but let you exchange the RI for a different instance family, OS, or tenancy.",
+    "keyTakeaway": "Need flexibility to change instance families during a 1- or 3-year term? Choose Convertible RIs or Compute Savings Plans."
+  },
+  {
+    "id": "fc-d4-exp-002",
+    "domain": 4,
+    "category": "Pricing & Free Tier",
+    "term": "Reserved Instances Payment Options (All Upfront, Partial Upfront, No Upfront)",
+    "definition": "When purchasing a 1-year or 3-year Reserved Instance or Savings Plan, you can pay All Upfront (largest discount), Partial Upfront (middle discount), or No Upfront (smallest discount, billed monthly).",
+    "keyTakeaway": "A 3-year All Upfront Standard Reserved Instance yields the maximum possible RI discount."
+  },
+  {
+    "id": "fc-d4-exp-003",
+    "domain": 4,
+    "category": "Pricing & Free Tier",
+    "term": "Compute Savings Plans vs. EC2 Instance Savings Plans",
+    "definition": "Compute Savings Plans (up to 66% off) apply automatically across any EC2 instance family, Region, OS, tenancy, plus AWS Fargate and AWS Lambda. EC2 Instance Savings Plans (up to 72% off) are locked to a specific instance family in a chosen Region.",
+    "keyTakeaway": "Compute Savings Plans are the only commitment discount that covers EC2, Fargate, AND Lambda together."
+  },
+  {
+    "id": "fc-d4-exp-004",
+    "domain": 4,
+    "category": "Organizations & Billing",
+    "term": "AWS Billing Conductor",
+    "definition": "A customizable billing service that lets large enterprises or Managed Service Providers (MSPs) create 'pro forma' billing views, custom pricing rates, and shared cost distributions across groups of accounts.",
+    "keyTakeaway": "Exam trigger: 'Customize billing rates, chargebacks, or pro-forma invoices for internal business units or clients' -> AWS Billing Conductor."
+  },
+  {
+    "id": "fc-d4-exp-005",
+    "domain": 4,
+    "category": "Organizations & Billing",
+    "term": "AWS Resource Access Manager (AWS RAM)",
+    "definition": "A service that enables you to securely share your AWS resources (such as VPC Subnets, Transit Gateways, Route 53 Resolver rules, and License Manager configurations) across AWS accounts within your AWS Organization at no extra charge.",
+    "keyTakeaway": "Eliminates the need to provision duplicate resources (like Transit Gateways or Subnets) in every member account."
+  },
+  {
+    "id": "fc-d4-exp-006",
+    "domain": 4,
+    "category": "Cost Management",
+    "term": "AWS Cost Anomaly Detection",
+    "definition": "A free Cost Management feature that uses machine learning to continuously monitor your cost and usage and detect unusual spending spikes (e.g., an accidentally left-on large cluster), sending root-cause alerts via Email or SNS.",
+    "keyTakeaway": "AWS Budgets = alerts on fixed/forecasted dollar thresholds you define. Cost Anomaly Detection = ML automatically detects abnormal spending spikes."
+  },
+  {
+    "id": "fc-d4-exp-007",
+    "domain": 4,
+    "category": "Cost Management",
+    "term": "AWS Cost Categories",
+    "definition": "A feature of AWS Cost Management that enables you to group cost and usage information into meaningful categories (such as teams, business units, or cost centers) using rules based on accounts, tags, services, or charge types.",
+    "keyTakeaway": "Maps raw accounts and Cost Allocation Tags into your organization's financial hierarchy."
+  },
+  {
+    "id": "fc-d4-exp-008",
+    "domain": 4,
+    "category": "Cost Management",
+    "term": "Cost Allocation Tags (AWS-Generated vs. User-Defined)",
+    "definition": "Tags that have been activated in the Billing and Cost Management console so they appear as columns in your Cost Explorer and Cost & Usage Reports. Includes AWS-generated tags (`aws:createdBy`) and user-defined tags (`CostCenter`).",
+    "keyTakeaway": "Exam trap: Simply tagging a resource is not enough for billing reports—you MUST activate the tag as a Cost Allocation Tag in the Billing Console!"
+  },
+  {
+    "id": "fc-d4-exp-009",
+    "domain": 4,
+    "category": "Support Plans",
+    "term": "AWS Developer Support Plan",
+    "definition": "The entry-level paid support tier (starting at $29/mo) designed for testing and development environments. Provides business-hours email access to Cloud Support Associates (<24h general guidance, <12h system impaired) for 1 primary contact.",
+    "keyTakeaway": "Does NOT include 24/7 phone/chat support, production-down SLAs, or full Trusted Advisor checks."
+  },
+  {
+    "id": "fc-d4-exp-010",
+    "domain": 4,
+    "category": "Support Plans",
+    "term": "AWS Business Support Plan",
+    "definition": "The minimum recommended support tier (starting at $100/mo) for production workloads. Provides 24/7 phone, email, and chat access to Cloud Support Engineers, <1 hour response for production system down, full Trusted Advisor checks, and AWS Support API access.",
+    "keyTakeaway": "Exam favorite: 'What is the lowest-cost support plan that unlocks ALL AWS Trusted Advisor checks and 24/7 phone/chat support?' -> Business Support."
+  },
+  {
+    "id": "fc-d4-exp-011",
+    "domain": 4,
+    "category": "Support Plans",
+    "term": "AWS Enterprise On-Ramp vs. AWS Enterprise Support",
+    "definition": "Enterprise On-Ramp ($5,500/mo) provides a pool of Technical Account Managers (TAMs) and <30-minute response for business-critical systems down. Enterprise Support ($15,000/mo) provides a dedicated TAM and <15-minute response for business-critical systems down.",
+    "keyTakeaway": "Pool of TAMs (<30 min critical SLA) = Enterprise On-Ramp. Dedicated TAM (<15 min critical SLA) = Enterprise Support."
+  },
+  {
+    "id": "fc-d4-exp-012",
+    "domain": 4,
+    "category": "Support Plans",
+    "term": "AWS Support Concierge Team & Infrastructure Event Management (IEM)",
+    "definition": "Included in Enterprise On-Ramp and Enterprise Support: The Support Concierge Team consists of billing and account experts who handle non-technical billing/account inquiries. IEM provides architectural planning and live support for major product launches or events.",
+    "keyTakeaway": "TAM = proactive technical/architectural guidance. Concierge = billing and account inquiries."
+  },
+  {
+    "id": "fc-d4-exp-013",
+    "domain": 4,
+    "category": "Support Plans",
+    "term": "AWS Marketplace & AWS Professional Services & AWS Partner Network (APN)",
+    "definition": "AWS Marketplace is a digital catalog of thousands of third-party software listings (AMIs, SaaS, containers) billed on your AWS invoice. AWS Professional Services (ProServe) and APN Consulting Partners help enterprises design and migrate workloads.",
+    "keyTakeaway": "Exam trigger: 'Quickly purchase and deploy third-party firewall or BI software with consolidated AWS billing' -> AWS Marketplace."
+  },
+  {
+    "id": "fc-d4-scen-001",
+    "domain": 4,
+    "category": "Organizations & Governance Scenarios",
+    "term": "Scenario: You have set up consolidated billing for several AWS accounts. One of the accounts has purchased a number of reserved instances for 3 years. Which of the following is true regarding this scenario?",
+    "definition": "Answer: All accounts can receive the hourly cost benefit of the Reserved Instances\n\nWhy: With consolidated billing, Reserved Instance discounts are automatically shared across all accounts in the organization, so any account can benefit from the hourly cost savings.",
+    "keyTakeaway": "Distractor Trap to Avoid: The Reserved Instance discounts applying only to the master account is incorrect because consolidated billing specifically shares RI benefits across all member accounts in the organization, not just the account that purchased them. The claim that reserved instances have better performance than On-Demand instances is false because both run on the same underlying AWS infrastructure, and the Reserved Instance pricing model is a billing commitment rather than a different hardware tier. Consolidated billing does provide real cost benefits beyond purely organizational purposes, combining usage for volume discounts and sharing Reserved Instance savings across accounts, so the claim that it is for informational purposes only is incorrect."
+  },
+  {
+    "id": "fc-d4-scen-002",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: A company has an AWS Enterprise Support plan. They want quick and efficient guidance with their billing and account inquiries. Which of the following should the company use?",
+    "definition": "Answer: AWS Support Concierge\n\nWhy: The AWS Support Concierge, available exclusively on the Enterprise Support plan, is a dedicated team for billing and account inquiries, providing fast and personalized assistance.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Health Dashboard provides real-time and personalized alerts about AWS service events that may affect your resources, and is a service health monitoring tool rather than a billing or account support contact. AWS Customer Service handles general account and billing enquiries for all customers but does not provide the dedicated, personalized support that the Concierge team offers to Enterprise plan holders. AWS Business Support provides 24/7 access to Cloud Support Engineers for technical issues and includes Infrastructure Event Management for an additional fee, but does not include a dedicated Concierge team for billing and account guidance."
+  },
+  {
+    "id": "fc-d4-scen-003",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which of the following helps a customer view the Amazon EC2 billing activity for the past month?",
+    "definition": "Answer: AWS Cost & Usage Reports\n\nWhy: AWS Cost and Usage Reports provide the most detailed and comprehensive breakdown of actual AWS spending, including EC2 billing activity, by time period and resource.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Budgets lets you set custom cost and usage thresholds and receive alerts when those thresholds are exceeded, and is a cost governance and alerting tool rather than a service for reviewing historical billing activity. The AWS Pricing Calculator estimates future costs for AWS services before provisioning them, and does not provide reports on historical billing activity. AWS Systems Manager provides operational tools for managing and automating tasks across AWS infrastructure, and has no connection to billing reporting or cost analysis."
+  },
+  {
+    "id": "fc-d4-scen-004",
+    "domain": 4,
+    "category": "Organizations & Governance Scenarios",
+    "term": "Scenario: What do you gain from setting up consolidated billing for five different AWS accounts under another master account?",
+    "definition": "Answer: Each AWS account gets volume discounts\n\nWhy: Consolidated billing aggregates usage across all accounts, which can push the combined usage into higher volume tiers and unlock volume discounts that individual accounts would not reach on their own.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS services costs are not reduced to half the original price under consolidated billing. Volume discounts apply incrementally based on combined usage tiers and vary by service rather than applying a fixed 50% reduction. Consolidated billing provides genuine cost benefits beyond purely organizational purposes through volume discounts and Reserved Instance sharing, so the claim that it is purely organizational is incorrect. Each AWS account does not receive five times the free-tier services capacity under consolidated billing. The free tier applies per organization rather than per account, and consolidated billing does not multiply free-tier allowances."
+  },
+  {
+    "id": "fc-d4-scen-005",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: A startup company is operating on limited funds and is extremely concerned about cost overruns. Which of the below options can be used to notify the company when their monthly AWS bill exceeds $2000?",
+    "definition": "Answer: Set up a CloudWatch billing alarm that triggers an SNS notification when the threshold is exceeded + Configure AWS Budgets to alert the company when the threshold is exceeded\n\nWhy: A CloudWatch billing alarm triggers an SNS notification when costs exceed a set threshold, and AWS Budgets lets you set custom cost thresholds with automatic alerts. Both are native AWS tools for cost monitoring.",
+    "keyTakeaway": "Distractor Trap to Avoid: Amazon Simple Email Service is an email sending service for transactional and marketing communications, and while it can send emails it does not natively monitor AWS billing or trigger alerts based on cost thresholds. AWS CloudTrail records API calls and account activity for auditing purposes, and has no capability to monitor billing thresholds or delete resources in response to cost events. Amazon Connect is a cloud contact center service for managing customer communications via voice and chat, and has no connection to AWS billing monitoring or cost threshold alerting."
+  },
+  {
+    "id": "fc-d4-scen-006",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: You want to run a questionnaire application for only one day (without interruption), which Amazon EC2 purchase option should you use?",
+    "definition": "Answer: On-demand instances\n\nWhy: On-Demand instances let you run workloads for any duration without long-term commitments or interruptions, making them ideal for short, one-time tasks where continuous availability is required.",
+    "keyTakeaway": "Distractor Trap to Avoid: Reserved Instances require a minimum one-year commitment and are cost-effective for steady-state workloads running continuously over that period, making them a poor fit for a single-day task where the commitment term would far exceed the actual usage. Spot Instances use spare AWS capacity at a significant discount but can be interrupted by AWS at any time, making them unsuitable for a workload that must run for a full day without interruption. Dedicated Instances run on hardware dedicated to a single customer for compliance or licensing purposes, and while they provide isolation they are more expensive than standard On-Demand Instances and do not offer any advantage for a simple one-day task."
+  },
+  {
+    "id": "fc-d4-scen-007",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: You are working on a project that involves creating thumbnails of millions of images. Consistent uptime is not an issue, and continuous processing is not required. Which EC2 buying option would be the most cost-effective?",
+    "definition": "Answer: Spot Instances\n\nWhy: Spot Instances use spare AWS capacity at steep discounts and are perfect for fault-tolerant batch jobs like image processing, where interruptions are acceptable and uptime is not critical.",
+    "keyTakeaway": "Distractor Trap to Avoid: Reserved Instances provide a significant discount over On-Demand pricing for steady-state workloads through a one or three-year commitment, but are not cost-effective for batch workloads that run only periodically and can tolerate interruptions. On-Demand Instances charge the full hourly rate with no discount, making them significantly more expensive than Spot Instances for a batch image processing workload where the timing is flexible. Dedicated Instances run on hardware dedicated to a single customer and are designed for compliance and licensing isolation requirements, not for cost optimization of batch processing workloads."
+  },
+  {
+    "id": "fc-d4-scen-008",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: As part of the Enterprise support plan, who is the primary point of contact for ongoing support needs?",
+    "definition": "Answer: AWS Technical Account Manager (TAM)\n\nWhy: The AWS Technical Account Manager is included in the Enterprise Support plan as the primary dedicated contact who provides proactive guidance and coordinates AWS support across your account.",
+    "keyTakeaway": "Distractor Trap to Avoid: An AWS IAM user is an identity within an AWS account used to authenticate and authorise access to AWS services, and is not a support contact or a role within the AWS Support organization. An Infrastructure Event Management engineer provides architectural guidance and real-time support during specific planned events under the Enterprise Support plan, but is engaged for specific events rather than serving as the ongoing primary support contact. AWS Consulting Partners are professional services firms in the AWS Partner Network that help customers design and build on AWS, and are external organizations rather than AWS Support personnel assigned to an account."
+  },
+  {
+    "id": "fc-d4-scen-009",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: How can you view the distribution of AWS spending in one of your AWS accounts?",
+    "definition": "Answer: By using AWS Cost Explorer\n\nWhy: AWS Cost Explorer provides interactive charts and reports that visualise your AWS spending patterns over time, broken down by service, account, or tag.",
+    "keyTakeaway": "Distractor Trap to Avoid: The Amazon VPC console is a networking tool for managing virtual private clouds, subnets, gateways, and network configuration, and has no connection to billing information or spending distribution. Contacting the AWS Support team provides technical guidance and issue resolution, and is not a self-service mechanism for viewing the distribution of AWS spending across your account. Contacting the AWS Finance team is not a supported customer-facing channel for accessing billing and spending information, which is available directly through the AWS Management Console via Cost Explorer and billing dashboards."
+  },
+  {
+    "id": "fc-d4-scen-010",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: What does AWS provide to deploy popular technologies such as IBM MQ on AWS with the least amount of effort and time?",
+    "definition": "Answer: AWS Quick Start reference deployments\n\nWhy: AWS Quick Start reference deployments provide automated gold-standard templates that deploy popular IT solutions on AWS in minutes, giving administrators a fast path to production-ready environments built on AWS best practices.",
+    "keyTakeaway": "Distractor Trap to Avoid: Amazon Aurora is a fully managed relational database compatible with MySQL and PostgreSQL, and is a database service with no capability to deploy or provision third-party technologies or solutions. Amazon CloudWatch collects metrics, logs, and event data from AWS services and resources to provide operational monitoring and alerting, and is a monitoring service with no deployment or provisioning capability. AWS OpsWorks (deprecated) was a configuration management service that used Chef and Puppet to automate server configuration, and while it could automate some infrastructure tasks it is not a pre-built deployment resource for rapidly deploying popular third-party technologies with minimal effort. Note: AWS OpsWorks was deprecated in 2024."
+  },
+  {
+    "id": "fc-d4-scen-011",
+    "domain": 4,
+    "category": "Organizations & Governance Scenarios",
+    "term": "Scenario: An organization has decided to purchase an Amazon EC2 Reserved Instance (RI) for three years in order to reduce costs. It is possible that the application workloads could change during the reservation period. What is the EC2 Reserved Instance (RI) type that will allow the company to exchange the purchased reserved instance for another reserved instance with higher computing power if they need to?",
+    "definition": "Answer: Convertible Reserved Instance\n\nWhy: Convertible Reserved Instances allow you to exchange your reservation for another Convertible RI with different attributes such as instance type, operating system, or tenancy during the term, providing flexibility when workload requirements change.",
+    "keyTakeaway": "Distractor Trap to Avoid: Scheduled Reserved Instances were a former RI type that allowed you to reserve capacity for specific recurring time windows, and did not support attribute exchanges during the term. Note: Scheduled Reserved Instances have been deprecated by AWS. Standard Reserved Instances offer the highest discount but are fixed to a specific instance family and cannot be exchanged for a different configuration during the reservation period. On-Demand Instances are a separate EC2 purchasing model that charges for compute on an hourly or per-second basis with no commitment, and are not a Reserved Instance type at all."
+  },
+  {
+    "id": "fc-d4-scen-012",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: Which of the following Reserved Instance (RI) pricing models provides the highest average savings compared to On-Demand pricing?",
+    "definition": "Answer: Three-year, All Upfront, Standard RI pricing\n\nWhy: Three-year All Upfront Standard RIs combine the longest commitment term with full prepayment and the Standard type, which together yield the deepest discount compared to On-Demand pricing.",
+    "keyTakeaway": "Distractor Trap to Avoid: A one-year No Upfront Standard RI offers the lowest upfront cost but provides the smallest discount among the options listed, as the short term and absence of prepayment both reduce the overall savings. A one-year All Upfront Convertible RI benefits from full prepayment but is limited by the shorter term and the Convertible type, which offers less discount than Standard RIs in exchange for flexibility to exchange attributes. A three-year No Upfront Convertible RI benefits from the long commitment term but sacrifices discount depth through both the absence of prepayment and the Convertible type designation, making it less cost-effective than the All Upfront Standard equivalent."
+  },
+  {
+    "id": "fc-d4-scen-013",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which of the following BEST describe the AWS pricing model?",
+    "definition": "Answer: Pay-as-you-go + Variable cost\n\nWhy: AWS pricing is pay-as-you-go and variable cost. There are no fixed terms required, no colocation fees, and no mandatory upfront plans.",
+    "keyTakeaway": "Distractor Trap to Avoid: Fixed-term pricing requires a commitment to a set contract duration, which is the opposite of the AWS pay-as-you-go model where usage can scale up or down at any time without contractual obligations. Colocation refers to housing customer-owned servers in a third-party data center, which is an on-premises model rather than a cloud pricing principle. Planned pricing implies predetermined usage schedules and costs, which contradicts the AWS model where customers pay based on actual consumption without mandatory advance planning."
+  },
+  {
+    "id": "fc-d4-scen-014",
+    "domain": 4,
+    "category": "Organizations & Governance Scenarios",
+    "term": "Scenario: A customer is using multiple AWS accounts with separate billing. How can the customer take advantage of volume discounts with minimal impact to the AWS resources?",
+    "definition": "Answer: Use the consolidated billing feature from AWS Organizations\n\nWhy: AWS Organizations consolidated billing aggregates usage across all member accounts, qualifying the organization for volume pricing tiers without requiring resource consolidation or upfront RI commitments.",
+    "keyTakeaway": "Distractor Trap to Avoid: Creating one global account and moving all resources is a high-impact change that would eliminate account-level isolation, security boundaries, and governance, and it is unnecessary because consolidated billing earns the same volume discounts without migration. Reserved Instance pricing locks compute into a specific instance type and term, which lowers cost for predictable workloads but does not provide cross-account volume discounts. The Enterprise Support plan adds Technical Account Managers and premium support, but support tiers do not grant volume discounts on service usage."
+  },
+  {
+    "id": "fc-d4-scen-015",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: Which Amazon EC2 pricing model offers the MOST significant discount when compared to On-Demand instances?",
+    "definition": "Answer: All Upfront Reserved Instances for a 3-year term\n\nWhy: All Upfront Reserved Instances for a 3-year term provide the maximum possible EC2 discount because you combine the longest commitment term with full prepayment, which together yield the deepest savings compared to On-Demand pricing.",
+    "keyTakeaway": "Distractor Trap to Avoid: Partial Upfront Reserved Instances for a 1-year term offer a moderate discount, but the shorter term and partial prepayment both reduce the total savings compared to the 3-year All Upfront option. All Upfront Reserved Instances for a 1-year term offer a good discount through full prepayment but are limited by the shorter commitment term, which yields less total savings than a 3-year commitment. No Upfront Reserved Instances for a 3-year term benefit from the long commitment term but forgo the additional discount that comes with upfront payment, making them less cost-effective than All Upfront options."
+  },
+  {
+    "id": "fc-d4-scen-016",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: Which benefits are included with the AWS Business Support plan?",
+    "definition": "Answer: 24/7 assistance by way of live chat or a telephone call + An unlimited number of cases and contacts\n\nWhy: AWS Business Support includes 24/7 access to Cloud Support Engineers via phone, email, and chat, plus an unlimited number of support cases and contacts.",
+    "keyTakeaway": "Distractor Trap to Avoid: Support from a dedicated Technical Account Manager who provides proactive guidance and acts as a primary contact is exclusively available with the AWS Enterprise Support plan and is not included in Business Support. A 15-minute response time for production system interruption cases is an Enterprise Support feature. Business Support provides a one-hour response SLA for production system-down cases, not 15 minutes. Annual operational reviews with AWS Solutions Architects are an Enterprise Support benefit and are not included in the Business Support plan."
+  },
+  {
+    "id": "fc-d4-scen-017",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: A user must meet compliance and software licensing requirements that state a workload must be hosted on a physical server. Which Amazon EC2 instance pricing option will meet these requirements?",
+    "definition": "Answer: Dedicated Hosts\n\nWhy: EC2 Dedicated Hosts provide a physical server dedicated entirely to your use with full visibility into sockets, cores, and host ID, which is required for server-bound software licensing such as BYOL and for certain compliance frameworks that mandate physical isolation.",
+    "keyTakeaway": "Distractor Trap to Avoid: Dedicated Instances run on hardware dedicated to a single customer but do not provide visibility into the specific physical host, which is required for most per-socket or per-core licensing models and does not satisfy all compliance requirements for physical server isolation. Spot Instances use spare AWS capacity at a significant discount but can be interrupted by AWS at any time, making them unsuitable for workloads with compliance requirements that mandate consistent physical server hosting. Reserved Instances are a pricing commitment for EC2 capacity that can reduce costs over a 1 or 3-year term, but they run on shared infrastructure and do not provide physical server isolation or host-level visibility required for BYOL licensing."
+  },
+  {
+    "id": "fc-d4-scen-018",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: Which of the Reserved Instance (RI) pricing models can change the attributes of the RI as long as the exchange results in the creation of RIs of equal or greater value?",
+    "definition": "Answer: Convertible RIs\n\nWhy: Convertible RIs allow you to exchange them for other Convertible RIs of equal or greater value, letting you change instance family, OS, tenancy, or payment option over the term. Standard RIs cannot be exchanged.",
+    "keyTakeaway": "Distractor Trap to Avoid: Dedicated RIs are a tenancy attribute rather than a separate RI type, allowing the instance to run on hardware dedicated to a single customer, and this designation does not affect whether the RI can be exchanged. Scheduled RIs were a former RI type that allowed reservation of capacity for specific recurring time windows, and did not support attribute exchanges during the term. Note: Scheduled RIs have been deprecated by AWS. Standard RIs provide the highest discount among RI types but are locked to a specific instance family, size, operating system, and tenancy, and cannot be exchanged for a different configuration once purchased."
+  },
+  {
+    "id": "fc-d4-scen-019",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: When should a company consider using Amazon EC2 Spot Instances?",
+    "definition": "Answer: For non-production applications + For fault-tolerant flexible applications\n\nWhy: Spot Instances are best for non-production applications that can tolerate interruptions and for fault-tolerant, flexible workloads that can checkpoint and resume. Stateful, high-uptime, or sensitive database workloads should not use Spot.",
+    "keyTakeaway": "Distractor Trap to Avoid: Stateful workloads that maintain persistent connections or application state are not suitable for Spot Instances because an interruption would disrupt that state, requiring complex recovery mechanisms. Applications that cannot have interruptions require guaranteed availability that Spot Instances cannot provide, as AWS may reclaim Spot capacity at any time with a two-minute warning. Sensitive database applications require consistent availability, data integrity, and predictable performance, making them poorly suited to the interruption risk inherent in Spot Instance pricing."
+  },
+  {
+    "id": "fc-d4-scen-020",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: Which is the minimum AWS Support plan that includes Infrastructure Event Management without additional costs?",
+    "definition": "Answer: Enterprise\n\nWhy: Infrastructure Event Management is included at no extra cost only with the AWS Enterprise Support plan, providing architectural guidance and real-time support during planned events such as product launches and traffic spikes.",
+    "keyTakeaway": "Distractor Trap to Avoid: Business Support customers can access Infrastructure Event Management but must pay an additional fee for each event engagement, making it not included as a standard benefit at no extra cost. Developer Support provides business-hours email access to Cloud Support Engineers for general technical questions and does not include Infrastructure Event Management at any price point. Basic Support provides access to documentation, whitepapers, and the seven core Trusted Advisor checks, and does not include any form of event management support."
+  },
+  {
+    "id": "fc-d4-scen-021",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: A user wants guidance on possible savings when migrating from on-premises to AWS. Which tool is suitable for this scenario?",
+    "definition": "Answer: AWS Pricing Calculator\n\nWhy: The AWS Pricing Calculator allows users to model AWS service configurations and estimate costs, enabling comparison between on-premises infrastructure costs and projected AWS spending to understand potential savings from migration.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Budgets lets you set custom cost and usage thresholds and receive alerts when those thresholds are exceeded, and is a cost monitoring tool for active AWS workloads rather than a pre-migration savings estimation tool. AWS Cost Explorer provides interactive visualisations of existing AWS spending and usage patterns, and requires active AWS usage to generate data rather than providing pre-migration cost comparisons. The AWS Well-Architected Tool helps review workloads against the six pillars of the Well-Architected Framework to identify architectural risks and improvements, and is not a cost comparison or savings estimation tool."
+  },
+  {
+    "id": "fc-d4-scen-022",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: The use of what AWS feature or service allows companies to track and categorize spending on a detailed level?",
+    "definition": "Answer: Cost allocation tags\n\nWhy: Cost allocation tags are key-value labels attached to AWS resources that enable you to organize and track spending at a granular level by project, team, or environment in Cost Explorer and billing reports.",
+    "keyTakeaway": "Distractor Trap to Avoid: Consolidated billing combines usage from all member accounts in an AWS Organization to produce a single invoice and qualify for volume discounts, but does not itself provide the granular resource-level categorization that tags enable for detailed cost tracking. AWS Budgets lets you set custom cost and usage thresholds and receive alerts when exceeded, and is a cost governance and alerting tool rather than a mechanism for categorizing and tracking spending at a detailed resource level. AWS Marketplace is a digital catalog for discovering and purchasing third-party software solutions that run on AWS, and has no connection to cost categorization or spending analysis."
+  },
+  {
+    "id": "fc-d4-scen-023",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: Which of the following inspects AWS environments to find opportunities that can save money for users and also improve system performance?",
+    "definition": "Answer: AWS Trusted Advisor\n\nWhy: AWS Trusted Advisor scans your AWS environment and provides recommendations across cost optimization, performance, security, fault tolerance, and service limits, helping save money and improve architecture.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Cost Explorer is a tool for visualising and analyzing historical and forecasted AWS spending patterns, but it does not inspect environments for performance improvement opportunities or architectural recommendations. Consolidated billing is a feature of AWS Organizations that combines charges from multiple accounts into a single bill for simplified payment, and has no environment inspection or recommendation capability. Detailed billing provides granular line-item reports of AWS usage and charges for cost analysis purposes, and does not identify opportunities to save money or improve system performance."
+  },
+  {
+    "id": "fc-d4-scen-024",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: Which AWS support plan includes a dedicated Technical Account Manager?",
+    "definition": "Answer: Enterprise\n\nWhy: A dedicated Technical Account Manager who provides proactive guidance and acts as a primary contact is exclusively available with the AWS Enterprise Support plan.",
+    "keyTakeaway": "Distractor Trap to Avoid: Developer Support provides business-hours email access to Cloud Support Engineers for general technical questions, and does not include a dedicated Technical Account Manager or any dedicated account management resource. Business Support provides 24/7 access to Cloud Support Engineers via phone, email, and chat plus full Trusted Advisor checks, and while it offers substantial support resources it does not include a dedicated Technical Account Manager. Basic Support provides access to documentation, whitepapers, and the seven core Trusted Advisor checks, and includes no dedicated support personnel or account management."
+  },
+  {
+    "id": "fc-d4-scen-025",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: A customer would like to design and build a new workload on AWS Cloud but does not have the AWS-related software technical expertise in-house. Which of the following AWS programs can a customer take advantage of to achieve that outcome?",
+    "definition": "Answer: AWS Partner Network Consulting Partners\n\nWhy: AWS Partner Network Consulting Partners are professional services firms that help customers design, build, migrate, and manage AWS workloads. Technology Partners provide software and tools; the Marketplace is for purchasing software.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Partner Network Technology Partners develop software, tools, and services that complement AWS, and are product companies rather than professional services firms that help customers directly design and build workloads from scratch. AWS Marketplace is a digital catalog where customers can discover and purchase third-party software solutions, and is a procurement platform rather than a professional services resource for technical expertise and hands-on workload development. AWS Service Catalog allows organizations to create and manage approved catalogs of IT services for internal use and self-service provisioning, and is an internal governance tool rather than a professional services program."
+  },
+  {
+    "id": "fc-d4-scen-026",
+    "domain": 4,
+    "category": "Organizations & Governance Scenarios",
+    "term": "Scenario: Which service should a customer use to consolidate and centrally manage multiple AWS accounts?",
+    "definition": "Answer: AWS Organizations\n\nWhy: AWS Organizations allows you to create a hierarchy of AWS accounts, consolidate billing across accounts, and apply governance policies through Service Control Policies centrally from a management account.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS IAM manages users, roles, and permissions within a single account and cannot manage or consolidate multiple accounts. AWS Schema Conversion Tool is a database migration tool for converting database schemas between different engines, unrelated to account management. AWS Config tracks and records configuration changes to resources within an account, but does not provide multi-account consolidation or governance."
+  },
+  {
+    "id": "fc-d4-scen-027",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: How can a company reduce its Total Cost of Ownership (TCO) using AWS?",
+    "definition": "Answer: By minimizing large capital expenditures\n\nWhy: AWS shifts infrastructure spending from large upfront capital expenditures to smaller, ongoing operational expenses, directly reducing TCO by eliminating the need to over-provision for peak demand.",
+    "keyTakeaway": "Distractor Trap to Avoid: Having no responsibility for third-party license costs is not a general AWS benefit, as customers still manage and pay for their own software licenses when running applications on AWS, unless they use AWS-provided licenses through services such as Amazon RDS. AWS does not eliminate operational expenditures. Customers continue to pay ongoing usage-based costs for the AWS services they consume, which are operational expenses rather than capital expenses. AWS does not manage customer applications by default. Application-level management including code, configuration, and updates remains the customer's responsibility under the shared responsibility model."
+  },
+  {
+    "id": "fc-d4-scen-028",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which options does AWS make available for customers who want to learn about security in the cloud in an instructor-led setting?",
+    "definition": "Answer: AWS Online Tech Talks + AWS Classroom Training\n\nWhy: AWS Online Tech Talks are live and on-demand webinars that include interactive Q&A sessions, and AWS Classroom Training offers instructor-led courses delivered by certified trainers, both providing structured learning in an instructor-led or live setting.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Trusted Advisor is an automated tool that provides real-time recommendations across cost, security, performance, and fault tolerance, not a learning or training resource. AWS Blog is a self-service publishing channel for news and technical content that customers read independently, not an instructor-led format. AWS Forums is a community-driven discussion platform where customers help each other with questions, not a structured instructor-led learning environment."
+  },
+  {
+    "id": "fc-d4-scen-029",
+    "domain": 4,
+    "category": "Organizations & Governance Scenarios",
+    "term": "Scenario: Which of the following are advantages of AWS consolidated billing?",
+    "definition": "Answer: The ability to receive one bill for multiple accounts + Potential volume discounts, as usage in all accounts is combined\n\nWhy: Consolidated billing produces a single combined invoice for all accounts in an AWS Organization, and it pools usage across all accounts to qualify for volume pricing tiers.",
+    "keyTakeaway": "Distractor Trap to Avoid: Service limits do not automatically increase for all accounts under consolidated billing. Service limit increases must be requested individually through AWS Support on a per-service and per-region basis. Consolidated billing does not provide a fixed discount on the monthly bill. Volume discounts are applied progressively based on combined usage tiers and vary by service rather than applying a uniform percentage reduction. The master account's AWS Support plan is not automatically extended to all member accounts. Each account within an AWS Organization must maintain its own support plan, and support plan costs and benefits remain account-specific."
+  },
+  {
+    "id": "fc-d4-scen-030",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: Which is the MINIMUM AWS Support plan that allows for one-hour target response time for support cases?",
+    "definition": "Answer: Business\n\nWhy: AWS Business Support guarantees a one-hour response time for production system-down cases and provides 24/7 phone, email, and chat access. Developer Support offers business-hours email only; Basic has no case support; Enterprise offers faster response but at higher cost.",
+    "keyTakeaway": "Distractor Trap to Avoid: Enterprise Support provides faster response times including a 15-minute SLA for business-critical system failures, and also meets the one-hour production system-down SLA, but it is a higher-cost plan than Business Support and therefore not the minimum required. Developer Support provides business-hours email access to Cloud Support Engineers with response times measured in hours rather than one hour, and does not include 24/7 access or a one-hour production system-down SLA. Basic Support provides access to documentation and the seven core Trusted Advisor checks but includes no technical case support and no defined response time SLAs."
+  },
+  {
+    "id": "fc-d4-scen-031",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: What AWS team assists customers with accelerating cloud adoption through paid engagements in any of several specialty practice areas?",
+    "definition": "Answer: AWS Professional Services\n\nWhy: AWS Professional Services is a global team of experts that helps customers achieve their desired business outcomes on AWS through paid engagements across specialty practice areas including migration, security, and data analytics.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Enterprise Support is a paid support plan that provides access to a Technical Account Manager and 24/7 access to senior cloud support engineers, but it is a support tier rather than a consulting engagement team that works on specialty practice projects. AWS Solutions Architects advise customers on designing well-architected solutions and are available through various AWS programs, but they provide architectural guidance rather than leading paid consulting engagements across specialty practice areas. AWS Account Managers manage the overall commercial relationship between AWS and a customer, but they handle account and sales activities rather than delivering hands-on technical consulting engagements."
+  },
+  {
+    "id": "fc-d4-scen-032",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: A company needs 24/7 phone, email, and chat access with a response time of less than 1 hour if a production system has a service interruption. Which AWS Support plan meets these requirements at the LOWEST cost?",
+    "definition": "Answer: Business\n\nWhy: AWS Business Support is the lowest-cost plan that provides 24/7 phone, email, and chat access to Cloud Support Engineers with a one-hour response SLA for production system interruptions.",
+    "keyTakeaway": "Distractor Trap to Avoid: Basic Support provides access to documentation, whitepapers, and the seven core Trusted Advisor checks, but includes no technical case support or access to Cloud Support Engineers. Developer Support provides email access to Cloud Support Engineers during business hours only, and does not include 24/7 phone or chat access or a one-hour production system response SLA. Enterprise Support also provides 24/7 access with faster response times including a 15-minute SLA for business-critical system failures, but is a higher-cost plan than Business Support and therefore not the minimum required to meet these specific requirements."
+  },
+  {
+    "id": "fc-d4-scen-033",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: How does AWS Trusted Advisor provide guidance to users of the AWS Cloud?",
+    "definition": "Answer: It provides a list of cost optimization recommendations based on current AWS usage + It detects potential security vulnerabilities caused by permissions settings on account resources\n\nWhy: Trusted Advisor analyzes your AWS environment and provides cost optimization recommendations based on current usage patterns, and it flags potential security issues caused by overly permissive IAM or resource settings. It does not automatically remediate issues or alert on compromised instances.",
+    "keyTakeaway": "Distractor Trap to Avoid: Identifying software vulnerabilities in applications running on AWS is the function of Amazon Inspector, which scans EC2 instances and container images for CVEs and unintended network exposure, rather than Trusted Advisor which checks against AWS best practices. Automatically correcting potential security issues is not a function of Trusted Advisor, which provides advisory recommendations and flags concerns but does not take automated remediation actions on your resources. Providing proactive alerting when an EC2 instance has been compromised is the function of Amazon GuardDuty, which uses machine learning and threat intelligence to detect suspicious behavior, rather than Trusted Advisor which performs periodic checks against predefined best practice criteria."
+  },
+  {
+    "id": "fc-d4-scen-034",
+    "domain": 4,
+    "category": "Organizations & Governance Scenarios",
+    "term": "Scenario: Which of the following is an advantage of consolidated billing on AWS?",
+    "definition": "Answer: Volume pricing qualification\n\nWhy: Consolidated billing combines usage from all member accounts in an AWS Organization, qualifying the organization for volume pricing tiers that individual accounts might not reach on their own.",
+    "keyTakeaway": "Distractor Trap to Avoid: Shared access permissions are not a benefit of consolidated billing. Access control is managed through IAM policies, Service Control Policies, and resource-based policies, none of which are affected by enabling consolidated billing. Consolidated billing produces a single invoice for all accounts rather than multiple bills per account, so the option describing multiple bills per account is the opposite of what consolidated billing provides. Consolidated billing does not eliminate the need for tagging. Cost allocation tags remain essential for attributing costs to specific projects, teams, or environments even when usage is aggregated under a single consolidated bill."
+  },
+  {
+    "id": "fc-d4-scen-035",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which of the following Amazon EC2 pricing models allow customers to use existing server-bound software licenses?",
+    "definition": "Answer: Dedicated Hosts\n\nWhy: EC2 Dedicated Hosts provide a physical server dedicated to your use, which is required to use existing per-socket, per-core, or per-VM software licenses. Spot, Reserved, and On-Demand all run on shared or unspecified hardware and do not support license binding to specific physical hosts.",
+    "keyTakeaway": "Distractor Trap to Avoid: Spot Instances use spare AWS capacity and run on shared infrastructure without any visibility into the underlying physical host, making them entirely unsuitable for licensing models that require binding to a specific physical server. Reserved Instances are a pricing commitment for EC2 capacity that reduces costs over a 1 or 3-year term, but they run on standard shared infrastructure and do not provide the host-level visibility required for most BYOL licensing scenarios. On-Demand Instances charge the full hourly rate with no long-term commitment, and like Reserved Instances they run on shared infrastructure without the physical server visibility and dedication required for server-bound software licenses."
+  },
+  {
+    "id": "fc-d4-scen-036",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: AWS Enterprise Support users have access to which service or feature that is not available to users with other AWS Support plans?",
+    "definition": "Answer: AWS Support Concierge\n\nWhy: The AWS Support Concierge team, dedicated billing and account experts who provide personalized guidance, is available exclusively to Enterprise Support customers.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Trusted Advisor is available in a limited form with Basic and Developer Support providing the seven core checks, and in full with Business and Enterprise Support, so it is not exclusive to Enterprise users. AWS Support cases can be opened by customers on Developer, Business, and Enterprise Support plans, and are not exclusive to Enterprise users. Amazon Connect is a cloud contact center service for managing customer communications via voice and chat, and is an AWS product that customers deploy rather than a support program or resource exclusive to any support tier."
+  },
+  {
+    "id": "fc-d4-scen-037",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: When performing a cost analysis that supports physical isolation of a customer workload, which compute hosting model should be accounted for in the Total Cost of Ownership (TCO)?",
+    "definition": "Answer: Dedicated Hosts\n\nWhy: EC2 Dedicated Hosts provide physical isolation of the workload on a server dedicated entirely to one customer, which is required for certain compliance mandates or licensing models. This hosting model has a higher cost that must be factored into TCO calculations.",
+    "keyTakeaway": "Distractor Trap to Avoid: Reserved Instances are a pricing commitment that reduces EC2 costs over a 1 or 3-year term, and while they lower ongoing costs they run on standard shared infrastructure and do not provide the physical isolation that a TCO analysis for compliance-mandated workloads must account for. On-Demand Instances charge the full hourly rate on shared infrastructure with no long-term commitment, and while they are useful for variable workloads they do not provide physical isolation and have higher per-unit costs that would not reflect a compliance-focused TCO calculation. No Upfront Reserved Instances provide a discount over On-Demand through a long-term commitment without any initial payment, but like standard Reserved Instances they run on shared infrastructure and do not account for the physical isolation costs required by compliance mandates."
+  },
+  {
+    "id": "fc-d4-scen-038",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: Which is the MINIMUM AWS Support plan that provides technical support through phone calls?",
+    "definition": "Answer: Business\n\nWhy: AWS Business Support is the minimum plan that includes 24/7 phone support with a dedicated team of Cloud Support Engineers. Developer Support only provides email during business hours; Basic has no technical phone or case support.",
+    "keyTakeaway": "Distractor Trap to Avoid: Enterprise Support provides 24/7 phone access and faster response times including a 15-minute SLA for business-critical system failures, but is a higher-cost plan than Business Support and therefore not the minimum required to access phone support. Developer Support provides business-hours email access to Cloud Support Engineers but does not include any phone support at any time. Basic Support provides access to documentation, whitepapers, and the seven core Trusted Advisor checks, and includes no phone support or technical case assistance."
+  },
+  {
+    "id": "fc-d4-scen-039",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: Which Amazon EC2 instance pricing model can provide discounts of up to 90%?",
+    "definition": "Answer: Spot Instances\n\nWhy: Spot Instances use spare AWS capacity and can offer discounts of up to 90% compared to On-Demand prices. Reserved Instances offer up to approximately 72% discount; On-Demand is the baseline price; Dedicated Hosts typically cost more than standard options.",
+    "keyTakeaway": "Distractor Trap to Avoid: Reserved Instances offer savings of up to approximately 72% compared to On-Demand pricing in exchange for a 1 or 3-year commitment, which is a significant discount but substantially less than the up to 90% available through Spot Instances. On-Demand Instances are charged at the standard AWS rate with no discount, as they are the baseline pricing model against which all other purchasing options are measured. Dedicated Hosts are priced at a premium over standard EC2 pricing to account for the dedicated physical infrastructure, making them more expensive rather than cheaper than standard purchasing options."
+  },
+  {
+    "id": "fc-d4-scen-040",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: A company is planning to migrate from on-premises to the AWS Cloud. Which AWS tool or service provides detailed reports on estimated cost savings after migration?",
+    "definition": "Answer: AWS Pricing Calculator\n\nWhy: The AWS Pricing Calculator allows customers to model AWS service configurations and estimate costs, enabling comparison with on-premises infrastructure spending to produce detailed reports on projected savings from migration.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Cost Explorer provides interactive visualisations of existing AWS spending and usage patterns with forecasting capability, and requires active AWS usage data to generate analysis rather than providing pre-migration cost estimates. AWS Budgets lets you set custom cost and usage thresholds and receive alerts when those thresholds are exceeded, and is a cost monitoring and governance tool rather than a migration savings estimation service. AWS Migration Hub provides a centralized location for tracking the progress of application migrations, and is a migration tracking service rather than a cost estimation tool."
+  },
+  {
+    "id": "fc-d4-scen-041",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: How can an AWS user with an AWS Basic Support plan obtain technical assistance from AWS?",
+    "definition": "Answer: AWS Discussion Forums\n\nWhy: AWS Basic Support includes access to AWS documentation, whitepapers, and community Discussion Forums where other users and AWS staff may respond to questions. TAMs are Enterprise-only; Senior Support Engineers are Business and Enterprise-only; Trusted Advisor is limited to basic checks on the free plan.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Senior Support Engineers are Cloud Support Engineers who provide technical assistance and are accessible to Business and Enterprise Support customers, and are not available to Basic Support plan holders. AWS Technical Account Managers are dedicated support professionals exclusive to Enterprise Support customers, and are not included in any lower-tier support plan. AWS Trusted Advisor is available to Basic Support customers but only for the seven core checks, rather than the full suite of checks that requires Business or Enterprise Support."
+  },
+  {
+    "id": "fc-d4-scen-042",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: In which scenario should Amazon EC2 Spot Instances be used?",
+    "definition": "Answer: A company has a number of infrequent, interruptible jobs that are currently using On-Demand Instances\n\nWhy: Spot Instances are ideal for flexible, interruptible workloads that can tolerate being interrupted when capacity is reclaimed. High-availability services, production websites, and legacy databases all require consistent availability that Spot Instances cannot guarantee.",
+    "keyTakeaway": "Distractor Trap to Avoid: Moving a main production website to AWS requires consistent availability and uptime, as any interruption from a Spot Instance reclamation would result in downtime for end users. An application with a 99.999% uptime SLA requires that instances are always available, which Spot Instances cannot guarantee given that AWS may interrupt them at any time with a two-minute warning. A heavily used legacy database running on-premises requires consistent performance and data availability that Spot Instance interruptions would compromise, making this workload unsuitable for the Spot purchasing model."
+  },
+  {
+    "id": "fc-d4-scen-043",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: One benefit of On-Demand Amazon Elastic Compute Cloud (Amazon EC2) pricing is:",
+    "definition": "Answer: Paying only for time used\n\nWhy: On-Demand pricing means you pay only for the compute time you actually use, with no upfront costs or long-term commitments. Bidding is a Spot Instance feature; daily rate billing and pre-payment are characteristics of other pricing models.",
+    "keyTakeaway": "Distractor Trap to Avoid: The ability to bid for a lower hourly cost is a characteristic of Spot Instances, which are priced based on spare EC2 capacity, not a feature of On-Demand pricing which has a fixed rate set by AWS. Paying a daily rate regardless of time used describes a fixed daily pricing model, which is not how On-Demand EC2 works. On-Demand pricing charges per second with a one-minute minimum. Pre-paying for instances to receive a lower hourly rate describes Reserved Instance pricing, where customers commit to one or three years in exchange for discounted rates, not the On-Demand model."
+  },
+  {
+    "id": "fc-d4-scen-044",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: A company is migrating an application that is running non-interruptible workloads for a three-year time frame. Which pricing construct would provide the MOST cost-effective solution?",
+    "definition": "Answer: Amazon EC2 Reserved Instances\n\nWhy: For steady-state, non-interruptible workloads running over a three-year period, Reserved Instances offer the largest discount compared to On-Demand. Spot Instances can be interrupted; On-Demand has no discount; Dedicated Instances are for isolation, not cost savings.",
+    "keyTakeaway": "Distractor Trap to Avoid: Amazon EC2 Spot Instances can be interrupted by AWS with a two-minute warning when spare capacity is reclaimed, making them unsuitable for non-interruptible workloads that must remain available at all times. Amazon EC2 Dedicated Instances run on hardware dedicated to a single customer for compliance and licensing isolation purposes, and are priced at a premium over standard EC2 options rather than providing cost savings. Amazon EC2 On-Demand Instances charge the full hourly rate with no discount, making them the most expensive option for a steady-state workload running continuously over three years."
+  },
+  {
+    "id": "fc-d4-scen-045",
+    "domain": 4,
+    "category": "Organizations & Governance Scenarios",
+    "term": "Scenario: How can one AWS account use Reserved Instances from another AWS account?",
+    "definition": "Answer: By using AWS Organizations consolidated billing\n\nWhy: AWS Organizations consolidated billing pools Reserved Instance usage across all member accounts, so unused RIs in one account can automatically apply to matching usage in another, reducing costs across the organization.",
+    "keyTakeaway": "Distractor Trap to Avoid: Amazon EC2 Dedicated Instances run on hardware dedicated to a single customer for isolation and licensing purposes, and have no mechanism for sharing Reserved Instance discounts between accounts. The AWS Cost Explorer tool provides visualisation and analysis of AWS spending and usage patterns, and while it can show RI utilization data it cannot itself enable or facilitate RI sharing between accounts. AWS Budgets lets you set custom cost and usage thresholds and receive alerts, and is a monitoring and governance tool with no capability to share Reserved Instance benefits across accounts."
+  },
+  {
+    "id": "fc-d4-scen-046",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Where should a company go to search software listings from independent software vendors to find, test, buy, and deploy software that runs on AWS?",
+    "definition": "Answer: AWS Marketplace\n\nWhy: AWS Marketplace is the curated digital catalog where independent software vendors list their products, allowing customers to find, test, buy, and deploy software that runs on AWS.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Service Catalog allows organizations to create and manage approved portfolios of IT products for internal deployment, but does not host third-party software listings from independent vendors. AWS Artifact is a self-service portal for accessing AWS compliance reports and security certifications, not a software discovery or procurement platform. Amazon CloudSearch is a managed search service for adding search functionality to applications and has no role in software vendor listings or procurement."
+  },
+  {
+    "id": "fc-d4-scen-047",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: Which Amazon EC2 pricing model adjusts based on supply and demand of EC2 instances?",
+    "definition": "Answer: Spot Instances\n\nWhy: Spot Instance pricing fluctuates in real time based on the available supply of spare EC2 capacity and customer demand, which can result in prices up to 90% lower than On-Demand.",
+    "keyTakeaway": "Distractor Trap to Avoid: On-Demand Instances are charged at a fixed hourly rate set by AWS based on instance type and region, and the price does not vary based on supply and demand or change in real time. Reserved Instances allow customers to commit to a specific instance type for one or three years in exchange for a fixed discounted rate, and the reserved price is locked at purchase and does not fluctuate based on supply and demand. Convertible Reserved Instances are a type of Reserved Instance that can be exchanged for other Convertible RIs with different attributes, and like Standard RIs they are priced at a fixed discounted rate that does not adjust based on supply and demand."
+  },
+  {
+    "id": "fc-d4-scen-048",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Compared with costs in traditional and virtualized data centers, AWS has:",
+    "definition": "Answer: Lower variable costs and lower upfront costs\n\nWhy: AWS leverages economies of scale and a shared infrastructure model to deliver lower variable costs per unit than traditional or virtualized data centers, and its pay-as-you-go model eliminates large upfront capital costs, resulting in both lower variable costs and lower upfront costs.",
+    "keyTakeaway": "Distractor Trap to Avoid: Greater variable costs and greater upfront costs describes the opposite of the AWS model, which specifically reduces both variable costs through economies of scale and eliminates upfront capital expenditure through pay-as-you-go pricing. Fixed usage costs and lower upfront costs partially describes AWS in that upfront costs are lower, but AWS costs are variable rather than fixed since they scale directly with usage and resource consumption. Lower variable costs and greater upfront costs partially describes the traditional data center model where purchasing hardware requires large upfront investment, but on AWS there are no significant upfront costs as infrastructure is consumed as a service."
+  },
+  {
+    "id": "fc-d4-scen-049",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: How should a customer forecast the future costs for running a new web application?",
+    "definition": "Answer: AWS Pricing Calculator\n\nWhy: The AWS Pricing Calculator allows customers to model AWS service configurations and estimate future costs before deploying them, making it the purpose-built tool for forecasting the cost of a new application.",
+    "keyTakeaway": "Distractor Trap to Avoid: Amazon Aurora Backtrack is a feature that allows an Aurora database to be rewound to a previous point in time without restoring from a backup, and is a database recovery feature with no connection to cost forecasting. Amazon CloudWatch Billing Alarms trigger notifications when actual AWS spending exceeds a defined threshold, and are a cost alerting tool for active workloads rather than a forecasting tool for new applications. AWS Cost and Usage Reports provide the most detailed breakdown of actual AWS charges already incurred, and are a historical cost analysis tool rather than a future cost estimation service."
+  },
+  {
+    "id": "fc-d4-scen-050",
+    "domain": 4,
+    "category": "Organizations & Governance Scenarios",
+    "term": "Scenario: A global company with a large number of AWS accounts is seeking a way in which they can centrally manage billing and security policies across all accounts. Which AWS Service will assist them in meeting these goals?",
+    "definition": "Answer: AWS Organizations\n\nWhy: AWS Organizations provides centralized management of multiple AWS accounts, including consolidated billing and the ability to apply Service Control Policies as security guardrails across all accounts.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Trusted Advisor inspects your AWS environment and provides recommendations across security, cost, performance, and fault tolerance, but operates at the individual account level and does not provide centralized management of billing or security policies across multiple accounts. IAM User Groups are a collection of IAM users that share the same attached policies within a single AWS account, and operate at the account level rather than providing cross-account billing or policy management. AWS Config continuously tracks and records the configuration of AWS resources to assess compliance and detect changes, but operates at the account level and does not provide cross-account billing management or security policy enforcement across an organization."
+  },
+  {
+    "id": "fc-d4-scen-051",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which of the following is NOT correct regarding Amazon EC2 On-demand instances?",
+    "definition": "Answer: You have to pay a start-up fee when launching a new instance for the first time\n\nWhy: On-Demand EC2 instances have no start-up fee. You simply pay for the compute time you use with no upfront charges. On-Demand instances follow pay-as-you-go pricing, require no commitments, and Linux instances are billed per second.",
+    "keyTakeaway": "Distractor Trap to Avoid: There is no start-up fee when launching an On-Demand EC2 instance for the first time. AWS charges only for the compute time the instance runs, with no additional fees for initial provisioning or launch. The AWS pay-as-you-go pricing model for On-Demand instances means you are charged only for the time the instance runs, with no additional start-up fees, fixed monthly charges, or minimum usage requirements. With On-Demand instances there are no longer-term commitments or upfront payments required, allowing you to start and stop instances at any time based on your needs. Linux-based EC2 instances are indeed billed per second based on an hourly rate, with a minimum charge of one full minute, which is an accurate statement and not the incorrect one the question asks you to identify."
+  },
+  {
+    "id": "fc-d4-scen-052",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: A company is introducing a new product to their customers, and is expecting a surge in traffic to their web application. As part of their Enterprise Support plan, which of the following provides the company with architectural and scaling guidance?",
+    "definition": "Answer: Infrastructure Event Management\n\nWhy: Infrastructure Event Management is an Enterprise Support feature that provides architectural guidance and real-time support during planned events such as product launches and traffic spikes.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Knowledge Center is a publicly accessible library of frequently asked questions and solutions for common AWS issues and use cases, and is a self-service resource rather than a dedicated program that provides personalized architectural guidance during high-traffic events. AWS Health Dashboard sends proactive personalized alerts about AWS events that may affect your resources and provides remediation guidance, but is a monitoring and alerting tool rather than a program for receiving architectural guidance during a planned product launch. AWS Support Concierge Service is available to Enterprise Support customers as a dedicated resource for billing and account inquiries, and does not provide architectural guidance or scaling support for planned traffic events."
+  },
+  {
+    "id": "fc-d4-scen-053",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: Which of the following EC2 instance purchasing options supports the Bring Your Own License (BYOL) model for almost every BYOL scenario?",
+    "definition": "Answer: Dedicated Hosts\n\nWhy: EC2 Dedicated Hosts provide a physical server dedicated entirely to your use with visibility into sockets and cores, which is required to bring existing per-socket or per-core software licenses under the BYOL model.",
+    "keyTakeaway": "Distractor Trap to Avoid: Dedicated Instances run on hardware dedicated to a single customer but do not provide visibility into the specific physical host, including socket and core counts, which is required for most per-socket or per-core licensing models. On-Demand Instances are charged at the standard hourly rate on shared infrastructure with full hardware multi-tenancy, and do not provide the physical server dedication or host-level visibility required for any meaningful BYOL scenario. Reserved Instances are a pricing commitment that reduces costs over a one or three-year term, but like On-Demand Instances they run on standard shared infrastructure and do not provide the host-level visibility needed for server-bound software licensing."
+  },
+  {
+    "id": "fc-d4-scen-054",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which of the following activities may help reduce your AWS monthly costs?",
+    "definition": "Answer: Enabling Amazon EC2 Auto Scaling for all of your workloads\n\nWhy: EC2 Auto Scaling ensures you run only the capacity you need, scaling in during low demand and out during high demand, which directly reduces costs by eliminating over-provisioning.",
+    "keyTakeaway": "Distractor Trap to Avoid: Using the AWS Network Load Balancer to load balance incoming HTTP requests distributes traffic across instances to improve availability and performance, but does not change the number of running instances or address the underlying cost of over-provisioned capacity. Removing all Cost Allocation Tags reduces billing visibility and the ability to attribute costs to specific projects or teams, but has no effect on the actual AWS charges being incurred. Deploying AWS resources across multiple Availability Zones improves resilience by distributing workloads across separate failure domains, but typically increases costs by running additional redundant resources rather than reducing monthly charges."
+  },
+  {
+    "id": "fc-d4-scen-055",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: A company has created a solution that helps AWS customers improve their architectures on AWS. Which AWS program may support this company?",
+    "definition": "Answer: APN Consulting Partners\n\nWhy: APN Consulting Partners are professional services firms certified by AWS to design, build, and manage customer workloads on AWS, including solutions that help other customers improve their architectures.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS TAM is a Technical Account Manager, which is a direct AWS resource assigned to enterprise support customers rather than an independent partner program a company can join to offer consulting services. APN Technology Partners are companies that provide software products and solutions that run on or integrate with AWS, rather than consulting or professional services that help customers improve their architectures. AWS Professional Services is a global team of AWS experts that works directly with customers on their own projects, and is not a program that external companies can join to deliver services to other customers."
+  },
+  {
+    "id": "fc-d4-scen-056",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which of the following describes the payment model that AWS makes available for customers that can commit to using Amazon EC2 over a one or 3-year term to reduce their total computing costs?",
+    "definition": "Answer: Save when you reserve\n\nWhy: The AWS pricing construct for committing to EC2 usage over one or three years in exchange for reduced rates aligns with the principle of 'Save when you reserve.'",
+    "keyTakeaway": "Distractor Trap to Avoid: 'Pay less as AWS grows' refers to the long-term pricing principle where AWS passes economies of scale savings to customers over time as AWS infrastructure expands, rather than describing a specific payment model tied to individual usage commitments. 'Pay as you go' describes the On-Demand pricing model where customers pay only for the resources they consume with no upfront commitment, rather than a model involving a one or three-year term commitment. 'Pay less by using more' describes volume discounts where per-unit costs decrease as total usage increases, such as the tiered pricing on Amazon S3, rather than savings derived from making a time-based usage commitment."
+  },
+  {
+    "id": "fc-d4-scen-057",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: A company is migrating its on-premises database to Amazon RDS. What should the company do to ensure Amazon RDS costs are kept to a minimum?",
+    "definition": "Answer: Right-size before and after migration\n\nWhy: Right-sizing, choosing the most appropriate instance type and size for your actual workload, both before migration and after based on real usage, is the most effective way to minimize RDS costs without sacrificing performance.",
+    "keyTakeaway": "Distractor Trap to Avoid: Using a Multi-Region Active-Passive architecture distributes a workload across two Regions where one serves as a standby for disaster recovery, which increases infrastructure costs by running resources in a second Region rather than minimizing them. Combining On-Demand Capacity Reservations with Savings Plans can reduce EC2 costs for specific use cases but adds billing complexity and is not the primary lever for minimizing RDS costs. Using a Multi-Region Active-Active architecture runs the full workload simultaneously across multiple Regions to serve users with low latency globally, which significantly increases costs rather than minimizing them."
+  },
+  {
+    "id": "fc-d4-scen-058",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: A company needs to host a database in Amazon RDS for at least three years. Which of the following options would be the most cost-effective solution?",
+    "definition": "Answer: Reserved Instances - Partial Upfront\n\nWhy: For a three-year database commitment, Reserved Instances with Partial Upfront payment offers the best balance of discount depth and manageable cash flow, providing a deeper discount than No Upfront while avoiding the full capital outlay of All Upfront payment.",
+    "keyTakeaway": "Distractor Trap to Avoid: Reserved Instances with No Upfront payment still provide a discount over On-Demand for a three-year commitment, but the discount is shallower than Partial or All Upfront options because AWS does not receive any payment at the start of the term. On-Demand Instances charge the full hourly rate with no discount, making them the most expensive option for a steady-state workload running for three years. Spot Instances are not available for Amazon RDS, as RDS is a fully managed database service that does not support the Spot purchasing model."
+  },
+  {
+    "id": "fc-d4-scen-059",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: Savings Plans are available for which of the following AWS compute services?",
+    "definition": "Answer: Amazon EC2 + AWS Lambda\n\nWhy: AWS Savings Plans are flexible pricing models available for Amazon EC2 and AWS Lambda, offering savings over On-Demand in exchange for a one or three-year usage commitment.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Batch is a managed service for running batch computing workloads at scale, and while it can use EC2 instances that may be covered by Savings Plans, AWS Batch itself as a service is not directly covered by a Savings Plan commitment. AWS Outposts extends AWS infrastructure to customer on-premises environments, and workloads running on Outposts are not covered by Compute Savings Plans in the same way as standard AWS Region deployments. Amazon Lightsail is a simplified compute service with straightforward bundled pricing for virtual servers and web applications, and is not covered by AWS Savings Plans."
+  },
+  {
+    "id": "fc-d4-scen-060",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: Which statement is correct with regards to AWS service limits?",
+    "definition": "Answer: You can contact AWS support to increase the service limits + You can use the AWS Trusted Advisor to monitor your service limits\n\nWhy: AWS service limits (quotas) apply at the account level and can be increased by submitting a support request to AWS. AWS Trusted Advisor monitors current usage against service limits and alerts you when you approach them.",
+    "keyTakeaway": "Distractor Trap to Avoid: Service limits apply to the entire AWS account rather than to individual IAM users, so each IAM user does not have their own separate service limit. AWS does impose service limits on all accounts by default, so the claim that there are no service limits is factually incorrect. Amazon Simple Email Service is an email sending service for transactional and marketing communications, and is not responsible for monitoring or sending notifications about service limit usage."
+  },
+  {
+    "id": "fc-d4-scen-061",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: How are AWS customers billed for Linux-based Amazon EC2 usage?",
+    "definition": "Answer: EC2 instances will be billed on one second increments, with a minimum of one minute\n\nWhy: Linux-based EC2 instances are billed per second of actual usage, with a minimum charge of one full minute. This granular billing model means short-lived workloads are not over-charged.",
+    "keyTakeaway": "Distractor Trap to Avoid: Billing on one-hour increments with a daily minimum was the original EC2 billing model before per-second billing was introduced, and significantly over-charges short-lived workloads compared to the current per-second model. Billing on one-minute increments with an hourly minimum would over-charge instances running for less than an hour and is not the current billing model for Linux EC2 instances. Billing on a daily increment with a monthly minimum describes a model that does not exist for EC2 instances and would make short-duration workloads prohibitively expensive compared to the actual per-second billing that applies."
+  },
+  {
+    "id": "fc-d4-scen-062",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which of the following will impact the price paid for an EC2 instance?",
+    "definition": "Answer: Instance type + The Availability Zone where the instance is provisioned\n\nWhy: The EC2 instance type determines the base rate, and the Availability Zone where the instance is provisioned can affect pricing because Spot Instance prices vary by AZ and some On-Demand regional prices differ.",
+    "keyTakeaway": "Distractor Trap to Avoid: Load balancing distributes incoming traffic across multiple EC2 instances to improve availability, and while Elastic Load Balancers incur their own separate charges, the use of load balancing does not affect the price of the EC2 instances themselves. The number of S3 buckets you have does not affect EC2 instance pricing in any way, as S3 storage costs are calculated separately based on stored data volume and storage class. The number of private IP addresses assigned to an EC2 instance does not affect its pricing, as private IP addresses within a VPC are provided at no additional cost."
+  },
+  {
+    "id": "fc-d4-scen-063",
+    "domain": 4,
+    "category": "Organizations & Governance Scenarios",
+    "term": "Scenario: A company uses AWS Organizations to manage all of its AWS accounts. Which of the following allows the company to restrict what services and actions are allowed in each individual account?",
+    "definition": "Answer: AWS Service Control Policies (SCPs)\n\nWhy: Service Control Policies in AWS Organizations are permission guardrails applied to accounts or organizational units that restrict which AWS services and actions are available within those accounts, even for root users.",
+    "keyTakeaway": "Distractor Trap to Avoid: IAM Principals are the entities such as users, roles, and groups that IAM policies are attached to, and are components of the identity and access management system within a single account rather than a mechanism for restricting services and actions across multiple accounts. IAM policies define permissions for users, groups, and roles within an individual AWS account, and while they control access within an account they cannot enforce restrictions that apply across multiple accounts in an AWS Organization the way SCPs can. AWS Fargate is a serverless compute engine for running containers that abstracts the underlying infrastructure management, and is a compute service with no connection to account-level governance or cross-account service restriction."
+  },
+  {
+    "id": "fc-d4-scen-064",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: What is the minimum level of AWS support that provides 24/7 access to technical support engineers via phone and chat?",
+    "definition": "Answer: Business Support\n\nWhy: AWS Business Support is the minimum plan that includes 24/7 phone and chat access to Cloud Support Engineers, with a one-hour response SLA for production system-down cases.",
+    "keyTakeaway": "Distractor Trap to Avoid: Enterprise Support also provides 24/7 phone and chat access to Cloud Support Engineers but is a higher-tier plan than Business Support, making it not the minimum level that satisfies this requirement. Developer Support provides email access to Cloud Support Engineers during business hours only, and does not include 24/7 phone or chat access. Basic Support provides access to documentation, whitepapers, and AWS Trusted Advisor core checks but includes no technical case support or access to Cloud Support Engineers."
+  },
+  {
+    "id": "fc-d4-scen-065",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: A company has developed a media transcoding application in AWS. The application is designed to recover quickly from hardware failures. Which one of the following types of instance would be the most cost-effective choice to use?",
+    "definition": "Answer: Spot Instances\n\nWhy: Spot Instances are ideal for workloads that are fault-tolerant and can handle interruptions, such as media transcoding, which can checkpoint and resume. Since the application is designed to recover quickly from hardware failures, it tolerates interruptions, making Spot Instances the most cost-effective choice.",
+    "keyTakeaway": "Distractor Trap to Avoid: Reserved Instances provide a significant discount over On-Demand pricing for steady-state workloads through a one or three-year commitment, but are not the most cost-effective option for a fault-tolerant application that qualifies for the deeper discounts available through Spot pricing. On-Demand Instances charge the full hourly rate with no discount, making them significantly more expensive than Spot Instances for a batch workload where cost minimization is the primary goal and interruptions are acceptable. Dedicated Instances run on hardware dedicated to a single customer for compliance and licensing isolation purposes, and are priced at a premium over standard EC2 options rather than providing cost savings for a fault-tolerant processing workload."
+  },
+  {
+    "id": "fc-d4-scen-066",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: Which AWS service provides cost-optimization recommendations?",
+    "definition": "Answer: AWS Trusted Advisor\n\nWhy: AWS Trusted Advisor continuously analyzes your AWS environment and provides specific cost-optimization recommendations such as identifying underutilized EC2 instances, idle load balancers, and unattached EBS volumes.",
+    "keyTakeaway": "Distractor Trap to Avoid: The AWS Pricing Calculator estimates future costs for new AWS service configurations before provisioning them, and is a planning tool for forecasting spend rather than a service that analyzes existing infrastructure to identify cost-saving opportunities. Amazon QuickSight is a serverless business intelligence service for creating interactive dashboards and visualisations from business data, and has no capability to analyze AWS infrastructure usage or generate cost-optimization recommendations. AWS X-Ray is a distributed tracing service that analyzes and debugs the performance of applications by mapping requests as they flow through application components, and is a performance analysis tool with no cost-optimization or infrastructure analysis capability."
+  },
+  {
+    "id": "fc-d4-scen-067",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: What is one benefit and one drawback of buying a reserved EC2 instance?",
+    "definition": "Answer: Reserved instances require at least a one-year pricing commitment + Reserved instances provide a significant discount compared to on-demand instances\n\nWhy: Reserved Instances require a minimum one-year commitment, which is the primary drawback for teams that need flexibility. The key benefit is a significant discount compared to On-Demand pricing.",
+    "keyTakeaway": "Distractor Trap to Avoid: Instances being shut down by AWS at any time without notification is a characteristic of Spot Instances, which can be interrupted when AWS reclaims spare capacity, rather than Reserved Instances which continue running based on the customer's control. There is an additional charge for using Dedicated Instances, which run on hardware dedicated to a single customer and are priced at a premium over standard EC2 options, so the claim that there is no additional charge is incorrect. Reserved Instances are best suited for steady-state workloads that run continuously or predictably rather than periodic workloads, because the commitment is for consistent capacity and the discount does not scale down when the instance is not running."
+  },
+  {
+    "id": "fc-d4-scen-068",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: What is the most cost-effective purchasing option for running a set of EC2 instances that must always be available for a period of two months?",
+    "definition": "Answer: On-Demand Instances\n\nWhy: For a workload that must always be available but only for two months, On-Demand Instances are the best choice as you pay only for the compute time you use with no long-term commitment, and the short duration does not justify the minimum one-year Reserved Instance term.",
+    "keyTakeaway": "Distractor Trap to Avoid: Spot Instances can be interrupted by AWS when spare capacity is reclaimed, directly violating the requirement that instances must always be available. Reserved Instances with All Upfront payment require a minimum one-year commitment, which would cost significantly more over just two months than paying On-Demand for that period. Reserved Instances with No Upfront payment also require a minimum one-year commitment, making the total cost over the commitment term far exceed the two-month requirement."
+  },
+  {
+    "id": "fc-d4-scen-069",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: A company needs to migrate their website from on-premises to AWS. Security is a major concern for them, so they need to host their website on hardware that is NOT shared with other AWS customers. Which of the following EC2 instance options meets this requirement?",
+    "definition": "Answer: Dedicated instances\n\nWhy: EC2 Dedicated Instances run on hardware that is physically isolated at the host level and is not shared with any other AWS customer account, meeting the physical isolation requirement.",
+    "keyTakeaway": "Distractor Trap to Avoid: On-demand instances run on shared hardware and are billed by the second with no upfront commitment, but do not provide any physical isolation from other AWS customers. Spot instances run on shared spare AWS capacity at discounted rates and offer no hardware isolation or tenancy guarantees. Reserved Instances are a billing and pricing model that offers discounted rates in exchange for a usage commitment, not a tenancy type, and do not guarantee dedicated hardware."
+  },
+  {
+    "id": "fc-d4-scen-070",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: Which support plan includes AWS Support Concierge Service?",
+    "definition": "Answer: Enterprise Support\n\nWhy: The AWS Support Concierge is a dedicated billing and account expert team available exclusively to Enterprise Support customers, providing personalized guidance on billing inquiries and account best practices.",
+    "keyTakeaway": "Distractor Trap to Avoid: Business Support provides 24/7 access to Cloud Support Engineers for technical issues and includes Infrastructure Event Management for an additional fee, but does not include the dedicated Concierge team for billing and account guidance that is exclusive to Enterprise Support. Developer Support provides business-hours email access to Cloud Support Engineers for general technical questions, and does not include billing specialists or dedicated account management resources. Basic Support provides access to documentation, whitepapers, and the seven core Trusted Advisor checks, and includes no dedicated support personnel or specialized billing assistance."
+  },
+  {
+    "id": "fc-d4-scen-071",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: How can AWS customers track and avoid over-spending on underutilized reserved instances?",
+    "definition": "Answer: Customers can use the AWS Budgets service to track the reserved instances usage and set up alert notifications when their utilization drops below the threshold that they define\n\nWhy: AWS Budgets lets you set custom utilization thresholds for Reserved Instances and sends alert notifications when utilization drops below your defined level, helping you identify and address underutilized reservations.",
+    "keyTakeaway": "Distractor Trap to Avoid: Adding all AWS accounts to an AWS Organization and enabling consolidated billing allows Reserved Instance benefits to be shared across accounts, but turning off Reserved Instance sharing would prevent that benefit rather than helping track underutilized reservations. Amazon Neptune is a fully managed graph database service for applications that work with highly connected datasets, and has no capability to track Reserved Instance usage, detect underutilization, or facilitate resale on the RI Marketplace. AWS CloudTrail records API calls and account activity across an AWS environment for auditing and compliance purposes, and does not analyze Reserved Instance utilization or generate billing reduction recommendations."
+  },
+  {
+    "id": "fc-d4-scen-072",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: A company is trying to analyze the costs applied to their AWS account recently. Which of the following provides them the most granular data about their AWS costs and usage?",
+    "definition": "Answer: AWS Cost & Usage Report\n\nWhy: AWS Cost and Usage Reports provide the most granular data available about AWS costs, breaking down charges by hour, service, resource, and tags for detailed analysis and auditing.",
+    "keyTakeaway": "Distractor Trap to Avoid: An Amazon Machine Image is a template containing the software configuration required to launch an EC2 instance, and has no connection to cost analysis or billing data. AWS Cost Explorer provides interactive visualisations of AWS spending patterns over time and supports filtering by service, account, tag, and time period, but provides less granular data than the Cost and Usage Report which includes hourly resource-level detail. Amazon CloudWatch collects metrics, logs, and event data from AWS services and resources to provide operational monitoring and alerting, and while it can monitor some billing metrics it does not provide the detailed cost and usage breakdown that the Cost and Usage Report delivers."
+  },
+  {
+    "id": "fc-d4-scen-073",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: What are the benefits of implementing a tagging strategy for AWS resources?",
+    "definition": "Answer: Quickly identify resources that belong to a specific project + Track AWS spending across multiple resources\n\nWhy: Tags are key-value metadata pairs that let you quickly identify which resources belong to specific projects and track AWS spending across those resources for cost allocation and organizational clarity.",
+    "keyTakeaway": "Distractor Trap to Avoid: Quickly identifying software solutions on AWS describes browsing AWS Marketplace, which is unrelated to tagging resources within an account. Tracking API calls in an AWS account describes the function of AWS CloudTrail, which logs account activity rather than organizing resources by metadata. Quickly identifying deleted resources and their metadata is not a function of tagging, as tags are attached to existing resources and are removed when resources are deleted."
+  },
+  {
+    "id": "fc-d4-scen-074",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: TYMO Cloud Corp is looking forward to migrating their entire on-premises data center to AWS. What tool can they use to perform a cost-benefit analysis of moving to the AWS Cloud?",
+    "definition": "Answer: AWS Migration Evaluator\n\nWhy: AWS Migration Evaluator helps organizations compare the cost of running workloads on-premises versus on AWS, factoring in infrastructure, labor, and operational expenses to support a migration business case.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Cost Explorer is used to visualise and analyze spending on existing AWS usage, not to compare on-premises costs against AWS before migration. AWS Budgets is used to set spending thresholds and receive alerts on existing AWS accounts, not to evaluate migration cost savings. The AWS Pricing Calculator estimates monthly costs for a planned AWS architecture but does not compare those costs against on-premises infrastructure to produce a cost-benefit analysis."
+  },
+  {
+    "id": "fc-d4-scen-075",
+    "domain": 4,
+    "category": "Organizations & Governance Scenarios",
+    "term": "Scenario: AWS recommends some practices to help organizations avoid unexpected charges on their bill. Which of the following is NOT one of these practices?",
+    "definition": "Answer: Deleting unused Auto Scaling launch configurations\n\nWhy: Deleting unused Auto Scaling launch configurations does not generate AWS charges, so it is not a cost-saving practice. In contrast, unused EBS volumes, Elastic Load Balancers, and Elastic IPs all incur ongoing charges that should be cleaned up.",
+    "keyTakeaway": "Distractor Trap to Avoid: Deleting unused EBS volumes after terminating an EC2 instance is a recommended cost-saving practice because EBS volumes continue to incur storage charges even when no instance is attached to them. Deleting unused Elastic Load Balancers is a recommended cost-saving practice because load balancers incur an hourly charge regardless of whether they are serving traffic. Releasing unused Elastic IP addresses after terminating an EC2 instance is a recommended cost-saving practice because AWS charges for Elastic IPs that are allocated but not associated with a running instance."
+  },
+  {
+    "id": "fc-d4-scen-076",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: What is the AWS tool that can help a company visualize their AWS spending in the last few months?",
+    "definition": "Answer: AWS Cost Explorer\n\nWhy: AWS Cost Explorer provides interactive visualisations of AWS spending over time, allowing you to filter by service, account, tag, or time period to identify spending trends and anomalies across recent months.",
+    "keyTakeaway": "Distractor Trap to Avoid: The AWS Pricing Calculator estimates future costs for AWS services before you use them, and does not provide visualisation of historical spending. AWS Budgets lets you set custom cost and usage thresholds and receive alerts when those thresholds are exceeded, and is a proactive cost governance tool rather than a historical spending visualisation service. AWS Organizations provides centralized management of multiple AWS accounts including consolidated billing and the ability to apply Service Control Policies, but does not itself provide visualisation of spending patterns."
+  },
+  {
+    "id": "fc-d4-scen-077",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: One of the major advantages of using AWS is cost savings. What does AWS provide to reduce the cost of running Amazon EC2 instances?",
+    "definition": "Answer: Per-second instance billing\n\nWhy: Amazon EC2 offers per-second billing with a one-minute minimum, so customers pay only for the exact compute time they use rather than rounding up to the nearest hour, directly reducing costs.",
+    "keyTakeaway": "Distractor Trap to Avoid: Low monthly instance maintenance costs is not an AWS cost reduction benefit, as maintenance of the underlying physical infrastructure is AWS's responsibility under the shared responsibility model and is included in the standard pricing. Low-cost instance tagging refers to the use of resource tags for cost allocation, and while tags are free to apply they are a cost visibility mechanism rather than a mechanism that reduces the price of running EC2 instances. Low instance start-up fees is a fabricated pricing concept. Amazon EC2 On-Demand instances have no start-up fee and charge only for the time the instance runs."
+  },
+  {
+    "id": "fc-d4-scen-078",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which AWS Group assists customers in achieving their desired business outcomes?",
+    "definition": "Answer: AWS Professional Services\n\nWhy: AWS Professional Services is a team of experts that works directly with customers to help them achieve their desired business outcomes through cloud strategy, architecture guidance, and migration support.",
+    "keyTakeaway": "Distractor Trap to Avoid: The AWS Security Team manages AWS's own internal security posture and the responsible disclosure program for AWS infrastructure, and is not a customer-facing team that works with customers to achieve business outcomes on AWS. AWS Trusted Advisor inspects your AWS environment and provides automated recommendations across security, cost, performance, and fault tolerance, and is a self-service advisory tool rather than a professional services team that works directly with customers. The AWS Concierge Support Team is available to Enterprise Support customers for billing and account inquiries, providing dedicated account guidance rather than strategic business outcome or cloud migration support."
+  },
+  {
+    "id": "fc-d4-scen-079",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: You decide to buy a reserved instance for a term of one year. Which option provides the largest total discount?",
+    "definition": "Answer: All up-front reservation\n\nWhy: The All Upfront payment option for Reserved Instances provides the largest discount because you pay the entire term cost at the beginning, earning you the maximum savings.",
+    "keyTakeaway": "Distractor Trap to Avoid: All Reserved Instance payment options do not provide the same discount level. The three options, All Upfront, Partial Upfront, and No Upfront, each provide progressively lower discounts as the amount paid upfront decreases. Partial Upfront reservation splits the payment between an initial upfront amount and lower monthly fees, providing a moderate discount that is greater than No Upfront but less than All Upfront. No Upfront reservation provides the lowest discount among the three RI payment options because no initial payment is made, meaning AWS offers less incentive than with Partial or All Upfront options."
+  },
+  {
+    "id": "fc-d4-scen-080",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: An AWS customer has used one Amazon Linux instance for 2 hours, 5 minutes and 9 seconds, and one CentOS instance for 4 hours, 23 minutes and 7 seconds. How much time will the customer be billed for?",
+    "definition": "Answer: 2 hours, 5 minutes and 9 seconds for the Linux instance and 5 hours for the CentOS instance\n\nWhy: Amazon Linux instances are billed per second with a one-minute minimum, so 2 hours, 5 minutes, and 9 seconds is the exact billable time. CentOS instances on the AWS Marketplace are billed per hour rounded up, resulting in 5 hours.",
+    "keyTakeaway": "Distractor Trap to Avoid: Billing both instances at rounded-up hour increments would apply the old hourly billing model to the Linux instance, which would result in 3 hours rather than the exact per-second duration. Billing both instances at exact per-second precision would incorrectly apply the Linux per-second billing model to the CentOS instance, which is billed per hour rounded up. Billing the Linux instance at rounded-up hours and the CentOS at exact seconds reverses the correct billing models for each instance type."
+  },
+  {
+    "id": "fc-d4-scen-081",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: What is the AWS Support feature that allows customers to manage support cases programmatically?",
+    "definition": "Answer: AWS Support API\n\nWhy: The AWS Support API allows customers to create, update, and resolve support cases programmatically, enabling integration with internal ticketing systems and automated incident workflows.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Trusted Advisor inspects your AWS environment and provides automated recommendations across security, cost, performance, and fault tolerance, and is an advisory tool rather than a feature for managing support cases programmatically. AWS Operations Support is not a recognized AWS service or support feature name. AWS Health Dashboard provides a personalized view of AWS service events affecting your resources along with remediation guidance, and is an observability tool rather than a programmatic interface for managing support cases."
+  },
+  {
+    "id": "fc-d4-scen-082",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which AWS Service offers volume discounts based on usage?",
+    "definition": "Answer: Amazon S3\n\nWhy: Amazon S3 uses a tiered pricing model where the per-GB storage cost decreases as your total usage increases, automatically providing volume discounts to customers who store more data.",
+    "keyTakeaway": "Distractor Trap to Avoid: Amazon VPC is a networking service that lets you provision isolated virtual networks within AWS, and while VPC itself is free the resources deployed within it such as NAT Gateways are charged individually without volume-based discounts. Amazon Lightsail is a simplified compute service with straightforward bundled pricing for virtual servers and web applications, and uses fixed pricing tiers rather than volume discounts based on usage. AWS Cost Explorer provides visualisation and analysis of AWS spending patterns over time, and is a cost management tool rather than an AWS service that applies volume-based pricing discounts."
+  },
+  {
+    "id": "fc-d4-scen-083",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: The TCO gap between AWS infrastructure and traditional infrastructure has widened over the recent years. Which of the following could be the reason for that?",
+    "definition": "Answer: AWS continues to lower the cost of cloud computing for its customers\n\nWhy: AWS continuously reduces pricing as it achieves greater economies of scale, passing savings to customers, which widens the total cost of ownership gap compared to traditional on-premises infrastructure.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS does not help customers invest more in capital expenditures. On the contrary, AWS shifts infrastructure spending from capital expenditure to operational expenditure, reducing the need for large upfront hardware investments. AWS automates many infrastructure tasks through managed services and orchestration tools, but customers still incur human resources costs for cloud engineers and architects, and AWS does not eliminate all infrastructure operations requiring staff. AWS does secure its own infrastructure at no additional charge as part of its responsibilities under the shared responsibility model, but this has always been the case and is not the primary reason the TCO gap has widened over time."
+  },
+  {
+    "id": "fc-d4-scen-084",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which of the following is NOT a factor when estimating the costs of Amazon EC2?",
+    "definition": "Answer: Number of security groups + Number of Hosted Zones\n\nWhy: Security groups and Hosted Zones do not factor into EC2 pricing. EC2 costs are determined by instance type, running time, number of instances, storage, and data transfer.",
+    "keyTakeaway": "Distractor Trap to Avoid: The amount of time instances will be running directly affects EC2 costs, as Linux instances are billed per second and all instances stop accruing compute charges only when stopped or terminated. Allocated Elastic IP addresses incur charges when they are allocated but not associated with a running instance, and are a cost associated with EC2 deployments that must be considered when estimating total costs. The number of EC2 instances directly determines the scale of compute costs, as each running instance accrues charges based on its type and running time."
+  },
+  {
+    "id": "fc-d4-scen-085",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: A user has opened a \"Production System Down\" support case to get help from AWS Support after a production system disruption. What is the expected response time for this type of support case?",
+    "definition": "Answer: One hour\n\nWhy: For a Production System Down case on the Business or Enterprise Support plan, the expected response time is one hour, ensuring critical production outages receive rapid attention from AWS Support.",
+    "keyTakeaway": "Distractor Trap to Avoid: A 12-hour response time corresponds to the general guidance response target for Developer Support customers on a system-impaired case, not the production system-down response time for Business or Enterprise Support. A 15-minute response time is the SLA for business-critical system failures under the Enterprise Support plan, which is a faster tier than the one-hour production system-down SLA available starting at Business Support. A 24-hour response time is the general guidance response target for Developer Support customers on general guidance cases, and does not apply to production system outages at the Business or Enterprise Support level."
+  },
+  {
+    "id": "fc-d4-scen-086",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: Your company requires a response time of less than 15 minutes from support interactions about their business-critical systems that are hosted on AWS if those systems go down. Which AWS Support Plan should this company use?",
+    "definition": "Answer: AWS Enterprise Support\n\nWhy: AWS Enterprise Support provides a 15-minute response time for business-critical system-down cases, which is the fastest response SLA available across all AWS Support plans.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Basic Support provides access to documentation, whitepapers, and the seven core Trusted Advisor checks, and includes no technical case support or any defined response time SLA for system failures. AWS Developer Support provides email access to Cloud Support Engineers during business hours with response times measured in hours rather than minutes, and does not include 24/7 access or a 15-minute response SLA. AWS Business Support provides 24/7 access to Cloud Support Engineers with a one-hour response SLA for production system-down cases, which does not meet the requirement for a response within 15 minutes."
+  },
+  {
+    "id": "fc-d4-scen-087",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: A company is migrating a web application to AWS. The application's compute capacity is continually utilized throughout the year. Which of the below options offers the company the most cost-effective solution?",
+    "definition": "Answer: Reserved Instances\n\nWhy: For steady-state workloads with continual utilization throughout the year, Reserved Instances provide significant discounts over On-Demand pricing in exchange for a 1 or 3-year commitment, making them the most cost-effective option.",
+    "keyTakeaway": "Distractor Trap to Avoid: On-Demand Instances charge the full hourly rate with no discount, making them the most expensive option for a web application that uses compute capacity continuously throughout the year. Dedicated Hosts provide a physical server dedicated entirely to a single customer for compliance and licensing purposes, and are priced at a premium over standard EC2 options rather than providing cost savings for a standard continuously running web application. Spot Instances can be interrupted by AWS when spare capacity is reclaimed, making them unsuitable for a production web application that requires continual availability throughout the year."
+  },
+  {
+    "id": "fc-d4-scen-088",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which of the following will help AWS customers save on costs when migrating their workloads to AWS?",
+    "definition": "Answer: Use existing third-party software licenses on AWS\n\nWhy: AWS supports Bring Your Own License, allowing customers to reuse existing third-party software licenses on AWS, which avoids paying for new licenses and reduces migration costs.",
+    "keyTakeaway": "Distractor Trap to Avoid: Using servers instead of managed services typically increases operational costs by requiring customers to manage and maintain the underlying operating systems, databases, and software, rather than reducing them through the efficiency of AWS managed services. Migrating production workloads to AWS edge locations instead of AWS Regions is not a valid migration strategy, as edge locations are designed for content caching and delivery rather than hosting production compute workloads. Using AWS Outposts to run all workloads does not save migration costs, as Outposts are designed for workloads that must remain on-premises due to latency or data residency requirements, and involve additional costs for dedicated AWS-managed hardware in the customer's facility."
+  },
+  {
+    "id": "fc-d4-scen-089",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: A company is planning to use Amazon S3 and Amazon CloudFront to distribute its video courses globally. What tool can the company use to estimate the costs of these services?",
+    "definition": "Answer: AWS Pricing Calculator\n\nWhy: AWS Pricing Calculator lets you estimate costs for AWS services before you use them, allowing you to model configurations for S3 storage and CloudFront distribution to forecast monthly expenses.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Cost Explorer provides visualisation and analysis of existing AWS spending patterns over time and requires active usage data to generate analysis rather than providing pre-deployment cost estimates for services not yet in use. AWS Budgets lets you set custom cost and usage thresholds and receive alerts when those thresholds are exceeded, and is a cost governance and alerting tool rather than a service for estimating future costs before deploying new services. The AWS Cost and Usage Report provides the most granular breakdown of actual AWS charges already incurred, and is a historical billing analysis tool rather than a cost estimation service for planned deployments."
+  },
+  {
+    "id": "fc-d4-scen-090",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: Which features are included in the AWS Business Support Plan?",
+    "definition": "Answer: 24/7 access to customer service + Access to the Infrastructure Event Management (IEM) feature for additional fee\n\nWhy: The Business Support plan includes 24/7 access to customer service via phone, chat, and email, and access to Infrastructure Event Management for an additional fee to support planned events like launches.",
+    "keyTakeaway": "Distractor Trap to Avoid: Access to Cloud Support Engineers via email only during business hours is a feature of the Developer Support plan, not Business Support, which provides 24/7 access via phone, email, and chat. 24/7 access to a dedicated Technical Account Manager is an Enterprise Support feature and is not included in the Business Support plan. Partial access to the core Trusted Advisor checks is incorrect because Business Support customers have access to the full suite of Trusted Advisor checks, not just the seven core checks that Basic and Developer Support customers receive."
+  },
+  {
+    "id": "fc-d4-scen-091",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: A company's AWS workflow requires that it periodically perform large-scale image and video processing jobs. The customer is seeking to minimize cost and has stated that the amount of time it takes to process these jobs is not critical, but that cost minimization is the most important factor in designing the solution. Which EC2 instance class is best suited for this processing?",
+    "definition": "Answer: EC2 Spot Instances\n\nWhy: EC2 Spot Instances offer up to 90% discounts by using spare AWS capacity, making them the most cost-effective option for workloads that are flexible on timing and can tolerate interruptions, like batch image and video processing.",
+    "keyTakeaway": "Distractor Trap to Avoid: EC2 On-Demand Instances charge the full hourly rate with no discount, making them the most expensive option for this type of flexible, non-time-critical batch workload. EC2 Reserved Instances with No Upfront payment provide a discount for steady-state workloads over a 1 or 3-year commitment, but are not cost-effective for workloads that run only periodically and do not require continuous capacity. EC2 Reserved Instances with All Upfront payment provide the deepest Reserved Instance discount through full prepayment, but require a long-term commitment and are not the most cost-effective option for periodic workloads that qualify for Spot pricing."
+  },
+  {
+    "id": "fc-d4-scen-092",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: What does AWS Cost Explorer provide to help manage your AWS spend?",
+    "definition": "Answer: Highly accurate cost forecasts for up to 12 months ahead\n\nWhy: AWS Cost Explorer uses historical spending data to generate highly accurate cost forecasts for up to 12 months ahead, helping organizations plan budgets and anticipate future AWS spending.",
+    "keyTakeaway": "Distractor Trap to Avoid: Cost comparisons between AWS Cloud environments and on-premises environments are produced by the AWS Pricing Calculator, which allows customers to model AWS configurations and compare projected costs against on-premises infrastructure spending. Accurate estimates of AWS service costs based on expected usage are produced by the AWS Pricing Calculator, which is designed for pre-deployment cost modeling rather than analyzing historical usage. Consolidated billing is a feature of AWS Organizations that combines usage and invoices from multiple accounts into a single bill, and is not a capability of AWS Cost Explorer."
+  },
+  {
+    "id": "fc-d4-scen-093",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: You are using several on-demand EC2 Instances to run your development environment. What is the best way to reduce your charges when these instances are not in use?",
+    "definition": "Answer: Stopping the instances\n\nWhy: Stopping On-Demand EC2 instances halts compute charges while preserving the instance and its EBS volumes, so you can restart later without losing your configuration or data.",
+    "keyTakeaway": "Distractor Trap to Avoid: Deleting all EBS volumes attached to the instances would destroy all data stored on those volumes, which is an irreversible action that eliminates your development environment rather than simply reducing charges while it is not in use. On-Demand instances can be stopped to reduce charges, so the claim that charges cannot be minimized is incorrect. Stopping an instance is the recommended approach for development environments that are used intermittently. Terminating the instances permanently destroys them along with any instance store data, and while it does stop all charges it is an irreversible action that would require rebuilding the development environment from scratch."
+  },
+  {
+    "id": "fc-d4-scen-094",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which of the following factors should be considered for Amazon EBS pricing?",
+    "definition": "Answer: The size of volumes provisioned per month + The amount of data you have stored in snapshots\n\nWhy: Amazon EBS pricing is based on the size of provisioned volumes per gigabyte per month and the amount of data stored in EBS snapshots, which are incremental backups stored in Amazon S3 and billed separately.",
+    "keyTakeaway": "Distractor Trap to Avoid: The compute capacity you consume is an EC2 pricing factor based on instance type and size, not an EBS pricing factor. Compute time is billed through EC2 instance pricing rather than EBS volume pricing, which charges for provisioned storage regardless of whether the instance is running. The number of AWS Snowball devices requested affects Snow Family pricing and is entirely unrelated to Amazon EBS volume or snapshot costs."
+  },
+  {
+    "id": "fc-d4-scen-095",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which of the following has the greatest impact on cost?",
+    "definition": "Answer: Compute charges + Data Transfer Out charges\n\nWhy: Compute charges and Data Transfer Out charges are typically the two largest cost drivers in AWS. Data Transfer In is free, and IAM roles have no associated cost.",
+    "keyTakeaway": "Distractor Trap to Avoid: The number of AWS services used does not directly determine cost impact. A single heavily used service can cost far more than dozens of lightly used services, so cost impact is driven by usage and pricing rates rather than the count of services consumed. Data Transfer In charges to AWS are free for all data ingested into the AWS network from the internet or from on-premises environments, making inbound data transfer one of the few cost components that does not contribute to the bill. The number of IAM roles provisioned incurs no charges. IAM roles are free to create and there is no per-role cost, so provisioning additional roles has no impact on your AWS bill."
+  },
+  {
+    "id": "fc-d4-scen-096",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: Who from the following will get the largest discount?",
+    "definition": "Answer: A user who chooses to buy Reserved, Standard, All upfront instances\n\nWhy: Reserved, Standard, All Upfront instances provide the deepest discount because Standard RIs offer larger savings than Convertible RIs, and paying everything upfront gives the maximum reduction over partial or no upfront options.",
+    "keyTakeaway": "Distractor Trap to Avoid: On-Demand, Convertible, Partial Upfront is not a valid purchasing combination as On-Demand instances do not have Convertible or upfront payment options. On-Demand pricing simply charges for compute time used with no commitment. Reserved, Convertible, All Upfront provides a meaningful discount through a long-term commitment with full prepayment, but Convertible RIs offer less discount than Standard RIs in exchange for the flexibility to exchange attributes. Reserved, Standard, No Upfront provides a discount through the long-term commitment of Standard RIs but without any upfront payment, which yields a smaller total discount than options that include upfront payment."
+  },
+  {
+    "id": "fc-d4-scen-097",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which of the following is an available option when purchasing Amazon EC2 instances?",
+    "definition": "Answer: The ability to pay upfront to get lower hourly costs\n\nWhy: Reserved Instances allow you to pay upfront in exchange for lower hourly rates over a 1 or 3-year term, providing predictable savings for steady-state workloads.",
+    "keyTakeaway": "Distractor Trap to Avoid: The ability to bid for a lower hourly cost describes Spot Instances, which are priced based on spare EC2 capacity through a market-based mechanism rather than a commitment-based model. The ability to register EC2 instances to get volume discounts on every hour they are running is not a real EC2 purchasing option. Volume discounts in AWS apply through mechanisms such as consolidated billing or S3 storage tiers rather than through instance registration. The ability to buy Dedicated Instances for up to 90% discount is incorrect on two counts: Dedicated Instances are priced at a premium rather than a discount, and the 90% discount figure applies to Spot Instances rather than Dedicated Instances."
+  },
+  {
+    "id": "fc-d4-scen-098",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which tool can a non-AWS customer use to compare the cost of on-premises environment resources to AWS?",
+    "definition": "Answer: AWS Migration Evaluator\n\nWhy: AWS Migration Evaluator is designed specifically for organizations comparing on-premises costs to AWS, providing a detailed cost-benefit analysis even before they have an AWS account.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Cost Explorer is used to visualise and analyze spending patterns on existing AWS accounts, and requires an active AWS account to use. AWS Pricing Calculator estimates monthly costs for a planned AWS architecture but does not compare those costs against on-premises infrastructure. AWS Budgets is used to set spending thresholds and receive alerts on an existing AWS account, and has no capability to evaluate migration cost savings."
+  },
+  {
+    "id": "fc-d4-scen-099",
+    "domain": 4,
+    "category": "Support & Trusted Advisor Scenarios",
+    "term": "Scenario: Your CTO has asked you to contact AWS support using the chat feature to ask for guidance related to EBS. However, when you open the AWS support center you can't see a way to contact support via Chat. What should you do?",
+    "definition": "Answer: At a minimum, upgrade to Business support plan\n\nWhy: Chat support is available starting from the Business Support plan, so upgrading to at least Business tier is the minimum requirement to access the chat feature in the AWS Support Center.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS support does have a chat feature, but it is only available on Business and Enterprise plans, making this option factually incorrect. The chat feature is not available as an add-on for an additional fee on lower-tier plans, as it is an included feature of the Business and Enterprise support tiers only. The Developer Support plan provides access to AWS Support engineers via email only, and upgrading from Basic to Developer does not unlock the chat feature."
+  },
+  {
+    "id": "fc-d4-scen-100",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which statement best describes the AWS Pay-As-You-Go pricing model?",
+    "definition": "Answer: With AWS, you replace large capital expenses with low variable payments\n\nWhy: The Pay-As-You-Go model replaces large upfront capital expenses with low variable payments based on actual consumption, so you only pay for the resources you use.",
+    "keyTakeaway": "Distractor Trap to Avoid: Replacing low upfront expenses with large variable payments inverts the AWS pricing model, which specifically eliminates large upfront capital costs rather than introducing new large variable costs. Replacing low upfront expenses with large fixed payments describes neither the on-premises nor the AWS model accurately. On-premises typically has large upfront expenses, and AWS replaces those with low variable costs rather than fixed ones. Replacing large upfront expenses with low fixed payments partially captures the idea of reducing upfront costs, but AWS pricing is variable rather than fixed, scaling directly with actual resource consumption."
+  },
+  {
+    "id": "fc-d4-scen-101",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which of the following strategies help analyze costs in AWS?",
+    "definition": "Answer: Using tags to group resources\n\nWhy: Using tags to group and label AWS resources by project, department, or environment enables detailed cost analysis and allocation through AWS Cost Explorer and Cost and Usage Reports.",
+    "keyTakeaway": "Distractor Trap to Avoid: Using AWS CloudFormation to automate the deployment of resources improves operational efficiency and repeatability, but automating deployments does not itself provide visibility into how costs are distributed across different parts of the organization. Deploying resources of the same type in different regions may be necessary for latency or compliance reasons, but distributing resources geographically does not help analyze which projects or teams are driving specific costs without tags to identify resource ownership. Configuring Amazon Inspector to automatically analyze costs is incorrect because Amazon Inspector is an automated security assessment service that scans for software vulnerabilities and unintended network exposure, and has no capability to analyze AWS costs or generate billing reports."
+  },
+  {
+    "id": "fc-d4-scen-102",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which of the following will affect how much you are charged for storing objects in S3?",
+    "definition": "Answer: The storage class used for the objects stored + The total size in gigabytes of all objects stored\n\nWhy: S3 pricing depends on the storage class used and the total size of all objects stored. Creating buckets, using encryption, and EBS volumes do not affect S3 storage charges.",
+    "keyTakeaway": "Distractor Trap to Avoid: Using default encryption for S3 buckets does not incur additional S3 storage charges. Server-side encryption with S3-managed keys is provided at no extra cost, and encrypting objects does not increase the storage charge beyond the standard price for the storage class used. The number of EBS volumes attached to your EC2 instances is a separate billing item for block storage and has no effect on S3 object storage charges. Creating and deleting S3 buckets does not incur any charges. AWS does not charge for the creation, management, or deletion of S3 buckets themselves, only for the data stored within them and requests made against them."
+  },
+  {
+    "id": "fc-d4-scen-103",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: You have migrated your application to AWS recently. How can you view the AWS costs applied to your account?",
+    "definition": "Answer: Using the AWS Cost and Usage Report\n\nWhy: The AWS Cost and Usage Report provides the most comprehensive view of your actual AWS costs, breaking down charges by service, resource, and time period so you can see exactly what you are being charged for.",
+    "keyTakeaway": "Distractor Trap to Avoid: AWS Cost Explorer provides interactive visualisations and analysis of AWS spending patterns over time and is well-suited for exploring costs, but the Cost and Usage Report provides the most granular and complete raw data for detailed cost review. The AWS Pricing Calculator is used to estimate future costs for AWS services before provisioning them, and does not display actual charges already applied to your account. The Amazon VPC dashboard is a networking console for managing virtual private clouds, subnets, and network configuration, and has no connection to cost viewing or billing information."
+  },
+  {
+    "id": "fc-d4-scen-104",
+    "domain": 4,
+    "category": "Pricing Model Scenarios",
+    "term": "Scenario: Which of the following are valid Amazon EC2 Reserved Instance types?",
+    "definition": "Answer: Convertible + Standard\n\nWhy: Standard Reserved Instances provide the highest discount but are locked to a specific instance family, while Convertible Reserved Instances offer flexibility to change instance types at a slightly lower discount. Both are valid RI types.",
+    "keyTakeaway": "Distractor Trap to Avoid: Expedited is a retrieval speed option for Amazon S3 Glacier that provides faster access to archived data, and is not a Reserved Instance type. Bulk is also a retrieval tier for Amazon S3 Glacier that provides the lowest-cost but slowest data retrieval, and is not a Reserved Instance type. Spot is a separate EC2 purchasing model that uses spare AWS capacity at significant discounts and can be interrupted by AWS at any time, and is not a type of Reserved Instance."
+  },
+  {
+    "id": "fc-d4-scen-105",
+    "domain": 4,
+    "category": "Cost Management Scenarios",
+    "term": "Scenario: Which AWS Cost Governance best practice recommends refining workloads regularly to make the most of existing AWS resources and reduce costs?",
+    "definition": "Answer: Architecture Optimization\n\nWhy: Architecture Optimization involves regularly reviewing and refining workloads to ensure they use the most efficient AWS resource types, sizes, and configurations, directly reducing costs while maintaining performance.",
+    "keyTakeaway": "Distractor Trap to Avoid: Tagging Enforcement is a cost governance practice that requires resources to be labeled with specific tags before they can be created or used, which improves cost visibility and attribution but is a compliance and visibility mechanism rather than a practice focused on refining workloads to better utilize existing resources. Budgeting Processes involve setting cost and usage thresholds and tracking actual spending against those budgets, which helps manage financial expectations but does not itself involve reviewing and optimizing underlying resource configurations. Resource Controls restrict which resources users can provision or how they can be configured, and while they prevent unnecessary resource creation they are a governance guardrail rather than a practice of regularly reviewing existing workloads."
+  }
 ]

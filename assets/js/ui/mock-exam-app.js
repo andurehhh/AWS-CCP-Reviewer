@@ -2,12 +2,19 @@
 // MOCK EXAM UI LAYER
 // 65-question weighted exam sampler, 90-minute timer, 65-pill navigator grid,
 // auto-submit on timeout, and diagnostic score report by domain.
+// Supports both regulated 4-option single-choice and 5-option "Choose TWO" multi-choice questions.
 // ==========================================================================
 
 import { domains, navLinks, mockExam } from "../data/site-data.js";
 import { renderNavLinks } from "../business/site-logic.js";
 import { getAdjustedNavLinks, initNavToggle } from "./shared-nav.js";
 import { fetchQuizQuestions } from "../data/quiz-data.js";
+import {
+  isMultiSelectQuestion,
+  getRequiredSelectCount,
+  isQuestionComplete,
+  isAnswerCorrect,
+} from "../business/quiz-logic.js";
 import {
   buildWeightedMockExam,
   formatTimeRemaining,
@@ -21,6 +28,8 @@ let flaggedQuestions = new Set();
 let timerInterval = null;
 let secondsRemaining = 90 * 60; // 90 Minutes
 let isExamSubmitted = false;
+
+const PREFIXES = ["A", "B", "C", "D", "E", "F"];
 
 function mount(selector, html) {
   const el = document.querySelector(selector);
@@ -62,7 +71,7 @@ function renderNavigatorGrid() {
   let gridHtml = "";
   questions.forEach((q, idx) => {
     const isCurrent = idx === currentIndex;
-    const isAnswered = userAnswers[idx] !== undefined;
+    const isAnswered = isQuestionComplete(q, userAnswers[idx]);
     const isFlagged = flaggedQuestions.has(idx);
 
     let classes = "nav-pill";
@@ -87,8 +96,9 @@ function renderNavigatorGrid() {
 function renderQuestion() {
   if (!questions.length) return;
   const q = questions[currentIndex];
-  const selectedIdx = userAnswers[currentIndex];
-  const hasAnswered = selectedIdx !== undefined;
+  const isMulti = isMultiSelectQuestion(q);
+  const reqCount = getRequiredSelectCount(q);
+  const userAns = userAnswers[currentIndex];
   const isFlagged = flaggedQuestions.has(currentIndex);
 
   // Update header progress text
@@ -104,21 +114,25 @@ function renderQuestion() {
   // Question header & text
   const domainObj = domains.find((d) => d.number === q.domain);
   const domainTitle = domainObj ? `Domain ${q.domain}: ${domainObj.name}` : `Domain ${q.domain}`;
-  mount("#question-badge", `Question ${currentIndex + 1} of ${questions.length} &middot; ${domainTitle}`);
+  const multiBadge = isMulti
+    ? ` &middot; <span style="color: var(--color-cobalt); font-weight: 700;">Select ${reqCount} options</span>`
+    : "";
+  mount("#question-badge", `Question ${currentIndex + 1} of ${questions.length} &middot; ${domainTitle}${multiBadge}`);
   mount("#question-text", q.question);
 
-  // Options A, B, C, D
-  const prefixes = ["A", "B", "C", "D"];
+  // Options (4 options for single-choice; 5 options when Choose TWO is applicable)
+  const selectedIndices = isMulti ? (Array.isArray(userAns) ? userAns : []) : (typeof userAns === "number" ? [userAns] : []);
+
   const optionsHtml = q.options
     .map((optionText, idx) => {
       let optionClass = "quiz-option-btn";
-      if (selectedIdx === idx) {
+      if (selectedIndices.includes(idx)) {
         optionClass += " is-selected";
       }
 
       return `
       <button class="${optionClass}" data-index="${idx}">
-        <span class="option-prefix">${prefixes[idx]}</span>
+        <span class="option-prefix">${PREFIXES[idx] || idx + 1}</span>
         <span>${optionText}</span>
       </button>`;
     })
@@ -132,7 +146,21 @@ function renderQuestion() {
     btn.addEventListener("click", (e) => {
       if (isExamSubmitted) return;
       const idx = parseInt(e.currentTarget.getAttribute("data-index"), 10);
-      userAnswers[currentIndex] = idx;
+
+      if (!isMulti) {
+        userAnswers[currentIndex] = idx;
+      } else {
+        let currentSelection = Array.isArray(userAnswers[currentIndex]) ? [...userAnswers[currentIndex]] : [];
+        if (currentSelection.includes(idx)) {
+          currentSelection = currentSelection.filter((i) => i !== idx);
+        } else if (currentSelection.length < reqCount) {
+          currentSelection.push(idx);
+        } else {
+          currentSelection = [currentSelection[currentSelection.length - 1], idx];
+        }
+        userAnswers[currentIndex] = currentSelection;
+      }
+
       renderQuestion();
       renderNavigatorGrid();
     });
@@ -163,14 +191,14 @@ function renderQuestion() {
 function handleMockExamSubmission(isTimeout = false) {
   if (isExamSubmitted) return;
 
-  const answeredCount = Object.keys(userAnswers).length;
+  const answeredCount = questions.filter((q, idx) => isQuestionComplete(q, userAnswers[idx])).length;
   const total = questions.length;
   const unansweredCount = total - answeredCount;
 
   if (!isTimeout) {
     let msg = `Are you sure you want to submit your Full Mock Exam?`;
     if (unansweredCount > 0) {
-      msg = `You have ${unansweredCount} unanswered questions out of ${total}.\nAre you sure you want to submit and generate your final score report?`;
+      msg = `You have ${unansweredCount} unanswered or incomplete questions out of ${total}.\nAre you sure you want to submit and generate your final score report?`;
     }
     if (!confirm(msg)) return;
   }
@@ -178,6 +206,15 @@ function handleMockExamSubmission(isTimeout = false) {
   isExamSubmitted = true;
   clearInterval(timerInterval);
   renderResults(isTimeout);
+}
+
+function formatAnswerIndices(q, ansValue) {
+  if (ansValue === undefined || ansValue === null) return "Unanswered";
+  const indices = Array.isArray(ansValue) ? [...ansValue].sort((a, b) => a - b) : [ansValue];
+  if (!indices.length) return "Unanswered";
+  return indices
+    .map((i) => `${PREFIXES[i] || i + 1}. ${q.options[i] || ""}`)
+    .join(" | ");
 }
 
 function renderResults(isTimeout) {
@@ -193,7 +230,7 @@ function renderResults(isTimeout) {
 
     const badgeClass = results.isPass ? "is-pass" : "is-fail";
     const statusText = results.isPass ? "CONGRATULATIONS! EXAM PASSED! &#127881;" : "KEEP PRACTICING &#127919;";
-    const timeSpentSecs = (90 * 60) - secondsRemaining;
+    const timeSpentSecs = 90 * 60 - secondsRemaining;
     const formattedTimeSpent = formatTimeRemaining(timeSpentSecs);
 
     // Build Domain Diagnostics HTML
@@ -215,24 +252,24 @@ function renderResults(isTimeout) {
     // Build Detailed Review List HTML
     let reviewListHtml = "";
     questions.forEach((q, idx) => {
-      const selectedIdx = userAnswers[idx];
-      const isCorrect = selectedIdx === q.answer;
-      const prefixes = ["A", "B", "C", "D"];
-      const userSelectedText = selectedIdx !== undefined ? `${prefixes[selectedIdx]}. ${q.options[selectedIdx]}` : "Unanswered";
-      const correctAnswerText = `${prefixes[q.answer]}. ${q.options[q.answer]}`;
+      const selected = userAnswers[idx];
+      const isCorrect = isAnswerCorrect(q, selected);
+      const userSelectedText = formatAnswerIndices(q, selected);
+      const correctAnswerText = formatAnswerIndices(q, q.answer);
+      const formattedExp = (q.explanation || "").replace(/\n/g, "<br><br>");
 
       reviewListHtml += `
         <div class="review-item">
           <div class="review-item-header">
             <strong>Q${idx + 1}. Domain ${q.domain} &middot; ${q.topic || "Exam Topic"}</strong>
-            <span class="review-status-pill ${isCorrect ? 'correct' : 'wrong'}">${isCorrect ? 'Correct' : 'Incorrect'}</span>
+            <span class="review-status-pill ${isCorrect ? "correct" : "wrong"}">${isCorrect ? "Correct" : "Incorrect"}</span>
           </div>
           <p style="margin: 0.5rem 0; font-weight: 700;">${q.question}</p>
-          <p style="margin: 0.25rem 0; color: ${isCorrect ? '#107C41' : 'var(--color-red)'}; font-size: 0.95rem;">Your Answer: ${userSelectedText}</p>
+          <p style="margin: 0.25rem 0; color: ${isCorrect ? "#107C41" : "var(--color-red)"}; font-size: 0.95rem;">Your Answer: ${userSelectedText}</p>
           ${!isCorrect ? `<p style="margin: 0.25rem 0; color: #107C41; font-weight: 700; font-size: 0.95rem;">Correct Answer: ${correctAnswerText}</p>` : ""}
           <div class="card-takeaway" style="margin-top: 0.5rem;">
-            <strong>Explanation</strong>
-            ${q.explanation}
+            <strong>Explanation</strong><br>
+            ${formattedExp}
           </div>
         </div>`;
     });

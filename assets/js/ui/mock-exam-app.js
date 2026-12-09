@@ -29,7 +29,7 @@ let timerInterval = null;
 let secondsRemaining = 90 * 60; // 90 Minutes
 let isExamSubmitted = false;
 
-const PREFIXES = ["A", "B", "C", "D", "E", "F"];
+const PREFIXES = ["1", "2", "3", "4", "5", "6"];
 
 function mount(selector, html) {
   const el = document.querySelector(selector);

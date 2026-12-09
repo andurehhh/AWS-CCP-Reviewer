@@ -61,40 +61,63 @@
           <h1 id="quiz-title">Domain 4 Practice Quiz</h1>
           <p id="quiz-subtitle">100 Practice Questions for Domain 4.</p>
         </div>
-        <div class="quiz-progress-box">
-          <div class="quiz-progress-text" id="progress-text">Question 1</div>
-          <div class="quiz-progress-bar-bg">
-            <div class="quiz-progress-bar-fill" id="progress-fill"></div>
+        <div class="quiz-banner-right">
+          <div class="quiz-count-control">
+            <label for="question-count-select">Questions</label>
+            <select id="question-count-select" class="quiz-count-select" aria-label="Number of questions">
+              <option value="10">10 Questions</option>
+              <option value="15">15 Questions</option>
+              <option value="20">20 Questions</option>
+              <option value="30" selected>30 Questions</option>
+              <option value="50">50 Questions</option>
+              <option value="all">All Questions</option>
+            </select>
+          </div>
+          <div class="quiz-progress-box">
+            <div class="quiz-progress-text" id="progress-text">Question 1</div>
+            <div class="quiz-progress-bar-bg">
+              <div class="quiz-progress-bar-fill" id="progress-fill"></div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Main Interactive Quiz Container -->
-      <div class="quiz-container" id="quiz-main-container">
-        <div class="quiz-question-header">
-          <span class="question-number-badge" id="question-badge">Question 1</span>
-        </div>
+      <!-- Main Interactive Quiz Layout (Question Left, Explanation Right on Desktop) -->
+      <div class="quiz-layout" id="quiz-main-container">
+        <div class="quiz-container quiz-question-col">
+          <div class="quiz-question-header">
+            <span class="question-number-badge" id="question-badge">Question 1</span>
+          </div>
 
-        <div class="quiz-question-text" id="question-text">
-          Loading question...
-        </div>
+          <div class="quiz-question-text" id="question-text">
+            Loading question...
+          </div>
 
-        <div class="quiz-options-list" id="options-list">
-          <!-- populated dynamically -->
-        </div>
+          <div class="quiz-options-list" id="options-list">
+            <!-- populated dynamically -->
+          </div>
 
-        <div class="quiz-explanation-panel" id="explanation-panel">
-          <!-- populated dynamically -->
-        </div>
+          <div class="quiz-nav-bar">
+            <button class="quiz-btn" id="prev-btn" disabled>&larr; Previous</button>
+            <div class="quiz-nav-actions">
+              <button class="quiz-btn quiz-btn--confirm" id="confirm-btn" disabled>Confirm Answer &#8629;</button>
+              <button class="quiz-btn quiz-btn--primary" id="next-btn" style="display: none;">Next &rarr;</button>
+              <button class="quiz-btn quiz-btn--submit" id="submit-btn" style="display: none;">Submit Quiz
+                &#10003;</button>
+            </div>
+          </div>
 
-        <div class="quiz-nav-bar">
-          <button class="quiz-btn" id="prev-btn" disabled>&larr; Previous</button>
-          <div>
-            <button class="quiz-btn quiz-btn--primary" id="next-btn">Next &rarr;</button>
-            <button class="quiz-btn quiz-btn--submit" id="submit-btn" style="display: none;">Submit Quiz
-              &#10003;</button>
+          <div class="quiz-keyboard-hints" id="quiz-keyboard-hints" aria-label="Keyboard shortcuts">
+            <span><span class="key-pill">1</span>-<span class="key-pill">4</span> Select option</span>
+            <span><span class="key-pill">Enter</span> / <span class="key-pill">Space</span> Confirm &rarr; Next</span>
           </div>
         </div>
+
+        <aside class="quiz-explanation-col">
+          <div class="quiz-explanation-panel is-placeholder" id="explanation-panel">
+            <!-- populated dynamically -->
+          </div>
+        </aside>
       </div>
 
       <!-- Results Summary View (Hidden by default) -->
